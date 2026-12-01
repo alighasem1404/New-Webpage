@@ -576,7 +576,7 @@
       ],
       "shortDescription": "50 magical fantasy locations with detailed lore, magical items, themed loot tables, NPCs, and monsters with ready-to-use stat blocks.",
       "description": "Every memorable adventure begins somewhere worth exploring. **Mystic Grounds: 50 Magical Locations** introduces **50 fully developed fantasy locations** designed to bring mystery, magic, and adventure into your campaigns. From forgotten ruins to enchanted landscapes, each location has its own history, atmosphere, and unique magical nature that shapes the dangers and opportunities within.\n\nEach location includes an evocative description, detailed history, distinctive magical characteristics, magical items, and a **themed loot table**. Every location also features detailed NPCs and thematic monsters with **ready-to-use stat blocks**, providing encounters and rewards connected to their surroundings.\n\nDesigned for Game Masters, these locations can serve as standalone destinations, the centerpiece of individual sessions, or interconnected settings for larger campaigns. Adapt their histories, inhabitants, and challenges to your world and party, turning unexpected detours into memorable adventures.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/mystic-grounds.webp",
       "coverAlt": "Mystic Grounds cover showing an enchanted forest and stream glowing with purple magical lights",
       "series": null,
       "status": "published",
@@ -599,7 +599,7 @@
       ],
       "shortDescription": "100 unique witches across 10 traditions with stat blocks, personal spells, secrets, relationships, and detailed magical dwellings.",
       "description": "Not every witch is an enemy, and not every sanctuary is safe. **Witch’s Soulstice** introduces **100 unique witches across 10 traditions of witchcraft** for Dungeons & Dragons campaigns. From nature-bound green witches and secret-seeking occultists to dangerous blood witches and cunning urban practitioners, each character has their own history, personality, and approach to magic.\n\nEach witch includes a **ready-to-use stat block**, a unique personal spell, daily or weekly routines, secrets, possessions, and relationships with allies and enemies. Their homes, ranging from secluded huts to mysterious towers and hidden chambers, are described in detail, often featuring magical defenses, traps, and unusual features.\n\nDesigned for Game Masters, these witches can serve as allies, healers, quest-givers, rivals, or dangerous adversaries. Introduce them individually into existing adventures or use their personalities, secrets, and magical dwellings to create encounters involving investigation, negotiation, and exploration.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/witchs-soulstice.webp",
       "coverAlt": "Witch's Soulstice cover resembling a brown leather-bound grimoire with ornate gold lettering and decorative borders",
       "series": null,
       "status": "published",
@@ -622,7 +622,7 @@
       ],
       "shortDescription": "100 in-game books across four categories, each with an origin, rarity, hidden secret, physical description, and a read-aloud excerpt.",
       "description": "Some books contain knowledge. Others contain secrets best left undiscovered. **Arcane Bookshelf** compiles **100 unique in-game books** across four categories: **Literature, Educational, History, and Religion & Cults.** From cursed ballads and forgotten chronicles to forbidden rituals and mysterious scholarly works, each book offers a new way to bring knowledge, magic, and intrigue into your campaign.\n\nEvery entry includes its **origin, rarity, hidden secret, physical appearance, and an evocative excerpt** that can be read aloud to players. These books range from ordinary-looking texts with hidden significance to extraordinary artifacts carrying dangerous secrets, unusual enchantments, or forgotten knowledge.\n\nDesigned for Game Masters, the collection provides versatile discoveries for libraries, ancient ruins, temples, treasure hoards, and private collections. Use these books as narrative clues, sources of lore, rewards, or the starting points for investigations and adventures, making written knowledge an interactive part of your world.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/arcane-bookshelf.webp",
       "coverAlt": "Arcane Bookshelf cover showing a swirling magical vortex of ancient books beneath a stormy sky",
       "series": {
         "name": "Arcane Bookshelf"
@@ -647,7 +647,7 @@
       ],
       "shortDescription": "312 in-game educational texts across eight categories, with physical descriptions, origins, rarities, hidden secrets, and read-aloud excerpts.",
       "description": "Knowledge can be as dangerous as any spell. **Forgotten Studies**, part of the **Arcane Bookshelf** series, introduces **312 unique in-game educational texts** for fantasy roleplaying campaigns. From lost maps and encrypted manuscripts to medical treatises and practical magical manuals, these books turn scholarship into opportunities for discovery, investigation, and adventure.\n\nThe collection spans **8 categories: Cartographies, Cryptics, Dissertations, Games, Linguistics, Manuals, Medicines, and Tracts**. Each entry includes a **physical description, origin, rarity, hidden secret, and an evocative read-aloud excerpt**, bringing forgotten knowledge to life as something players can discover and interact with.\n\nDesigned for Game Masters, these texts can appear in ancient libraries, ruined academies, treasure hoards, and private collections. Use them to introduce puzzles, reveal hidden lore, develop scholarly factions, reward curiosity, or create adventures centered around dangerous and forgotten knowledge.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/arcane-bookshelf-forgotten-studies.webp",
       "coverAlt": "Forgotten Studies cover resembling a red leather-bound book with gilded borders and a quill in an inkwell",
       "series": {
         "name": "Arcane Bookshelf"
@@ -672,7 +672,7 @@
       ],
       "shortDescription": "315 in-game religious and cultic texts across four categories, with origins, rarities, physical descriptions, hidden secrets, and read-aloud excerpts.",
       "description": "Faith can protect, corrupt, or demand a terrible price. **Twisted Devotion**, part of the **Arcane Bookshelf** series, introduces **315 unique in-game religious and cultic texts** for fantasy roleplaying campaigns. From forbidden demonic writings and whispered prayers to dangerous rituals and divine invocations, these books bring belief, temptation, and supernatural mystery into your world.\n\nThe collection spans **4 categories: Demonic, Prayers, Rituals, and Magic**. Each entry includes its **origin, rarity, physical appearance, hidden secret, and an evocative read-aloud excerpt**, bringing sacred and forbidden knowledge to life through writings that may conceal dangerous secrets, supernatural bargains, or forgotten rites.\n\nDesigned for Game Masters, these texts can appear in ancient temples, hidden shrines, cult libraries, and ruined monasteries. Use them to introduce religious mysteries, develop cults and factions, uncover forbidden knowledge, or create adventures centered around faith, corruption, and the consequences of devotion.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/arcane-bookshelf-twisted-devotion.webp",
       "coverAlt": "Twisted Devotion cover resembling a red leather-bound grimoire with ornate golden borders and an engraved arcane pentagram",
       "series": {
         "name": "Arcane Bookshelf"
@@ -697,7 +697,7 @@
       ],
       "shortDescription": "217 in-game literary works across four categories, with author backstories, hidden secrets, rarities, descriptions, and read-aloud excerpts.",
       "description": "Not every story is meant to survive its author. **Broken Ballads**, part of the **Arcane Bookshelf** series, introduces **217 unique pieces of in-game literature** for fantasy roleplaying campaigns. Spanning themes of love, loss, desire, and forgotten secrets, these writings bring personal histories and emotional depth into your world.\n\nThe collection covers **4 categories: Erotics, Love Letters, Poems, and Tales**. Each entry includes an **author backstory, hidden secret, rarity, brief description, and evocative read-aloud excerpt**. From intimate correspondence and mysterious poetry to forgotten tales and cursed manuscripts, every piece offers opportunities for discovery and storytelling.\n\nDesigned for Game Masters, these works can appear in abandoned libraries, ancient tombs, private collections, and forgotten homes. Use them to uncover hidden relationships, introduce personal mysteries, reveal long-buried secrets, or create adventures shaped by the lives and emotions of their authors.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/arcane-bookshelf-broken-ballads.webp",
       "coverAlt": "Broken Ballads cover resembling a red leather-bound book with ornate gold borders and an engraved open book and sword",
       "series": {
         "name": "Arcane Bookshelf"
@@ -722,7 +722,7 @@
       ],
       "shortDescription": "220 in-game historical texts across five categories, with author backstories, hidden secrets, rarities, provenance, and read-aloud excerpts.",
       "description": "History is rarely as truthful as those who record it. **Shattered Histories**, part of the **Arcane Bookshelf** series, introduces **220 unique in-game historical texts** for fantasy roleplaying campaigns. From forgotten biographies and personal diaries to accounts of great events and lost expeditions, these writings reveal the secrets, conflicts, and forgotten truths of the past.\n\nThe collection spans **5 categories: Biographies, Diaries, Great Events, Incidents, and Logbooks**. Each entry includes an **author backstory, hidden secret, rarity, origin and provenance, and an evocative read-aloud excerpt**. These details transform historical records into discoveries that can challenge established beliefs, expose buried scandals, or reveal long-lost knowledge.\n\nDesigned for Game Masters, these texts can appear in ancient archives, ruined monasteries, shipwrecks, and private collections. Use them to uncover historical mysteries, develop world lore, introduce political intrigue, or create adventures where forgotten events shape the present.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/arcane-bookshelf-shattered-histories.webp",
       "coverAlt": "Shattered Histories cover resembling a red leather-bound book with ornate gilded borders and two engraved historical figures",
       "series": {
         "name": "Arcane Bookshelf"
@@ -747,7 +747,7 @@
       ],
       "shortDescription": "100 creature-specific loot tables for 5e and OGL-compatible games, with rules for cursed rewards and magical items organized by challenge rating.",
       "description": "Every fallen foe should leave something more memorable than a handful of coins. **Xtreme Loot Tables** introduces **100 creature-specific loot tables** for 5e and OGL-compatible games, offering rewards that reflect the nature, equipment, and lore of the monsters, beasts, and NPCs they come from.\n\nThe system uses a **d20 and d4 combination** to determine loot, followed by a separate GM roll that decides whether an item is normal, cursed, or cursed with a benefit. Rewards range from equipment and unusual trinkets to monster parts, alchemical components, and magical treasures. A natural 20 also unlocks **three magical item tables** organized by creature challenge rating (CR 0–4, 5–12, and 13–30).\n\nDesigned for Game Masters, these tables make looting more varied and meaningful while supporting crafting, exploration, and storytelling. Use them after encounters, customize their effects, or adapt the system to homebrew creatures and your campaign's economy.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/xtreme-loot-table.webp",
       "coverAlt": "Xtreme Loot Tables cover showing an armored figure, an oversized shield, and piles of gemstones, weapons, and skulls",
       "series": null,
       "status": "published",
@@ -770,7 +770,7 @@
       ],
       "shortDescription": "22 Norse deities with divine stat blocks, cleric domains, paladin oaths, detailed temples, priesthoods, and religious traditions.",
       "description": "The gods of the Nine Realms are ready to shape the fate of your world. **Gods & Avatars: Norse Gods** introduces **22 deities from Norse mythology**, from Odin, the All-Father, to Thor and Loki. Each deity is explored through its mythology, divine domain, behavior, relationships, and devoted followers.\n\nThe collection features **powerful divine stat blocks, unique cleric domains, and paladin oaths**, alongside detailed descriptions of sacred temples, priesthoods, and religious practices. These entries combine divine abilities and character options with lore, temple features, sacred rituals, and the traditions of each faith.\n\nDesigned for Game Masters and players, the book offers resources for building Norse-inspired pantheons, creating divine characters, and introducing powerful celestial allies or adversaries. Use its deities, temples, and religious orders to develop adventures involving ancient prophecies, divine conflicts, and the fate of the Nine Realms.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/gods-and-avatars-norse-gods.webp",
       "coverAlt": "Norse Gods cover showing Thor wielding a hammer amid lightning above a Viking longship",
       "series": {
         "name": "Gods & Avatars"
@@ -794,7 +794,7 @@
       ],
       "shortDescription": "44 one-shot adventures about deception and shifting loyalties, each with an adventure hook, five-step narrative, and three possible endings.",
       "description": "Trust is fragile, and the truth is rarely what it seems. **1001 Nights: Volume 1 – Betrayal & Deceit** introduces **44 one-shot adventures** centered on secrets, espionage, hidden identities, broken alliances, and shifting loyalties. As the first installment in a collection spanning 21 thematic categories, this volume explores the dangers and consequences of deception.\n\nEach one-shot includes **an overview, an adventure hook, a five-step narrative progression, and three distinct endings** with their own consequences and rewards. Detailed descriptions of important NPCs and locations provide additional resources for bringing each scenario to life, while unexpected twists and difficult choices keep players engaged.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played as standalone sessions or incorporated into ongoing campaigns. Use them to introduce political intrigue, uncover hidden motives, test loyalties, and create memorable stories where every decision can change who deserves to be trusted.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-betrayal-and-deceit.webp",
       "coverAlt": "Betrayal & Deceit cover showing a fallen crowned king before an empty throne",
       "series": {
         "name": "1001 Nights",
@@ -819,7 +819,7 @@
       ],
       "shortDescription": "44 one-shot adventures about urban politics, guild rivalries, corruption, and competing noble houses, each with three distinct endings.",
       "description": "Behind every city's bustling streets lies a web of secrets, ambitions, and dangerous alliances. **1001 Nights: Volume 2 – City Intrigue** presents **44 one-shot adventures** centered on urban politics, criminal underworlds, corrupt officials, guild rivalries, and competing noble houses. Part of a larger collection spanning 21 thematic categories, this volume explores the hidden struggles for power within civilization.\n\nEach one-shot features **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed NPCs and urban locations provide the characters and settings needed to bring conspiracies, investigations, and unexpected betrayals to life.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played as standalone sessions or incorporated into ongoing campaigns. Navigate dangerous negotiations, uncover hidden agendas, and draw your players into a world where influence, deception, and clever decisions can prove more powerful than steel.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-city-intrigue.webp",
       "coverAlt": "City Intrigue cover showing a cloaked figure walking through a shadowy medieval city street illuminated by lanterns",
       "series": {
         "name": "1001 Nights",
@@ -844,7 +844,7 @@
       ],
       "shortDescription": "45 one-shot adventures exploring ambition, corruption, forbidden magic, and difficult moral choices, each with three possible endings.",
       "description": "Power promises everything, but rarely comes without a price. **1001 Nights: Volume 3 – Corruption & Power** features **45 one-shot adventures** exploring ambition, political manipulation, forbidden magic, and the consequences of unchecked influence. Part of a larger collection spanning 21 thematic categories, this volume challenges players to confront corruption, divided loyalties, and the temptation to sacrifice their principles for greater power.\n\nEvery one-shot includes **an overview, an adventure hook, a five-step narrative progression, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving dangerous alliances, hidden agendas, and difficult moral choices.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or woven into existing campaigns. Explore the cost of ambition, challenge powerful figures, and discover what happens when those fighting corruption risk becoming corrupted themselves.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-corruption-and-power.webp",
       "coverAlt": "Corruption & Power cover showing a crowned skeletal ruler wearing a red cloak and holding a skull-topped staff in a misty street",
       "series": {
         "name": "1001 Nights",
@@ -869,7 +869,7 @@
       ],
       "shortDescription": "44 one-shot adventures about royal rivalries, diplomatic deception, romantic scandals, and dynastic intrigue, each with three possible endings.",
       "description": "Behind the elegance of royal courts, ambition and betrayal are never far apart. **1001 Nights: Volume 4 – Courtly Conspiracies** presents **44 one-shot adventures** exploring noble rivalries, diplomatic deception, romantic scandals, and dynastic intrigue. Part of a larger collection spanning 21 thematic categories, this volume draws players into the dangerous politics of kings, queens, and influential courtiers.\n\nEach one-shot features **an overview, an adventure hook, a five-step narrative progression, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving secret alliances, delicate negotiations, and political schemes where appearances can be deceiving.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played as standalone sessions or incorporated into ongoing campaigns. Place your players in the roles of diplomats, spies, or reluctant participants in royal conspiracies, where a single decision could alter the balance of power.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-courtly-conspiracies.webp",
       "coverAlt": "Courtly Conspiracies cover showing nobles and courtiers gathered before a royal throne in a grand stone hall",
       "series": {
         "name": "1001 Nights",
@@ -894,7 +894,7 @@
       ],
       "shortDescription": "44 one-shot adventures exploring sentient fungi, surreal landscapes, psychic illusions, and altered perceptions, each with three possible endings.",
       "description": "Reality is fragile in a world where spores can reshape the mind. **1001 Nights: Volume 10 – Mushrooms Land** presents **44 one-shot adventures** exploring sentient fungi, psychic hallucinations, bioluminescent landscapes, and altered states of consciousness. Part of a larger collection spanning 21 thematic categories, this volume immerses players in surreal environments where perception and truth are rarely the same.\n\nEach one-shot features **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving shifting landscapes, strange illusions, psychic echoes, and mysterious connections between living organisms and the mind.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Explore dreamlike realms, confront unsettling mysteries, and challenge your players to distinguish reality from the hallucinations surrounding them.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-mushrooms-land.webp",
       "coverAlt": "Mushrooms Land cover showing an armored knight in a red cloak surrounded by oversized mushrooms and lush foliage",
       "series": {
         "name": "1001 Nights",
@@ -919,7 +919,7 @@
       ],
       "shortDescription": "44 one-shot adventures exploring haunted streets, moonlit rituals, supernatural mysteries, and eerie nighttime encounters, each with three possible endings.",
       "description": "When darkness falls, the world reveals secrets hidden beneath the daylight. **1001 Nights: Volume 12 – Nocturnal Tale** presents **44 one-shot adventures** exploring haunted streets, moonlit rituals, whispered conspiracies, and mysteries that awaken after dusk. Part of a larger collection spanning 21 thematic categories, this volume blends supernatural suspense, hidden desires, and the unsettling beauty of the night.\n\nEach one-shot features **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving ancient curses, fog-covered alleyways, eerie investigations, and surreal encounters in twilight realms.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played as standalone sessions or incorporated into ongoing campaigns. Uncover secrets concealed by darkness, navigate mysterious nighttime encounters, and explore stories where wonder and danger emerge beneath the moonlight.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-nocturnal-tale.webp",
       "coverAlt": "Nocturnal Tale cover showing a werewolf beneath a full moon in a misty forest",
       "series": {
         "name": "1001 Nights",
@@ -944,7 +944,7 @@
       ],
       "shortDescription": "44 one-shot adventures about friendship, loyalty, reconciliation, and cooperation against overwhelming odds, each with three possible endings.",
       "description": "Some challenges cannot be overcome alone. **1001 Nights: Volume 13 – Power of Friendship** presents **44 one-shot adventures** exploring camaraderie, loyalty, trust, and the bonds that unite unlikely allies. Part of a larger collection spanning 21 thematic categories, this volume celebrates the power of cooperation, shared sacrifice, and friendships forged through adversity.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving unlikely alliances, reconciliation, overcoming differences, and standing together against overwhelming odds.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Strengthen the bonds between characters, explore the challenges of trust and loyalty, and create memorable stories where friendship can prove more powerful than any weapon or spell.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-power-of-friendship.webp",
       "coverAlt": "Power of Friendship cover showing two armored companions standing together with swords in a burning medieval village",
       "series": {
         "name": "1001 Nights",
@@ -969,7 +969,7 @@
       ],
       "shortDescription": "44 one-shot fantasy adventures about uprisings, divided loyalties, political conflict, and the consequences of revolutionary change.",
       "description": "Every revolution begins with a spark, but no one knows what will rise from the ashes. **1001 Nights: Volume 14 – Rebellion & Revolution** presents **44 one-shot adventures** centered on uprisings, resistance movements, political coups, and struggles against established powers. Part of a larger collection spanning 21 thematic categories, this volume explores the hope, conflict, and sacrifice that accompany revolutionary change.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving secret rebellions, ideological conflicts, shifting loyalties, and difficult choices with far-reaching consequences.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Lead underground resistance movements, challenge powerful regimes, or navigate the chaos of revolution as your players help determine what rises in place of the old order.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-rebellion-and-revolution.webp",
       "coverAlt": "Rebellion & Revolution cover showing an armored figure raising a blue banner amid a crowd of medieval rebels",
       "series": {
         "name": "1001 Nights",
@@ -994,7 +994,7 @@
       ],
       "shortDescription": "44 one-shot adventures exploring romance, unexpected connections, separation, reconciliation, and difficult choices, each with three possible endings.",
       "description": "Love can inspire extraordinary courage, but it can also lead to heartbreak and impossible choices. **1001 Nights: Volume 17 – Romance & Love Story** presents **44 one-shot adventures** exploring forbidden romances, unexpected connections, separation, and reconciliation. Part of a larger collection spanning 21 thematic categories, this volume places relationships and the complexities of love at the heart of every story.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for emotionally driven stories involving romantic intrigue, difficult relationships, heartfelt reunions, and the challenges of following one's heart.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Explore the joys and hardships of romance, introduce meaningful relationships, and create memorable stories where love, loyalty, and personal choices shape the outcome.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/1001-nights-romance-and-love-story.webp",
       "coverAlt": "Romance & Love Story cover showing an armored knight embracing a red-haired woman in a blue dress",
       "series": {
         "name": "1001 Nights",
@@ -1019,7 +1019,7 @@
       ],
       "shortDescription": "A 5e witchcraft grimoire with 150 spells, 110 curses, 40 blessings, magical potions, ritual lore, and an ingredient index.",
       "description": "Magic always demands something in return. **Eldritch Whispers** is a witchcraft grimoire for 5e featuring **150 spells, 110 curses, 40 blessings**, and a collection of potions, all designed to bring ritual, risk, and consequence into your campaigns.\n\nEach magical working combines **gameplay mechanics with detailed lore and ritual instructions**. Curses feature unique removal methods and additional effects when applied to objects, while potions include ingredients, brewing instructions, prices, and side effects. A comprehensive ingredient index provides a practical reference for managing magical components.\n\nDesigned for Game Masters and players, the book also includes **narrative events, bewitched locations, and magical items** to help incorporate witchcraft into existing adventures. An accessible audiobook edition and downloadable art pack provide additional resources for exploring and presenting the material at your table.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/eldritch-whispers.webp",
       "coverAlt": "Eldritch Whispers cover resembling a dark leather-bound grimoire with gilt borders, candles, and a skull-adorned potion bottle",
       "series": null,
       "status": "published",
@@ -1041,12 +1041,581 @@
       ],
       "shortDescription": "15 dungeons with quests, maps, traps, puzzles, treasures, and adjustable encounters across an abandoned dwarven fortress.",
       "description": "Deep beneath an abandoned dwarven stronghold lies a secret that has survived for centuries. **15 Ways to Die Underground** presents **a collection of 15 dungeons with quests and maps** for low-level adventurers, inviting players to explore a forgotten fortress built to imprison a mysterious captive.\n\nThe adventure is structured around **four chapters**: **The Culinary Depths**, a royal kitchen complex; **Sentinel's Rest**, a mysterious cemetery; **The Forgotten Chateau**, an abandoned estate; and **The Bizarre Tower**, a three-floor challenge featuring a deadly mimic room, a maze, and a treacherous ice pit. Throughout these environments, players encounter varied enemies, hidden treasures, traps, and legendary items, with enemy stat blocks provided for each chapter.\n\nDesigned for Game Masters, the collection combines **exploration, combat, puzzles, and environmental challenges**, with adjustable enemy encounters to accommodate different party sizes and levels. Uncover the stronghold's forgotten history and the secrets buried beneath its walls.",
-      "coverImage": null,
+      "coverImage": "/assets/covers/15-ways-to-die-underground.webp",
       "coverAlt": "Into the Dwarf Fortress cover showing an abandoned throne room with stone columns, a glowing chandelier, and falling snow",
       "series": null,
       "status": "published",
       "featured": true,
       "sortOrder": 43,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "npc-vault-2-the-entertainers",
+      "slug": "npc-vault-2-the-entertainers",
+      "title": "NPC Vault 2, The Entertainers: 33+ Performers for D&D",
+      "author": "Vampire Rabbit",
+      "category": "resource",
+      "categoryLabel": "Game master resource · 5e",
+      "tags": [
+        "NPCs",
+        "Entertainers",
+        "Carnivals",
+        "Festivals",
+        "One-shots",
+        "5e"
+      ],
+      "shortDescription": "32 performer NPCs across 16 archetypes, each with a backstory, stat block, secrets, and a dedicated one-shot or mini-adventure.",
+      "description": "The carnival has arrived, and every performer has a story worth uncovering. **NPC Vault 2: Entertainers** brings **32 unique NPCs** to your 5E campaign, spanning **16 performer archetypes with two distinct personalities** for each. From charismatic ringmasters to sinister jesters, these characters offer a diverse cast for traveling carnivals, festivals, and character-driven adventures.\n\nEach entertainer includes **a detailed backstory, motivations, behavior, mannerisms, and a ready-to-use stat block**. Their profiles explore signature “Flow” performances, strengths, weaknesses, possessions, locations, and relationships with friends, rivals, enemies, and family. Personal secrets, rumors, and magical possessions add further storytelling possibilities.\n\nAll 32 entertainers also feature **their own dedicated one-shot or mini-adventure**, with character-specific hooks, conflicts, and narrative opportunities. Introduce them individually as quest-givers, allies, or adversaries, populate an interconnected traveling carnival, or build an entire campaign around the troupe.",
+      "coverImage": "/assets/covers/npc-vault-2-the-entertainers.webp",
+      "coverAlt": "NPC Vault 2: The Entertainers cover showing a dancer, a musician, and a jester within an ornate dark border",
+      "series": {
+        "name": "NPC Vault",
+        "number": 2
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 45,
+      "storeUrl": "https://www.drivethrurpg.com/en/product/585992",
+      "price": null
+    },
+    {
+      "id": "npc-vault-1-the-wicked",
+      "slug": "npc-vault-1-the-wicked",
+      "title": "NPC Vault 1, The Wicked: 20+ BBEGs for TTRPG",
+      "author": "Vampire Rabbit",
+      "category": "resource",
+      "categoryLabel": "Game master resource · 5e",
+      "tags": [
+        "NPCs",
+        "Villains",
+        "Antagonists",
+        "Lairs",
+        "One-shots",
+        "5e"
+      ],
+      "shortDescription": "25 fully developed villains with stat blocks, distinctive lairs, minions, and a dedicated mission and one-shot adventure for each.",
+      "description": "Every great campaign needs a villain worth remembering. **The Wicked** introduces **25 fully developed antagonists** for 5E campaigns, each designed to serve as the centerpiece of a one-shot, major story arc, or entire campaign. These villains offer complex motivations, personal histories, and dangerous ambitions that make them more than enemies to defeat.\n\nEach antagonist features a detailed backstory, behavior, goals, weaknesses, and a ready-to-use stat block. Their dossiers also include **distinctive lairs with lair actions**, magical items, secret and rumor tables, possessions, minions, sidekicks, and personal relationships. From loyal companions to bitter nemeses, these details create opportunities for intrigue, investigation, and character-driven conflict.\n\n**All 25 villains include their own dedicated mission and complete one-shot adventure**, providing Game Masters with ready-to-use scenarios and narrative hooks. Introduce them as standalone adversaries, recurring threats, or central figures whose schemes and relationships shape an entire campaign.",
+      "coverImage": "/assets/covers/npc-vault-1-the-wicked.webp",
+      "coverAlt": "NPC Vault 1: The Wicked cover showing an armored villain flanked by two figures within an ornate dark border",
+      "series": {
+        "name": "NPC Vault",
+        "number": 1
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 44,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "gods-and-avatars-egyptian-gods",
+      "slug": "gods-and-avatars-egyptian-gods",
+      "title": "Gods & Avatars: Egyptian Gods",
+      "author": "Vampire Rabbit",
+      "category": "resource",
+      "categoryLabel": "Game master resource",
+      "tags": [
+        "Egyptian mythology",
+        "Deities",
+        "Character options",
+        "5e"
+      ],
+      "shortDescription": "25 Egyptian deities with divine stat blocks, cleric domains, paladin oaths, sacred temples, priesthoods, and religious traditions.",
+      "description": "The gods of ancient Egypt are ready to shape the fate of your world. **Gods & Avatars: Egyptian Gods** introduces **25 Egyptian gods and goddesses** for 5e campaigns, from Ra, the Sun God, to Anubis, the Judge of Souls. Each deity is explored through its mythology, divine domain, behavior, relationships, and devoted followers.\n\nThe collection features **powerful divine stat blocks, cleric domains, paladin oaths**, and detailed descriptions of sacred temples, priesthoods, and religious practices. These entries combine divine abilities and character options with lore, temple features, sacred rituals, and the traditions of each faith.\n\nDesigned for Game Masters and players, the book offers resources for building Egyptian-inspired pantheons, creating divine characters, and introducing powerful celestial allies or adversaries. Use its deities, temples, and religious orders to develop adventures involving ancient prophecies, divine conflicts, and the influence of gods upon the mortal world.",
+      "coverImage": "/assets/covers/gods-and-avatars-egyptian-gods.webp",
+      "coverAlt": "Egyptian Gods cover showing Anubis holding a staff before pyramids within a hieroglyphic border",
+      "series": {
+        "name": "Gods & Avatars"
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 46,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "nightlife-manual",
+      "slug": "nightlife-manual",
+      "title": "Nightlife Manual",
+      "author": "Vampire Rabbit",
+      "category": "resource",
+      "categoryLabel": "Game master resource · 5e",
+      "tags": [
+        "Nighttime adventures",
+        "Monsters",
+        "NPCs",
+        "Items",
+        "Locations",
+        "Spells",
+        "Events",
+        "5e"
+      ],
+      "shortDescription": "A guide to nocturnal adventures with monster variants, new creatures, NPCs, items, locations, spells, and events across seven sections.",
+      "description": "Nightfall brings more than rest—it brings a world of hidden dangers and untold stories. **Nightlife Manual** expands nocturnal adventuring in **5e campaigns** with variations of familiar monsters like vampires and werewolves, entirely new night-dwelling creatures, and customizable traits that transform ordinary beings into denizens of the dark.\n\nThe book is organized into **7 sections: Variated Monsters, New Monsters, NPCs, Items, Locations, Spells, and Events**. These resources bring new possibilities for nighttime encounters and adventures, from secret romances and criminal schemes to forbidden rituals and supernatural mysteries.\n\nDesigned for Game Masters and players, Nightlife Manual offers tools for creating encounters, exploring shadowy environments, and weaving nighttime activities into existing campaigns. Use its creatures, locations, and magical resources to turn the hours between dusk and dawn into opportunities for exploration, intrigue, and danger.",
+      "coverImage": "/assets/covers/nightlife-manual.webp",
+      "coverAlt": "Nightlife Manual cover showing a shadowy creature with glowing blue eyes emerging through a torn view of a village",
+      "series": null,
+      "status": "published",
+      "featured": true,
+      "sortOrder": 47,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-discovery-and-exploration",
+      "slug": "1001-nights-discovery-and-exploration",
+      "title": "1001 Nights: D&D Discovery & Exploration One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Exploration",
+        "Discovery",
+        "Ancient ruins",
+        "Lost civilizations",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "100 one-shot adventures exploring uncharted lands, ancient ruins, lost civilizations, and mysterious realms, each with three possible endings.",
+      "description": "Beyond the edge of every map lies another story waiting to be uncovered. **1001 Nights: Volume 5 – Discovery & Exploration** brings together **100 one-shot adventures** centered on uncharted lands, ancient ruins, lost civilizations, and mysterious new realms. Part of a larger collection spanning 21 thematic categories, this volume places curiosity, discovery, and the dangers of the unknown at the heart of every adventure.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for expeditions into forgotten places, searches for lost artifacts, and encounters with mysteries beyond the known world.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played as standalone sessions or incorporated into ongoing campaigns. Send your players beyond familiar borders, reveal ancient secrets, and turn the thrill of exploration into memorable stories of wonder and danger.",
+      "coverImage": "/assets/covers/1001-nights-discovery-and-exploration.webp",
+      "coverAlt": "Discovery & Exploration cover showing two travelers approaching a colossal open-mouthed creature in a misty mountain valley",
+      "series": {
+        "name": "1001 Nights",
+        "number": 5
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 48,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-good-vs-evil",
+      "slug": "1001-nights-good-vs-evil",
+      "title": "1001 Nights: D&D Good vs. Evil One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Good vs. evil",
+        "Moral dilemmas",
+        "Divine crusades",
+        "Infernal bargains",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "44 one-shot adventures exploring moral dilemmas, divine crusades, infernal bargains, and the consequences of choosing sides, each with three possible endings.",
+      "description": "The battle between good and evil is rarely as simple as it seems. 1001 Nights: Volume 6 – Good vs. Evil presents 44 one-shot adventures exploring moral dilemmas, divine crusades, infernal bargains, fallen champions, and the consequences of choosing sides. Part of a larger collection spanning 21 thematic categories, this volume challenges players to question the boundaries between heroism, villainy, and personal conviction.\n\nEvery one-shot includes an overview, an adventure hook, five narrative steps, and three distinct endings with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving righteous causes, dangerous temptations, and difficult decisions that shape the course of each adventure.\n\nDesigned for Game Masters using any TTRPG ruleset, these adventures can be played independently or incorporated into ongoing campaigns. Confront powerful adversaries, navigate conflicting ideals, and explore what happens when doing the right thing comes at a terrible cost.",
+      "coverImage": "/assets/covers/1001-nights-good-vs-evil.webp",
+      "coverAlt": "Good vs. Evil cover showing a dark winged figure facing a radiant angel above fiery ruins",
+      "series": {
+        "name": "1001 Nights",
+        "number": 6
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 49,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-gothic-horror",
+      "slug": "1001-nights-gothic-horror",
+      "title": "1001 Nights: D&D Gothic Horror One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Gothic horror",
+        "Haunted estates",
+        "Curses",
+        "Supernatural mysteries",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "56 one-shot adventures exploring cursed bloodlines, haunted estates, forbidden knowledge, and tragic mysteries, each with three possible endings.",
+      "description": "Some secrets are better left buried, and some nightmares refuse to die. 1001 Nights: Volume 7 – Gothic Horror presents 56 one-shot adventures exploring cursed bloodlines, haunted estates, forbidden knowledge, and the darker corners of human nature. Part of a larger collection spanning 21 thematic categories, this volume immerses players in tales of isolation, supernatural dread, and tragic mysteries.\n\nEach one-shot includes an overview, an adventure hook, five narrative steps, and three distinct endings with their own consequences and rewards. Detailed locations and memorable NPCs provide the foundations for atmospheric stories involving spectral lovers, decaying grandeur, creeping madness, and the unsettling boundary between monsters and victims.\n\nDesigned for Game Masters using any TTRPG ruleset, these adventures can be played independently or incorporated into existing campaigns. Uncover disturbing secrets, confront supernatural horrors, and explore stories where tragedy and terror often walk hand in hand.",
+      "coverImage": "/assets/covers/1001-nights-gothic-horror.webp",
+      "coverAlt": "Gothic Horror cover showing a towering gothic church beneath a golden moon, surrounded by dark trees and lantern-lit steps",
+      "series": {
+        "name": "1001 Nights",
+        "number": 7
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 50,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-heros-journey",
+      "slug": "1001-nights-heros-journey",
+      "title": "1001 Nights: D&D Hero's Journey One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Heroic quests",
+        "Personal growth",
+        "Destiny",
+        "Mythic trials",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "44 one-shot adventures exploring courage, destiny, personal growth, and heroic trials, each with three possible endings.",
+      "description": "Every legend begins with a call to adventure. 1001 Nights: Volume 8 – Hero’s Journey presents 44 one-shot adventures centered on courage, personal growth, destiny, and the trials that shape extraordinary heroes. Part of a larger collection spanning 21 thematic categories, this volume explores the timeless journey from humble beginnings to life-changing discoveries and heroic achievements.\n\nEach one-shot features an overview, an adventure hook, five narrative steps, and three distinct endings with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for character-driven stories involving legendary quests, formidable adversaries, difficult sacrifices, and moments of personal transformation.\n\nDesigned for Game Masters using any TTRPG ruleset, these adventures can be played as standalone sessions or incorporated into ongoing campaigns. Challenge your players with mythic trials, test their resolve, and let their choices determine the heroes they ultimately become.",
+      "coverImage": "/assets/covers/1001-nights-heros-journey.webp",
+      "coverAlt": "Hero’s Journey cover showing a lone rider approaching a ruined castle gateway through an autumn woodland",
+      "series": {
+        "name": "1001 Nights",
+        "number": 8
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 51,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-magic",
+      "slug": "1001-nights-magic",
+      "title": "1001 Nights: D&D Magic One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Magic",
+        "Arcane mysteries",
+        "Cursed relics",
+        "Forbidden rituals",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "44 one-shot adventures exploring arcane wonders, dangerous enchantments, cursed relics, and forbidden rituals, each with three possible endings.",
+      "description": "What happens when magic becomes the mystery rather than the solution? **1001 Nights: Volume 9 – Magic** brings together **44 one-shot adventures** centered on arcane wonders, dangerous enchantments, and power that comes at a price. Part of a larger collection spanning 21 thematic categories, this volume explores everything from schools of wizardry and cursed relics to forbidden rituals and living spells.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for adventures involving ancient magical secrets, unpredictable spells, and supernatural mysteries.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played as standalone sessions or incorporated into ongoing campaigns. Uncover forgotten knowledge, confront the consequences of forbidden magic, and let your players discover whether arcane power is a gift, a temptation, or a threat.",
+      "coverImage": "/assets/covers/1001-nights-magic.webp",
+      "coverAlt": "Magic cover showing a spellcaster channeling brilliant green magic through a woodland",
+      "series": {
+        "name": "1001 Nights",
+        "number": 9
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 52,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-redemption",
+      "slug": "1001-nights-redemption",
+      "title": "1001 Nights: D&D Redemption One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Redemption",
+        "Forgiveness",
+        "Sacrifice",
+        "Personal growth",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "44 one-shot adventures exploring guilt, forgiveness, sacrifice, and second chances, each with three possible endings.",
+      "description": "The past cannot be undone, but the future may offer a second chance. **1001 Nights: Volume 15 – Redemption** presents **44 one-shot adventures** exploring guilt, forgiveness, sacrifice, and the struggle to make amends. Part of a larger collection spanning 21 thematic categories, this volume invites players into stories where past mistakes carry lasting consequences and redemption must often be earned.\n\nEach one-shot features **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for emotionally driven stories involving troubled pasts, difficult choices, broken trust, and opportunities for personal growth.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Confront the consequences of past actions, seek forgiveness, and explore whether courage, sacrifice, and compassion can overcome even the deepest regrets.",
+      "coverImage": "/assets/covers/1001-nights-redemption.webp",
+      "coverAlt": "Redemption cover showing an armored knight standing in a shaft of sunlight beneath an ornate stone arch",
+      "series": {
+        "name": "1001 Nights",
+        "number": 15
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 53,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-religions-and-temples",
+      "slug": "1001-nights-religions-and-temples",
+      "title": "1001 Nights: D&D Religions & Temples One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Religion",
+        "Temples",
+        "Divine intervention",
+        "Sacred rituals",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "45 one-shot adventures exploring divine intervention, sacred rituals, forgotten gods, and religious mysteries, each with three possible endings.",
+      "description": "Faith can inspire miracles, conceal ancient secrets, and ignite conflicts that shape entire civilizations. **1001 Nights: Volume 16 – Religions & Temples** presents **45 one-shot adventures** exploring divine intervention, sacred rituals, forgotten gods, and the mysteries of religious devotion. Part of a larger collection spanning 21 thematic categories, this volume takes players from magnificent temples to hidden shrines, where belief and divine power intertwine.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving holy quests, ancient religious secrets, spiritual trials, and conflicts among the faithful.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Explore sacred places, uncover forgotten traditions, and challenge your players with mysteries and moral dilemmas where faith, duty, and divine influence shape their decisions.",
+      "coverImage": "/assets/covers/1001-nights-religions-and-temples.webp",
+      "coverAlt": "Religions & Temples cover showing an armored knight in a red-and-white tabard holding a sword between towering gothic buildings",
+      "series": {
+        "name": "1001 Nights",
+        "number": 16
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 54,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-sacrifice",
+      "slug": "1001-nights-sacrifice",
+      "title": "1001 Nights: D&D Sacrifice One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Sacrifice",
+        "Personal loss",
+        "Moral dilemmas",
+        "Duty",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "44 one-shot adventures exploring personal loss, difficult choices, and the price of a greater purpose, each with three possible endings.",
+      "description": "Some victories demand more than courage—they demand sacrifice. **1001 Nights: Volume 18 – Sacrifice** presents **44 one-shot adventures** exploring personal loss, difficult choices, and the price of pursuing a greater purpose. Part of a larger collection spanning 21 thematic categories, this volume challenges players to decide what they are willing to surrender, from love and honor to safety and life itself.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for emotionally charged stories involving noble sacrifices, painful betrayals, moral dilemmas, and decisions with lasting consequences.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Confront impossible choices, explore the cost of duty and devotion, and create memorable stories where the greatest victories may come at the highest price.",
+      "coverImage": "/assets/covers/1001-nights-sacrifice.webp",
+      "coverAlt": "Sacrifice cover showing red-robed figures gathered around a stone altar during a ritual illuminated by green magic",
+      "series": {
+        "name": "1001 Nights",
+        "number": 18
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 55,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-survival",
+      "slug": "1001-nights-survival",
+      "title": "1001 Nights: D&D Survival One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Survival",
+        "Dangerous environments",
+        "Resourcefulness",
+        "Endurance",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "44 one-shot adventures exploring dangerous environments, desperate situations, and survival against overwhelming odds, each with three possible endings.",
+      "description": "When survival is at stake, every decision matters. **1001 Nights: Volume 20 – Survival** presents **44 one-shot adventures** centered on dangerous environments, desperate situations, and the struggle to stay alive against overwhelming odds. Part of a larger collection spanning 21 thematic categories, this volume challenges players to rely on their resourcefulness, determination, and quick thinking when safety is never guaranteed.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for tense scenarios involving hostile surroundings, immediate threats, and difficult decisions where mistakes can carry serious consequences.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Test your players' endurance, challenge their instincts, and create memorable stories where survival itself becomes the greatest achievement.",
+      "coverImage": "/assets/covers/1001-nights-survival.webp",
+      "coverAlt": "Survival cover showing a weary traveler drinking from a vessel beside a supply sack in a sunlit landscape",
+      "series": {
+        "name": "1001 Nights",
+        "number": 20
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 56,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-seafaring",
+      "slug": "1001-nights-seafaring",
+      "title": "1001 Nights: D&D Seafaring One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Seafaring",
+        "Maritime exploration",
+        "Pirates",
+        "Sea monsters",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "44 one-shot adventures exploring treacherous waters, pirate raids, uncharted islands, and mythical sea monsters, each with three possible endings.",
+      "description": "Beyond the horizon, every voyage promises adventure—and danger. **1001 Nights: Volume 19 – Seafaring** presents **44 one-shot adventures** centered on maritime exploration, pirate raids, mythical sea monsters, and the mysteries of the open ocean. Part of a larger collection spanning 21 thematic categories, this volume takes players across treacherous waters, uncharted islands, and dangerous territories where fortune and peril await.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving naval encounters, hidden discoveries, powerful maritime factions, and the unpredictable forces of the sea.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Chart unknown waters, confront legendary creatures, negotiate with dangerous factions, and lead your players through adventures where the next great discovery may lie just beyond the waves.",
+      "coverImage": "/assets/covers/1001-nights-seafaring.webp",
+      "coverAlt": "Seafaring cover showing a wooden sailing ship with billowing sails against a glowing sun and blue sky",
+      "series": {
+        "name": "1001 Nights",
+        "number": 19
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 57,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "1001-nights-underdogs-struggle",
+      "slug": "1001-nights-underdogs-struggle",
+      "title": "1001 Nights: D&D Underdog's Struggle One-shots",
+      "author": "Vampire Rabbit",
+      "category": "adventure",
+      "categoryLabel": "Adventure",
+      "tags": [
+        "Underdogs",
+        "Resilience",
+        "Social injustice",
+        "Class conflict",
+        "One-shots",
+        "System agnostic"
+      ],
+      "shortDescription": "51 one-shot adventures exploring overlooked heroes, impossible odds, social injustice, and unlikely victories, each with three possible endings.",
+      "description": "Great heroes don't always begin with power, privilege, or a fighting chance. **1001 Nights: Volume 21 – Underdog’s Struggle** presents **51 one-shot adventures** centered on overlooked heroes, impossible odds, social injustice, and the determination to rise above adversity. As the final volume in a collection spanning 21 thematic categories, it explores stories where courage and resilience challenge the established order.\n\nEach one-shot includes **an overview, an adventure hook, five narrative steps, and three distinct endings** with their own consequences and rewards. Detailed locations and key NPCs provide the foundations for stories involving class conflict, personal struggles, resistance against oppression, and unlikely victories.\n\nDesigned for Game Masters using **any TTRPG ruleset**, these adventures can be played independently or incorporated into ongoing campaigns. Stand alongside the underestimated, confront powerful adversaries, and create memorable stories where even the smallest victories can change the course of history.",
+      "coverImage": "/assets/covers/1001-nights-underdogs-struggle.webp",
+      "coverAlt": "Underdog’s Struggle cover showing a grinning hooded figure leaning against a stone wall, with an armored guard in the background",
+      "series": {
+        "name": "1001 Nights",
+        "number": 21
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 58,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "rumrunner-cartel",
+      "slug": "rumrunner-cartel",
+      "title": "Rumrunner Cartel: D&D Pirate, Smuggler & Thief Organizations",
+      "author": "Black Cube Games",
+      "category": "resource",
+      "categoryLabel": "Game master resource",
+      "tags": [
+        "Pirates",
+        "Smugglers",
+        "Thieves",
+        "Criminal organizations",
+        "Factions",
+        "System agnostic"
+      ],
+      "shortDescription": "27 pirate, smuggler, and thief organizations with histories, hierarchies, faction abilities, NPC stat blocks, adventure hooks, and maps.",
+      "description": "Fortunes are made beyond the reach of the law, where every cargo hold hides a secret and every deal carries a risk. **Rumrunner Cartel**, one of the books in the **four-part Order of Criminals series**, introduces **27 fully Developed pirate, Smuggler, and Thief organizations** for fantasy roleplaying campaigns. Together, the four books explore **100 criminal organizations**, with this volume focusing on outlaw crews, illicit trade networks, daring heists, and the pursuit of wealth through deception and adventure.\n\nEach organization features **detailed histories, goals, hierarchies, codes of conduct, bases of operation, membership traditions, and hidden secrets**. The collection also includes **unique faction abilities, special artifacts, NPC stat blocks, adventure hooks, encounter tables, and maps**, providing practical resources for bringing these criminal enterprises into play.\n\nDesigned for Game Masters using **any fantasy TTRPG ruleset**, Rumrunner Cartel offers factions that can become dangerous rivals, questionable allies, or employers promising riches. Create adventures around treasure hunts, contraband shipments, elaborate robberies, pirate raids, and shifting allegiances where fortune favors the cunning and betrayal is never far away.",
+      "coverImage": "/assets/covers/rumrunner-cartel.webp",
+      "coverAlt": "Rumrunner Cartel cover showing a white-haired pirate holding a curved blade and pistol against a dark harbor backdrop",
+      "series": {
+        "name": "Order of Criminals"
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 59,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "garrote-guild",
+      "slug": "garrote-guild",
+      "title": "Garrote Guild: D&D Assassin & Spy Organizations",
+      "author": "Black Cube Games",
+      "category": "resource",
+      "categoryLabel": "Game master resource",
+      "tags": [
+        "Assassins",
+        "Spies",
+        "Espionage",
+        "Criminal organizations",
+        "Factions",
+        "System agnostic"
+      ],
+      "shortDescription": "18 assassin and spy organizations with histories, hierarchies, faction abilities, NPC stat blocks, adventure hooks, and maps.",
+      "description": "The deadliest organizations are often the ones nobody knows exist. **Garrote Guild**, one of the books in the **four-part Order of Criminals series**, introduces **18 fully developed Assassin and Spy organizations** for fantasy roleplaying campaigns. Together, the series explores **100 criminal organizations**, with this volume focusing on covert operations, political manipulation, espionage, and assassination carried out far from the public eye.\n\nEach organization features **detailed histories, goals, hierarchies, codes of conduct, headquarters, membership traditions, and hidden secrets**. The collection also includes **unique faction abilities, special artifacts, NPC stat blocks, adventure hooks, encounter tables, and maps**, providing Game Masters with resources for bringing these secretive organizations into their campaigns.\n\nDesigned for Game Masters using **any fantasy TTRPG ruleset**, Garrote Guild offers factions that can operate as unseen adversaries, clandestine allies, or employers offering dangerous assignments. Build adventures around infiltration, intelligence gathering, sabotage, political conspiracies, and targeted assassinations, where information is power and even the closest ally may be hiding an agenda.",
+      "coverImage": "/assets/covers/garrote-guild.webp",
+      "coverAlt": "Garrote Guild cover showing a hooded assassin wearing a pale beaked mask and a dark red cloak",
+      "series": {
+        "name": "Order of Criminals"
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 60,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "dagger-brigade",
+      "slug": "dagger-brigade",
+      "title": "Dagger Brigade: D&D Thug Organizations",
+      "author": "Black Cube Games",
+      "category": "resource",
+      "categoryLabel": "Game master resource",
+      "tags": [
+        "Thugs",
+        "Street gangs",
+        "Criminal organizations",
+        "Factions",
+        "Turf wars",
+        "System agnostic"
+      ],
+      "shortDescription": "23 thug organizations with histories, hierarchies, faction abilities, cursed artifacts, NPC stat blocks, adventure hooks, and maps.",
+      "description": "On the streets, power is earned through fear, loyalty, and violence. **Dagger Brigade**, one of the books in the **four-part Order of Criminals series**, introduces **23 fully developed Thug organizations** for fantasy roleplaying campaigns. Together, the four books explore **100 criminal organizations**, from ruthless street gangs to powerful underworld factions. In this volume, territorial disputes, brutal rivalries, and shifting loyalties define a world where survival often depends on strength and intimidation.\n\nEach organization features **detailed histories, goals, hierarchies, codes of conduct, headquarters, membership traditions, and hidden secrets**. The collection also includes **unique faction abilities, cursed artifacts, NPC stat blocks, adventure hooks, encounter tables, and maps**, providing practical resources for bringing these dangerous groups into play.\n\nDesigned for Game Masters using **any fantasy TTRPG ruleset**, Dagger Brigade offers factions that can serve as unpredictable enemies, uneasy allies, or potential employers. Use their rivalries, personal vendettas, and shifting loyalties to create turf wars, criminal investigations, dangerous alliances, and adventures where survival depends on knowing whom to trust.",
+      "coverImage": "/assets/covers/dagger-brigade.webp",
+      "coverAlt": "Dagger Brigade cover showing a tattooed gang member wearing a broad-brimmed hat and carrying curved blades",
+      "series": {
+        "name": "Order of Criminals"
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 61,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "criminal-syndicates",
+      "slug": "criminal-syndicates",
+      "title": "Criminal Syndicates: D&D Criminal Organizations",
+      "author": "Black Cube Games",
+      "category": "resource",
+      "categoryLabel": "Game master resource · 5e",
+      "tags": [
+        "Criminal organizations",
+        "Factions",
+        "Underworld intrigue",
+        "Moral dilemmas",
+        "5e"
+      ],
+      "shortDescription": "21 criminal organizations with histories, codes of conduct, faction abilities, NPC stat blocks, magical artifacts, adventure hooks, and maps.",
+      "description": "Not every outlaw is a villain, and not every criminal organization operates without principles. **Criminal Syndicates** introduces **21 fully developed criminal organizations** for 5e campaigns, exploring the complex motivations, methods, and moral boundaries of those who operate outside the law. Each faction follows its own philosophy, hierarchy, and code of conduct, challenging conventional ideas of crime and justice.\n\nEach organization features **detailed histories, leadership, membership, headquarters, goals, secrets, and unique abilities**, alongside ratings for wealth, influence, military strength, and other organizational capabilities. The book also includes **NPC stat blocks, magical artifacts, encounter tables, adventure hooks, and maps**, providing practical resources for incorporating these factions into play.\n\nDesigned for Game Masters, Criminal Syndicates offers organizations that can serve as dangerous adversaries, uneasy allies, or unexpected patrons. Use their hidden agendas, internal conflicts, and questionable methods to create investigations, underworld intrigue, and adventures where the line between lawful and righteous is rarely clear.",
+      "coverImage": "/assets/covers/criminal-syndicates.webp",
+      "coverAlt": "Criminal Syndicates cover showing hooded figures gathered around a map at a candlelit table within an ornate dark border",
+      "series": {
+        "name": "Order & Guild",
+        "number": 2
+      },
+      "status": "published",
+      "featured": true,
+      "sortOrder": 62,
+      "storeUrl": null,
+      "price": null
+    },
+    {
+      "id": "order-of-mercenaries",
+      "slug": "order-of-mercenaries",
+      "title": "Order of Mercenaries: 20+ Mercenary Groups for D&D",
+      "author": "Black Cube Games",
+      "category": "resource",
+      "categoryLabel": "Game master resource · 5e",
+      "tags": [
+        "Mercenaries",
+        "Factions",
+        "Contracts",
+        "Organizations",
+        "Espionage",
+        "5e"
+      ],
+      "shortDescription": "20 mercenary organizations with headquarters, leaders, NPC stat blocks, contract requests, rumor tables, and faction-specific abilities.",
+      "description": "Every contract has a price, and every company has its own rules. **Order of Mercenaries** introduces **20 fully developed mercenary organizations** for fantasy roleplaying campaigns, specializing in protection, investigation, recovery, enforcement, espionage, and other dangerous assignments. Each faction has its own identity, history, code of conduct, services, and competing loyalties.\n\nEvery organization includes detailed headquarters, leadership, membership, activities, secrets, and distinctive magical artifacts. Their profiles also feature **ready-to-use NPC stat blocks, rumor tables, contract requests, and faction-specific abilities**. Additional details about recruitment, traditions, and membership benefits bring these organizations to life beyond their individual assignments.\n\nDesigned for Game Masters, these factions can serve as employers, allies, rivals, or powerful institutions shaping regional politics. Use their contracts to create standalone adventures, introduce moral dilemmas, or build interconnected campaigns driven by competing organizations and hidden agendas.",
+      "coverImage": "/assets/covers/order-of-mercenaries.webp",
+      "coverAlt": "Order of Mercenaries cover showing a sealed parchment contract before shadowy armed figures within a gold border",
+      "series": null,
+      "status": "published",
+      "featured": true,
+      "sortOrder": 63,
       "storeUrl": null,
       "price": null
     }
