@@ -1048,7 +1048,8 @@
       "featured": true,
       "sortOrder": 43,
       "storeUrl": null,
-      "price": null
+      "price": null,
+      "heroPosition": "left"
     },
     {
       "id": "npc-vault-2-the-entertainers",
@@ -1507,7 +1508,8 @@
       "featured": true,
       "sortOrder": 59,
       "storeUrl": null,
-      "price": null
+      "price": null,
+      "heroPosition": "right"
     },
     {
       "id": "garrote-guild",
@@ -1617,7 +1619,8 @@
       "featured": true,
       "sortOrder": 63,
       "storeUrl": null,
-      "price": null
+      "price": null,
+      "heroPosition": "front"
     }
   ]
 }
