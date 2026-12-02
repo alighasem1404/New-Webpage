@@ -3,12 +3,18 @@ const libraryFilters = [...document.querySelectorAll('[data-library-filter]')];
 const catalogResult = document.querySelector('#catalog-result');
 const catalogEmpty = document.querySelector('#catalog-empty');
 const catalogGrid = document.querySelector('#catalog-grid');
+const catalogPagination = document.querySelector('#catalog-pagination');
+const catalogPageCount = document.querySelector('#catalog-page-count');
+const catalogPrevious = document.querySelector('#catalog-previous');
+const catalogNext = document.querySelector('#catalog-next');
 const libraryHeroArt = document.querySelector('#library-hero-art');
 const allFeaturedCount = document.querySelector('#all-featured-count');
 
 let catalogBooks = [];
 let libraryCards = [];
 let activeLibraryFilter = 'all';
+const booksPerPage = 12;
+let currentCatalogPage = 1;
 const libraryViewStorageKey = 'verseluft.library.view';
 let libraryLoaded = false;
 let restoringLibraryScroll = false;
@@ -178,8 +184,8 @@ function createBookCard(book) {
   titleLink.tabIndex = -1;
   title.append(titleLink);
   copy.append(title);
-  if (book.author) copy.append(createTextElement('p', 'book-card-type', `By ${book.author}`));
-  copy.append(createTextElement('p', 'book-card-type', book.categoryLabel));
+  if (book.author) copy.append(createTextElement('p', 'book-card-author', `By ${book.author}`));
+  copy.append(createTextElement('p', 'book-card-type book-card-category', book.categoryLabel));
   copy.append(createTextElement('p', '', book.shortDescription));
 
   const detailsButton = document.createElement('a');
@@ -218,14 +224,17 @@ function renderHeroCovers(books) {
 
 function updateLibrary() {
   const query = librarySearch.value;
-  let shown = 0;
-
-  libraryCards.forEach((card) => {
+  const matchingCards = libraryCards.filter((card) => {
     const matchesCategory = activeLibraryFilter === 'all' || card.dataset.category === activeLibraryFilter;
     const matchesSearch = matchesLibrarySearch(card.dataset.search, query);
-    card.hidden = !(matchesCategory && matchesSearch);
-    if (!card.hidden) shown += 1;
+    return matchesCategory && matchesSearch;
   });
+  const shown = matchingCards.length;
+  const pageCount = Math.max(1, Math.ceil(shown / booksPerPage));
+  currentCatalogPage = Math.min(currentCatalogPage, pageCount);
+  const pageStart = (currentCatalogPage - 1) * booksPerPage;
+  const visibleCards = new Set(matchingCards.slice(pageStart, pageStart + booksPerPage));
+  libraryCards.forEach((card) => { card.hidden = !visibleCards.has(card); });
 
   catalogEmpty.hidden = shown > 0;
   catalogEmpty.textContent = catalogBooks.length
@@ -233,8 +242,22 @@ function updateLibrary() {
     : 'There are no featured books to show right now.';
   catalogGrid.classList.toggle('has-single-result', shown === 1);
   catalogGrid.dataset.resultCount = String(shown);
-  catalogResult.textContent = `Showing ${shown} ${shown === 1 ? 'featured title' : 'featured titles'}`;
+  catalogResult.textContent = `Showing ${shown ? pageStart + 1 : 0}–${Math.min(pageStart + booksPerPage, shown)} of ${shown} ${shown === 1 ? 'featured title' : 'featured titles'}`;
+  catalogPagination.hidden = shown <= booksPerPage;
+  catalogPageCount.textContent = `Page ${currentCatalogPage} of ${pageCount}`;
+  catalogPrevious.disabled = currentCatalogPage <= 1;
+  catalogNext.disabled = currentCatalogPage >= pageCount;
 }
+
+function changeCatalogPage(direction) {
+  currentCatalogPage += direction;
+  updateLibrary();
+  saveLibraryView();
+  document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+catalogPrevious.addEventListener('click', () => changeCatalogPage(-1));
+catalogNext.addEventListener('click', () => changeCatalogPage(1));
 
 function renderLibrary(books) {
   renderHeroCovers(books);
@@ -272,6 +295,7 @@ async function loadLibrary() {
 libraryFilters.forEach((button) => {
   button.addEventListener('click', () => {
     cancelLibraryScrollRestore();
+    currentCatalogPage = 1;
     applyLibraryView({ query: librarySearch.value, category: button.dataset.libraryFilter });
     updateLibrary();
     saveLibraryView();
@@ -280,6 +304,7 @@ libraryFilters.forEach((button) => {
 
 librarySearch.addEventListener('input', () => {
   cancelLibraryScrollRestore();
+  currentCatalogPage = 1;
   updateLibrary();
   saveLibraryView();
 });

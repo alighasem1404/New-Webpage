@@ -26,9 +26,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=20261025-footer-placeholders-hidden" />
-    <link rel="stylesheet" href="/library/library.css?v=20261104-keyboard-focus" />
+    <link rel="stylesheet" href="/library/library.css?v=20261202-mobile-hierarchy" />
     <link rel="stylesheet" href="/responsive.css?v=20261028-library-type-scale" />
-    <script src="/library/library.js?v=20261116-catalog" defer></script>
+    <script src="/library/library.js?v=20261202-mobile-hierarchy" defer></script>
     <link rel="stylesheet" href="/scroll-to-top.css?v=20261019" />
       <link rel="stylesheet" href="/typography.css?v=20261104" />
       <link rel="stylesheet" href="/buttons.css?v=20261104" />
@@ -85,6 +85,11 @@
 
           <p class="catalog-result" id="catalog-result" aria-live="polite">Loading featured titles…</p>
           <div class="catalog-grid" id="catalog-grid" aria-busy="true"></div>
+          <nav class="catalog-pagination" id="catalog-pagination" aria-label="Catalog pages" hidden>
+            <button class="catalog-page-button" id="catalog-previous" type="button" aria-label="Previous page">← Previous</button>
+            <span class="catalog-page-count" id="catalog-page-count" aria-live="polite"></span>
+            <button class="catalog-page-button" id="catalog-next" type="button" aria-label="Next page">Next →</button>
+          </nav>
           <p class="catalog-empty" id="catalog-empty" hidden>No featured books match that search. Try a different title or category.</p>
           <p class="catalog-footnote"><span aria-hidden="true">✦</span> Verseluft publishes for both the 2014 and 2024 D&amp;D rules. Confirm each book’s rules version before play.</p>
         </section>
