@@ -184,7 +184,7 @@ function createBookCard(book) {
   titleLink.tabIndex = -1;
   title.append(titleLink);
   copy.append(title);
-  if (book.author) copy.append(createTextElement('p', 'book-card-author', `By ${book.author}`));
+  copy.append(createTextElement('p', 'book-card-author', book.author ? `By ${book.author}` : '\u00a0'));
   copy.append(createTextElement('p', 'book-card-type book-card-category', book.categoryLabel));
   copy.append(createTextElement('p', '', book.shortDescription));
 

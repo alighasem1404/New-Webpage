@@ -12,9 +12,10 @@
 .book-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 20px; margin-bottom: 52px; color: #847c6d; font-size: 11px; }
 .book-breadcrumb a:hover { color: var(--ink); }
 .book-breadcrumb [aria-current="page"] { max-width: min(45vw, 380px); overflow: hidden; color: var(--orange); text-overflow: ellipsis; white-space: nowrap; }
-.book-detail-layout { display: grid; grid-template-columns: minmax(300px, .82fr) minmax(0, 1.18fr); gap: clamp(54px, 9vw, 132px); align-items: center; }
-.book-detail-art { position: relative; width: min(100%, 420px); justify-self: center; margin: 0; padding: 12px; border: 1px solid rgba(210,168,70,.52); background: linear-gradient(140deg, #2a2115, #110d09 40%, #21190e); box-shadow: 15px 18px 0 rgba(210,168,70,.09), 0 32px 75px rgba(0,0,0,.55); transform: rotate(-1.4deg); will-change: transform; }
+.book-detail-layout { display: grid; grid-template-columns: minmax(300px, .82fr) minmax(0, 1.18fr); gap: clamp(54px, 9vw, 132px); align-items: stretch; }
+.book-detail-art { position: relative; width: min(100%, 460px); justify-self: center; align-self: start; margin: 0 10px 8px 0; padding: 12px; border: 1px solid rgba(210,168,70,.52); background: linear-gradient(140deg, #2a2115, #110d09 40%, #21190e); box-shadow: 1px 0 0 #b49b72, 4px 2px 0 #493522, 8px 4px 0 #21180e, 14px 18px 0 rgba(210,168,70,.09), 0 32px 75px rgba(0,0,0,.55); transform: perspective(1200px) rotateY(-5deg) rotateZ(-1deg); transform-origin: center; will-change: transform; }
 .book-detail-art::before { position: absolute; z-index: 1; inset: 12px; border: 1px solid rgba(252,230,207,.28); background: linear-gradient(90deg, rgba(252,230,207,.15), transparent 3%, transparent 95%, rgba(0,0,0,.43) 98%, rgba(252,230,207,.2)), linear-gradient(180deg, rgba(252,230,207,.12), transparent 4%, transparent 97%, rgba(0,0,0,.5)); content: ''; pointer-events: none; }
+.book-detail-art::after { position: absolute; z-index: 1; top: 13px; bottom: 13px; left: 13px; width: clamp(12px, 4%, 20px); background: linear-gradient(90deg, rgba(15,10,7,.9), rgba(252,230,207,.3) 34%, rgba(15,10,7,.16) 72%, transparent); box-shadow: 2px 0 5px rgba(0,0,0,.48); content: ''; pointer-events: none; }
 .book-detail-art img { display: block; width: 100%; height: auto; aspect-ratio: 8.5 / 11; object-fit: contain; background: #17120d; box-shadow: 0 15px 32px rgba(0,0,0,.34); }
 .book-detail-art figcaption { position: absolute; z-index: 2; right: 21px; bottom: 22px; left: 21px; display: flex; justify-content: space-between; gap: 12px; color: #fce6cf; font: 600 8px 'Unbounded', sans-serif; letter-spacing: .09em; text-shadow: 0 1px 6px #000; }
 .book-detail-art figcaption span:first-child { color: var(--orange); }
@@ -24,19 +25,20 @@
 .book-detail-hero[data-motion="sweep"]::after { inset: 0 auto 0 -30%; width: 32%; opacity: .8; background: linear-gradient(90deg, transparent, rgba(210,168,70,.17), rgba(252,230,207,.08), transparent); filter: blur(12px); transform: skewX(-14deg); animation: bookLightSweep 9s ease-in-out infinite; }
 .book-detail-hero[data-motion="stars"]::after { background-image: radial-gradient(circle, rgba(252,230,207,.76) 0 1px, transparent 1.8px), radial-gradient(circle, rgba(210,168,70,.75) 0 1.1px, transparent 2px), radial-gradient(circle, rgba(252,230,207,.48) 0 .8px, transparent 1.7px); background-position: 0 0, 45px 70px, 115px 24px; background-size: 170px 190px, 260px 230px, 330px 280px; opacity: .29; animation: bookStarDrift 24s linear infinite; }
 .book-detail-hero[data-motion="tilt"] .book-detail-art { animation: bookCoverTilt 6.5s ease-in-out infinite alternate; }
-.book-detail-copy { max-width: 620px; }
+.book-detail-copy { display: flex; max-width: 620px; flex-direction: column; }
 .book-detail-copy .library-kicker { margin-bottom: 24px; }
 .book-detail-copy .library-kicker em { font: inherit; font-style: normal; }
 .book-detail-copy h1 { max-width: 720px; margin: 0; color: var(--ink); font: 600 clamp(38px, 5.5vw, 72px)/1.1 'Unbounded', sans-serif; letter-spacing: .012em; overflow-wrap: anywhere; }
 .book-detail-subtitle { max-width: 550px; margin: 26px 0 14px; color: #e7d9c3; font: italic 21px/1.5 'IBM Plex Serif', Georgia, serif; }
 .book-detail-description { max-width: 560px; margin: 0; color: #a99d89; font: 15px/1.8 'IBM Plex Serif', Georgia, serif; }
+.book-detail-description[hidden] { display: none; }
 .book-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; margin: 36px 0 24px; padding: 21px 0; border-top: 1px solid rgba(252,230,207,.18); border-bottom: 1px solid rgba(252,230,207,.18); }
 .book-facts > div { min-width: 0; }
 .book-facts dt { margin-bottom: 8px; color: #817768; font: 600 8px 'Unbounded', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 .book-facts dd { margin: 0; color: #e7d9c3; font: 13px/1.5 'IBM Plex Serif', Georgia, serif; }
 .book-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
 .book-tags span { padding: 8px 10px; border: 1px solid rgba(210,168,70,.34); color: #c7b99f; font: 600 8px 'DM Sans', sans-serif; letter-spacing: .07em; text-transform: uppercase; }
-.book-price { display: flex; align-items: baseline; gap: 15px; margin: -9px 0 26px; }
+.book-price { display: flex; align-items: baseline; gap: 15px; margin: auto 0 20px; padding-top: 22px; }
 .book-price span { color: #817768; font: 600 8px 'Unbounded', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 .book-price strong { color: var(--orange); font: 600 18px/1.2 'IBM Plex Serif', Georgia, serif; }
 .book-detail-actions { display: flex; flex-wrap: wrap; gap: 23px; align-items: center; }
@@ -125,7 +127,7 @@ body:has(.book-pdf-preview.is-fullscreen) .motion-test-tool, body:has(.book-pdf-
 .related-book-card { min-width: 0; padding-bottom: 15px; border-bottom: 1px solid rgba(252,230,207,.14); }
 .related-book-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 8.5 / 11; background: #1c1712; }
 .related-book-cover::after { position: absolute; inset: 0; border: 1px solid rgba(252,230,207,.26); background: linear-gradient(90deg, rgba(252,230,207,.12), transparent 3%, transparent 95%, rgba(0,0,0,.42)); content: ''; pointer-events: none; }
-.related-book-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.related-book-cover img { display: block; width: 100%; height: 100%; object-fit: contain; background: #17120d; transition: transform .35s ease; }
 .related-book-card:hover .related-book-cover img { transform: scale(1.04); }
 .related-book-copy { padding: 14px 2px 0; }
 .related-book-type { margin: 0 0 8px; color: var(--orange); font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -152,10 +154,10 @@ body:has(.book-pdf-preview.is-fullscreen) .motion-test-tool, body:has(.book-pdf-
 .book-not-found .book-detail-art img { display: none; }
 .book-not-found .book-detail-copy { padding: 40px 0; }
 @keyframes bookOrbitBreathe { from { opacity: .45; transform: translateY(-44%) scale(.94); } to { opacity: 1; transform: translateY(-44%) scale(1.05); } }
-@keyframes bookCoverFloat { from { transform: translateY(-7px) rotate(-1.4deg); } to { transform: translateY(10px) rotate(.2deg); } }
+@keyframes bookCoverFloat { from { transform: perspective(1200px) translateY(-5px) rotateY(-5deg) rotateZ(-1deg); } to { transform: perspective(1200px) translateY(7px) rotateY(-3deg) rotateZ(.2deg); } }
 @keyframes bookLightSweep { 0%, 12% { left: -35%; opacity: 0; } 25% { opacity: .9; } 62% { opacity: .45; } 88%, 100% { left: 110%; opacity: 0; } }
 @keyframes bookStarDrift { from { background-position: 0 0, 45px 70px, 115px 24px; } to { background-position: 90px -110px, -75px -130px, 210px -180px; } }
-@keyframes bookCoverTilt { from { transform: perspective(1100px) rotateY(-5deg) rotateX(1.5deg) rotateZ(-1.4deg); } to { transform: perspective(1100px) rotateY(5deg) rotateX(-1deg) rotateZ(.5deg); } }
+@keyframes bookCoverTilt { from { transform: perspective(1200px) rotateY(-5deg) rotateX(1deg) rotateZ(-1deg); } to { transform: perspective(1200px) rotateY(3deg) rotateX(-.5deg) rotateZ(.3deg); } }
 @keyframes fireflyDrift { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes fireflyFlash { 0%, 30%, 100% { opacity: 0; box-shadow: 0 0 0 0 rgba(239,202,90,0); } 5% { opacity: 1; box-shadow: 0 0 16px 4px rgba(239,202,90,.85); } }
 @media (max-width: 900px) {
