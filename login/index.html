@@ -13,11 +13,17 @@
       <link rel="stylesheet" href="/layout.css?v=20261109-arrow-hover" />
 <link rel="stylesheet" href="/library/book.css">
   <script src="/library/fireflies.js" defer></script>
-  <link rel="stylesheet" href="account.css?v=20261202-cut-corners">
+  <link rel="stylesheet" href="account.css?v=20261205-login-polish">
 </head>
 <body>
-  <main class="account-stage book-detail-hero" data-motion="aura">
-    <div class="book-detail-orbit" aria-hidden="true"></div>
+  <main class="account-stage book-detail-hero">
+    <div class="hero-carousel-hero account-background" aria-hidden="true">
+      <div class="hero-carousel-stage">
+        <div class="hero-carousel-row hero-carousel-row-one"><img src="/assets/covers/Tal Doluth cover.webp" alt="" width="247" height="320" fetchpriority="high" decoding="async"></div>
+        <div class="hero-carousel-row hero-carousel-row-two"></div>
+        <div class="hero-carousel-row hero-carousel-row-three"></div>
+      </div>
+    </div>
     <div class="book-fireflies" id="book-fireflies" aria-hidden="true"></div>
     <section class="account-panel" aria-labelledby="heading">
       <a class="brand account-brand" href="/" aria-label="Verseluft home"><img class="brand-logo" src="/assets/images/Verseluft logo.webp" alt=""><span class="brand-copy"><span class="brand-name">Verseluft</span><small class="brand-descriptor">Tabletop RPG publishing</small></span></a>
@@ -40,6 +46,7 @@
       <noscript>Enable JavaScript to sign in.</noscript>
     </section>
   </main>
+  <script src="/hero-carousel.js?v=20261205-shared" defer></script>
   <script type="module" src="account.js"></script>
 </body>
 </html>
