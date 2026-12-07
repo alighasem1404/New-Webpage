@@ -60,6 +60,9 @@
     let remoteProjects = [];
     try {
       const response = await fetch('/dashboard/api/projects.php', { credentials: 'same-origin', cache: 'no-store' });
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error(`Project service returned HTTP ${response.status} without JSON`);
+      }
       const payload = await response.json();
       if (!response.ok || !Array.isArray(payload.projects) || !payload.csrfToken) throw new Error(payload.error || `Project service returned ${response.status}`);
       csrfToken = payload.csrfToken;
@@ -73,7 +76,7 @@
         daysRemaining: project.daysRemaining, backers: project.backers, progressWidth: project.progressWidth, link: project.link
       }));
     } catch (error) {
-      console.error('The protected project service is unavailable.', error);
+      if (!isLocalPreview) console.error('The protected project service is unavailable.', error);
       if (isLocalPreview) {
         try {
           const response = await fetch('/projects/data/projects.json', { cache: 'no-store' });

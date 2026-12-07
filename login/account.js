@@ -19,6 +19,8 @@ function setMode(create) {
 }
 
 async function start() {
+  const knownAccount = document.cookie.split(';').some(cookie => cookie.trim() === 'verseluftKnownAccount=1');
+  setMode(!knownAccount); // Visitors can still switch tabs manually.
   byId('signup').onclick = () => setMode(true);
   byId('login').onclick = () => setMode(false);
   if (!firebaseConfig.apiKey || !firebaseConfig.authDomain || !firebaseConfig.projectId) {
@@ -59,6 +61,11 @@ async function start() {
         'auth/invalid-credential': 'Check your email and password and try again.',
         'auth/email-already-in-use': 'Try signing in with this email.',
         'auth/weak-password': 'Choose a stronger password.',
+        'auth/network-request-failed': 'Could not reach the sign-in service. Check your connection and try again.',
+        'auth/too-many-requests': 'Too many attempts. Wait a few minutes and try again.',
+        'auth/unauthorized-domain': 'Google sign-in is unavailable on this site address.',
+        'auth/operation-not-allowed': 'This sign-in method is currently unavailable.',
+        'auth/account-exists-with-different-credential': 'Sign in using the method you originally used for this email.',
         'auth/popup-blocked': 'Allow pop-ups to continue with Google.',
         'auth/popup-closed-by-user': 'Google sign-in was closed.'
       };
@@ -68,7 +75,13 @@ async function start() {
       render(auth.currentUser);
     }
   }
-  sdk.onAuthStateChanged(auth, render);
+  sdk.onAuthStateChanged(auth, user => {
+    if (user) {
+      document.cookie = 'verseluftKnownAccount=1; Max-Age=31536000; Path=/; SameSite=Lax' +
+        (location.protocol === 'https:' ? '; Secure' : '');
+    }
+    render(user);
+  });
   status.textContent = '';
   byId('google').onclick = () => run(() => sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider()));
   byId('logout').onclick = () => run(async () => {
