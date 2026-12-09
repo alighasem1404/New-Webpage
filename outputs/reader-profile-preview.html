@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Profile preview | Verseluft</title>
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/responsive.css">
+  <link rel="stylesheet" href="/typography.css">
+  <link rel="stylesheet" href="/buttons.css">
+  <link rel="stylesheet" href="/layout.css">
+  <link rel="stylesheet" href="/profile/profile.css">
+  <script type="module" src="/outputs/reader-profile-preview.js"></script>
+</head>
+<body class="reader-profile">
+  <div class="site-shell">
+    <header class="site-header reader-header">
+      <a class="brand" href="/" aria-label="Verseluft home">
+        <img class="brand-logo" src="/assets/images/Verseluft%20logo.webp" alt="" width="2048" height="2048">
+        <span class="brand-copy"><span class="brand-name">Verseluft</span><small class="brand-descriptor">Tabletop RPG publishing</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="small-button" href="/library/">Browse Library <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+  </div>
+  <main class="reader-main">
+    <header class="reader-intro">
+      <div class="reader-profile-heading">
+        <h1>Your profile</h1>
+        <p id="reader-identity" class="reader-profile-name">Avery Rivers</p>
+      </div>
+      <div class="reader-avatar-editor">
+        <div class="reader-avatar" aria-hidden="true">
+          <span id="reader-initials">AR</span>
+          <img id="reader-photo" alt="" hidden>
+        </div>
+        <div class="reader-avatar-actions">
+          <button type="button" class="reader-avatar-action" id="reader-avatar-choose">Change avatar</button>
+          <button type="button" class="reader-avatar-action" id="reader-avatar-reset" hidden>Use default avatar</button>
+          <input type="file" id="reader-avatar-file" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <p id="reader-avatar-status" class="reader-status" role="status"></p>
+      </div>
+    </header>
+    <div class="reader-grid">
+      <section class="reader-panel" aria-labelledby="reader-details">
+        <h2 id="reader-details">Profile details</h2>
+        <form id="reader-form">
+          <div class="reader-fields">
+            <label>First name<input id="reader-first" value="Avery" required maxlength="100"></label>
+            <label>Last name <span class="reader-muted">(optional)</span><input id="reader-last" value="Rivers" maxlength="100"></label>
+          </div>
+          <label for="reader-role">At the table <span class="reader-muted">(optional)</span></label>
+          <div class="reader-select">
+            <select id="reader-role">
+              <option value="">Choose a role</option>
+              <option value="gm" selected>Game Master</option>
+              <option value="player">Player</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+          <div class="reader-actions">
+            <button type="submit" class="reader-button reader-primary">Save profile</button>
+          </div>
+          <p id="reader-form-status" class="reader-status" role="status"></p>
+        </form>
+      </section>
+      <section class="reader-panel reader-settings" aria-labelledby="account-settings">
+        <h2 id="account-settings">Account settings</h2>
+        <p class="reader-email">avery@example.com</p>
+        <p class="reader-muted">Email verified</p>
+        <div class="reader-actions">
+          <button type="button" class="reader-button" disabled>Send password reset link</button>
+        </div>
+        <button type="button" class="reader-button" id="reader-sign-out" disabled>Sign out</button>
+      </section>
+      <section class="reader-panel reader-shelf" aria-labelledby="purchased-heading">
+        <div class="reader-shelf-heading">
+          <h2 id="purchased-heading">Purchased books</h2>
+          <a class="reader-button reader-store-link" href="https://www.drivethrurpg.com/en/mylibrary">Open DriveThruRPG Library <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="reader-book-list">
+          <li>
+            <a id="reader-demo-purchase" class="reader-link reader-saved-book" href="/library/book.html?slug=complete-town-5-tal-doluth">Complete Town 5, Tal Doluth</a>
+            <span class="reader-muted">Example purchase</span>
+          </li>
+        </ul>
+      </section>
+      <section class="reader-panel reader-shelf" aria-labelledby="saved-heading">
+        <div class="reader-shelf-heading">
+          <h2 id="saved-heading">Saved books</h2>
+          <a href="/library/#catalog" class="reader-button reader-primary reader-shelf-action"><span aria-hidden="true">+</span> Add more</a>
+        </div>
+        <p class="reader-muted">Saved books and tabletop preferences are stored in this browser.</p>
+        <ul id="reader-saved-books" class="reader-book-list">
+          <li><a id="reader-demo-book" class="reader-link reader-saved-book" href="/library/book.html?slug=complete-town-1-backerton">Complete Town 1: Backerton</a><button type="button" class="reader-button" disabled>Remove</button></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,206 @@
+import { loadAuth } from '/login/firebase-auth.js';
+import { bindAvatarPicker, displayAvatar } from './avatar.js';
+import { addBookCover } from './book-covers.js';
+import { getBookPath, getPreferences, getSavedBooks, savePreferences, setBookSaved } from './reader-storage.js';
+
+const byId = id => document.getElementById(id);
+const form = byId('reader-form');
+const accountStatus = byId('reader-account-status');
+const formStatus = byId('reader-form-status');
+const shelfStatus = byId('reader-shelf-status');
+const firstName = byId('reader-first');
+const lastName = byId('reader-last');
+const role = byId('reader-role');
+const photo = byId('reader-photo');
+const verifyButton = byId('reader-verify');
+const passwordButton = byId('reader-password');
+const signOutButton = byId('reader-sign-out');
+const bookPath = getBookPath(new URLSearchParams(location.search).get('book') ?? '');
+let currentUser;
+
+const avatarKey = () => currentUser ? 'verseluft.reader.' + currentUser.uid + '.avatar' : '';
+
+function renderAvatar(user) {
+  const name = user.displayName || user.email || 'Verseluft';
+  const words = name.trim().split(/\s+/);
+  byId('reader-initials').textContent = words.slice(0, 2).map(word => Array.from(word)[0] ?? '').join('').toUpperCase();
+  byId('reader-identity').textContent = user.displayName || '';
+  const google = user.providerData.find(provider => provider.providerId === 'google.com');
+  displayAvatar(photo, avatarKey(), google?.photoURL);
+}
+
+function renderEmail(user) {
+  byId('reader-email').textContent = user.email || '';
+  byId('reader-verification').textContent = user.email
+    ? (user.emailVerified ? 'Email verified' : 'Email verification pending')
+    : '';
+  verifyButton.hidden = !user.email || user.emailVerified;
+}
+
+function renderSavedBooks() {
+  const list = byId('reader-saved-books');
+  list.replaceChildren();
+  byId('reader-empty').hidden = true;
+  try {
+    const books = getSavedBooks(currentUser.uid);
+    byId('reader-empty').hidden = books.length > 0;
+    for (const book of books) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = 'reader-link reader-saved-book';
+      link.href = book.path;
+      link.textContent = book.title;
+      const removeButton = document.createElement('button');
+      removeButton.type = 'button';
+      removeButton.className = 'reader-button';
+      removeButton.textContent = 'Remove';
+      removeButton.setAttribute('aria-label', 'Remove ' + book.title + ' from saved books');
+      removeButton.addEventListener('click', () => {
+        try {
+          setBookSaved(currentUser.uid, book, false);
+          renderSavedBooks();
+          shelfStatus.textContent = 'Book removed.';
+          byId('reader-continue').focus();
+        } catch {
+          shelfStatus.textContent = 'This browser could not remove the book.';
+        }
+      });
+      row.append(link, removeButton);
+      list.append(row);
+      addBookCover(link, book.id);
+    }
+  } catch {
+    shelfStatus.textContent = 'This browser does not allow access to your saved books.';
+  }
+}
+
+function renderProfile(user) {
+  const displayName = user.displayName?.trim() || '';
+  const [givenName = '', ...remainingNames] = displayName.split(/\s+/);
+  let preferences = {};
+  try {
+    preferences = getPreferences(user.uid);
+  } catch {
+    formStatus.textContent = 'This browser does not allow local preferences.';
+  }
+  const matchesAccount = preferences.displayName === displayName;
+  firstName.value = matchesAccount && typeof preferences.firstName === 'string' ? preferences.firstName : givenName;
+  lastName.value = matchesAccount && typeof preferences.lastName === 'string' ? preferences.lastName : remainingNames.join(' ');
+  role.value = ['gm', 'player', 'both'].includes(preferences.role) ? preferences.role : '';
+  const providers = user.providerData.map(provider => provider.providerId);
+  byId('reader-provider').textContent = providers.includes('google.com') ? 'Google account connected' : '';
+  passwordButton.hidden = !user.email || !providers.includes('password');
+  renderEmail(user);
+  renderAvatar(user);
+  if (bookPath) {
+    const back = byId('reader-continue');
+    back.href = bookPath;
+    back.textContent = 'Back to book';
+    try {
+      const pending = JSON.parse(sessionStorage.getItem('verseluft.pendingBookmark') ?? 'null');
+      if (pending?.path === bookPath && typeof pending.id === 'string' && typeof pending.title === 'string') {
+        setBookSaved(user.uid, pending, true);
+        sessionStorage.removeItem('verseluft.pendingBookmark');
+        shelfStatus.textContent = 'Book saved.';
+      }
+    } catch {
+      shelfStatus.textContent = 'This browser could not save the book. You can try again from the Library.';
+    }
+  }
+  renderSavedBooks();
+}
+
+async function perform(button, status, action) {
+  button.disabled = true;
+  status.textContent = '';
+  try {
+    await action();
+  } catch (error) {
+    status.textContent = error.code === 'auth/too-many-requests'
+      ? 'Too many attempts. Wait a few minutes and try again.'
+      : 'Could not complete this request. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+loadAuth().then(({ auth, sdk }) => {
+  sdk.onAuthStateChanged(auth, user => {
+    currentUser = user;
+    if (!user) {
+      byId('reader-account').hidden = true;
+      location.replace(bookPath ? '/login/?book=' + encodeURIComponent(bookPath) : '/login/');
+      return;
+    }
+    renderProfile(user);
+    byId('profile-loading').hidden = true;
+    byId('reader-account').hidden = false;
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const user = auth.currentUser;
+    if (!user) return;
+    const first = firstName.value.trim();
+    const last = lastName.value.trim();
+    if (!first) {
+      formStatus.textContent = 'Enter your first name.';
+      firstName.focus();
+      return;
+    }
+    const displayName = [first, last].filter(Boolean).join(' ');
+    const preference = role.value;
+    perform(form.querySelector('button[type="submit"]'), formStatus, async () => {
+      await sdk.updateProfile(user, { displayName });
+      if (auth.currentUser?.uid !== user.uid) return;
+      renderAvatar(user);
+      try {
+        savePreferences(user.uid, { displayName, firstName: first, lastName: last, role: preference });
+        formStatus.textContent = 'Profile saved.';
+      } catch {
+        formStatus.textContent = 'Name saved. This browser could not save tabletop preferences.';
+      }
+    });
+  });
+
+  verifyButton.addEventListener('click', () => {
+    const user = auth.currentUser;
+    if (!user || user.emailVerified) return;
+    perform(verifyButton, accountStatus, async () => {
+      await sdk.sendEmailVerification(user);
+      accountStatus.textContent = 'Verification email sent. Check your inbox.';
+    });
+  });
+
+  passwordButton.addEventListener('click', () => {
+    const user = auth.currentUser;
+    if (!user?.email) return;
+    perform(passwordButton, accountStatus, async () => {
+      await sdk.sendPasswordResetEmail(auth, user.email);
+      accountStatus.textContent = 'Password reset link sent. Check your inbox.';
+    });
+  });
+
+  signOutButton.addEventListener('click', () => perform(signOutButton, accountStatus, () => sdk.signOut(auth)));
+  photo.addEventListener('error', () => { photo.hidden = true; });
+  bindAvatarPicker(avatarKey, () => { if (currentUser) renderAvatar(currentUser); });
+  window.addEventListener('storage', () => { if (currentUser) renderSavedBooks(); });
+  window.addEventListener('focus', async () => {
+    const user = auth.currentUser;
+    if (!user?.email || user.emailVerified) return;
+    try {
+      await sdk.reload(user);
+      if (auth.currentUser?.uid === user.uid) renderEmail(user);
+    } catch {
+      // The displayed status remains valid until a refresh succeeds.
+    }
+  });
+}).catch(() => {
+  const loading = byId('profile-loading');
+  loading.textContent = 'Your profile could not load. ';
+  const link = document.createElement('a');
+  link.className = 'reader-link';
+  link.href = '/login/';
+  link.textContent = 'Return to login';
+  loading.append(link);
+});

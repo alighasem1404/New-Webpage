@@ -1,4 +1,6 @@
 import { firebaseConfig } from './firebase-config.js';
+import { loadAuth } from './firebase-auth.js';
+import { getBookPath } from '/profile/reader-storage.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('account');
@@ -8,6 +10,7 @@ let registering = false;
 function setMode(create) {
   registering = create;
   byId('name-row').hidden = !create;
+  byId('forgot-password').hidden = create;
   byId('name').required = create;
   byId('password').value = '';
   byId('password').autocomplete = create ? 'new-password' : 'current-password';
@@ -35,14 +38,21 @@ async function start() {
     byId('google').onclick = () => {
       status.textContent = 'Google sign-in will be available after setup.';
     };
+    byId('forgot-password').onclick = () => {
+      status.textContent = 'Password reset will be available after setup.';
+    };
     return;
   }
-  const [app, sdk] = await Promise.all([
-    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')
-  ]);
-  const auth = sdk.getAuth(app.initializeApp(firebaseConfig));
+  const { auth, sdk } = await loadAuth();
+  const book = getBookPath(new URLSearchParams(location.search).get('book') ?? '');
+  const profileUrl = book ? '/profile/?book=' + encodeURIComponent(book) : '/profile/';
   let busy = false;
+
+  function openProfile() {
+    document.cookie = 'verseluftKnownAccount=1; Max-Age=31536000; Path=/; SameSite=Lax' +
+      (location.protocol === 'https:' ? '; Secure' : '');
+    location.replace(profileUrl);
+  }
   function render(user) {
     byId('guest').hidden = Boolean(user);
     byId('member').hidden = !user;
@@ -50,10 +60,10 @@ async function start() {
     byId('heading').textContent = user ? 'Your account' : byId('submit').textContent;
     byId('controls').disabled = busy;
   }
-  async function run(action) {
+  async function run(action, pendingMessage = '') {
     if (busy) return;
     busy = byId('controls').disabled = true;
-    status.textContent = '';
+    status.textContent = pendingMessage;
     try {
       await action();
     } catch (error) {
@@ -76,19 +86,36 @@ async function start() {
     }
   }
   sdk.onAuthStateChanged(auth, user => {
-    if (user) {
-      document.cookie = 'verseluftKnownAccount=1; Max-Age=31536000; Path=/; SameSite=Lax' +
-        (location.protocol === 'https:' ? '; Secure' : '');
+    if (user && !busy) {
+      openProfile();
+      return;
     }
     render(user);
   });
   status.textContent = '';
-  byId('google').onclick = () => run(() => sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider()));
+  byId('google').onclick = () => run(async () => {
+    await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
+    openProfile();
+  }, 'Continue in the Google sign-in window. Close it to return to this form.');
+  byId('forgot-password').onclick = () => {
+    const email = byId('email');
+    email.value = email.value.trim();
+    status.textContent = '';
+    if (!email.reportValidity()) return;
+    run(async () => {
+      try {
+        await sdk.sendPasswordResetEmail(auth, email.value);
+      } catch (error) {
+        if (error.code !== 'auth/user-not-found') throw error;
+      }
+      status.textContent = 'If an account exists for that email, you’ll receive a password reset link.';
+    }, 'Requesting a password reset link…');
+  };
   byId('logout').onclick = () => run(async () => {
     await sdk.signOut(auth);
     form.reset();
     setMode(false);
-  });
+  }, 'Signing out…');
   form.onsubmit = event => {
     event.preventDefault();
     const name = byId('name').value.trim();
@@ -111,7 +138,8 @@ async function start() {
         await sdk.signInWithEmailAndPassword(auth, email, password);
         byId('password').value = '';
       }
-    });
+      openProfile();
+    }, registering ? 'Creating your account…' : 'Logging in…');
   };
 }
 start().catch(() => { status.textContent = 'Sign-in could not load. Refresh to try again.'; });

@@ -199,6 +199,11 @@ function createBookCard(book) {
   copy.append(detailsButton);
 
   card.append(coverWrap, copy);
+  import('/profile/bookmarks.js').then(({ mountBookmark }) => {
+    mountBookmark(copy, book, card.querySelectorAll('a[href]'));
+  }).catch(() => {
+    // Keep the book card usable if the bookmark feature cannot load.
+  });
   card.dataset.search = [book.title, book.author, book.categoryLabel, book.shortDescription, book.description, ...book.tags, book.series?.name].filter(Boolean).join(' ');
   return card;
 }

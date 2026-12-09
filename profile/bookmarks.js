@@ -1,0 +1,74 @@
+import { loadAuth } from '/login/firebase-auth.js';
+import { getBookPath, getSavedBooks, setBookSaved } from './reader-storage.js';
+
+let user = null;
+let ready = false;
+let available = true;
+let saved = new Set();
+
+function updateButton(button) {
+  const marked = saved.has(button.dataset.readerBookmark);
+  button.textContent = marked ? 'Saved' : 'Save book';
+  button.setAttribute('aria-pressed', String(marked));
+  button.disabled = !ready || !available;
+}
+
+function refresh() {
+  try {
+    saved = new Set(user ? getSavedBooks(user.uid).map(book => book.id) : []);
+  } catch {
+    saved = new Set();
+    available = false;
+  }
+  document.querySelectorAll('[data-reader-bookmark]').forEach(updateButton);
+}
+
+loadAuth().then(({ auth, sdk }) => {
+  sdk.onAuthStateChanged(auth, account => {
+    user = account;
+    ready = true;
+    refresh();
+  });
+}).catch(() => {
+  ready = true;
+  available = false;
+  refresh();
+});
+
+window.addEventListener('storage', refresh);
+window.addEventListener('pageshow', refresh);
+
+export function mountBookmark(container, book, links) {
+  const path = Array.from(links, link => getBookPath(link.href)).find(Boolean);
+  if (!path) return;
+  const entry = { id: String(book.id ?? book.slug ?? path), title: book.title, path };
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'reader-bookmark';
+  button.dataset.readerBookmark = entry.id;
+  button.setAttribute('aria-label', 'Save ' + entry.title);
+  const status = document.createElement('span');
+  status.className = 'reader-bookmark-status';
+  status.setAttribute('role', 'status');
+  button.addEventListener('click', () => {
+    if (!user) {
+      try {
+        sessionStorage.setItem('verseluft.pendingBookmark', JSON.stringify(entry));
+      } catch {
+        // A signed-in reader can still try saving from the Library.
+      }
+      location.assign('/login/?book=' + encodeURIComponent(path));
+      return;
+    }
+    try {
+      const next = !getSavedBooks(user.uid).some(item => item.id === entry.id);
+      setBookSaved(user.uid, entry, next);
+      refresh();
+      status.textContent = next ? 'Added to saved books.' : 'Removed from saved books.';
+    } catch {
+      status.textContent = 'This browser could not save the change.';
+    }
+  });
+  updateButton(button);
+  container.append(button, status);
+}

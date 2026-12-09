@@ -13,7 +13,7 @@
       <link rel="stylesheet" href="/layout.css?v=20261109-arrow-hover" />
 <link rel="stylesheet" href="/library/book.css">
   <script src="/library/fireflies.js" defer></script>
-  <link rel="stylesheet" href="account.css?v=20261205-login-polish">
+  <link rel="stylesheet" href="account.css?v=20261209-password-reset">
 </head>
 <body>
   <main class="account-stage book-detail-hero">
@@ -26,7 +26,7 @@
     </div>
     <div class="book-fireflies" id="book-fireflies" aria-hidden="true"></div>
     <section class="account-panel" aria-labelledby="heading">
-      <a class="brand account-brand" href="/" aria-label="Verseluft home"><img class="brand-logo" src="/assets/images/Verseluft logo.webp" alt=""><span class="brand-copy"><span class="brand-name">Verseluft</span><small class="brand-descriptor">Tabletop RPG publishing</small></span></a>
+      <a class="brand account-brand" href="/" aria-label="Verseluft home"><img class="brand-logo" src="/assets/images/Verseluft%20logo.webp" alt="" width="2048" height="2048"><span class="brand-copy"><span class="brand-name">Verseluft</span><small class="brand-descriptor">Tabletop RPG publishing</small></span></a>
       <h1 id="heading">Log in</h1>
       <fieldset id="controls" disabled>
         <div id="guest">
@@ -37,6 +37,7 @@
             <label id="name-row" hidden>Name<input id="name" autocomplete="name" maxlength="100"></label>
             <label>Email<input id="email" type="email" autocomplete="username" required></label>
             <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+            <button type="button" class="account-reset-link" id="forgot-password" hidden>Forgot password?</button>
             <button class="primary-button" id="submit">Log in</button>
           </form>
         </div>
@@ -47,6 +48,6 @@
     </section>
   </main>
   <script src="/hero-carousel.js?v=20261205-shared" defer></script>
-  <script type="module" src="account.js"></script>
+<script type="module" src="account.js?v=20261209-auth-feedback"></script>
 </body>
 </html>
