@@ -1,4 +1,4 @@
-import { loadAuth } from '/login/firebase-auth.js';
+import { loadAuth, needsPasswordSetup } from '/login/firebase-auth.js?v=20261214';
 import { getBookPath, getSavedBooks, setBookSaved } from './reader-storage.js';
 
 let user = null;
@@ -25,7 +25,7 @@ function refresh() {
 
 loadAuth().then(({ auth, sdk }) => {
   sdk.onAuthStateChanged(auth, account => {
-    user = account;
+    user = needsPasswordSetup(account) ? null : account;
     ready = true;
     refresh();
   });

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up | Verseluft</title>
+  <script>
+    const url = new URL('/login/', location.origin);
+    url.searchParams.set('mode', 'signup');
+    const book = new URLSearchParams(location.search).get('book');
+    if (book) url.searchParams.set('book', book);
+    location.replace(url.href);
+  </script>
+</head>
+<body><a href="/login/?mode=signup">Sign up for Verseluft</a></body>
+</html>

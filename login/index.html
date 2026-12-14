@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Account | Verseluft</title>
   <link rel="icon" href="/favicon.png">
@@ -13,7 +14,7 @@
       <link rel="stylesheet" href="/layout.css?v=20261109-arrow-hover" />
 <link rel="stylesheet" href="/library/book.css">
   <script src="/library/fireflies.js" defer></script>
-  <link rel="stylesheet" href="account.css?v=20261209-password-reset">
+  <link rel="stylesheet" href="account.css?v=20261214">
 </head>
 <body>
   <main class="account-stage book-detail-hero">
@@ -36,18 +37,42 @@
           <form id="account" method="post">
             <label id="name-row" hidden>Name<input id="name" autocomplete="name" maxlength="100"></label>
             <label>Email<input id="email" type="email" autocomplete="username" required></label>
-            <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+            <label id="login-password-row">Password<input id="password" type="password" autocomplete="current-password" required></label>
             <button type="button" class="account-reset-link" id="forgot-password" hidden>Forgot password?</button>
             <button class="primary-button" id="submit">Log in</button>
           </form>
         </div>
-        <div id="member" hidden><p id="identity"></p><button class="small-button" id="logout">Sign out</button></div>
+        <div id="google-wait" hidden>
+          <p class="account-step-copy">Open the one-time link sent to <strong id="google-email"></strong> to finish signing in. Check your spam folder if it’s missing.</p>
+          <button id="resend-google" type="button" class="primary-button account-step-submit">Resend link</button>
+          <button id="cancel-google" type="button" class="account-reset-link">Use another account</button>
+        </div>
+        <form id="email-link-form" hidden>
+          <p class="account-step-copy">Confirm the email address you used to request this sign-in link.</p>
+          <label>Email<input id="link-email" type="email" autocomplete="username" required></label>
+          <button class="primary-button account-step-submit" type="submit">Verify email</button>
+          <button type="button" id="new-link" class="account-reset-link">Request a new link</button>
+        </form>
+        <div id="lookup-retry" hidden>
+          <p class="account-step-copy">Your email is verified. We couldn’t finish loading your account. Check your connection and try again.</p>
+          <button id="retry-lookup" type="button" class="primary-button account-step-submit">Try again</button>
+        </div>
+        <form id="password-setup-form" hidden>
+          <p class="account-step-copy">Email verified. Create your Verseluft password to finish signing up.</p>
+          <div id="new-password-fields">
+            <label>New password<input id="new-password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-requirements"></label>
+            <p id="password-requirements" class="account-password-help">Use at least 8 characters, including uppercase and lowercase letters and a number.</p>
+            <label>Confirm password<input id="confirm-password" type="password" autocomplete="new-password" minlength="8"></label>
+          </div>
+          <button class="primary-button account-step-submit" type="submit">Complete sign-up</button>
+        </form>
+        <button type="button" id="cancel-setup" class="account-reset-link" hidden>Sign out</button>
       </fieldset>
       <p role="status" id="status">Loading sign-in…</p>
       <noscript>Enable JavaScript to sign in.</noscript>
     </section>
   </main>
   <script src="/hero-carousel.js?v=20261205-shared" defer></script>
-<script type="module" src="account.js?v=20261209-auth-feedback"></script>
+  <script type="module" src="account.js?v=20261214-2"></script>
 </body>
 </html>

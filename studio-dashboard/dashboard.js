@@ -59,7 +59,7 @@
 
     let remoteProjects = [];
     try {
-      const response = await fetch('/dashboard/api/projects.php', { credentials: 'same-origin', cache: 'no-store' });
+    const response = await fetch('/studio-dashboard/api/projects.php', { credentials: 'same-origin', cache: 'no-store' });
       if (!response.headers.get('content-type')?.includes('application/json')) {
         throw new Error(`Project service returned HTTP ${response.status} without JSON`);
       }
@@ -147,7 +147,7 @@
       }
     }
     if (!csrfToken) throw new Error('The protected project service is not ready. Refresh after setting up the cPanel login.');
-    const response = await fetch('/dashboard/api/projects.php', {
+  const response = await fetch('/studio-dashboard/api/projects.php', {
       method: 'PUT', credentials: 'same-origin', headers: {
         'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken
       }, body: JSON.stringify({ projects: entries.filter((entry) => entry.kind === 'project').map(projectPayload) })

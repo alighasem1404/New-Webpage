@@ -28,7 +28,7 @@ $isHttps = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !
 session_name('verseluft_admin');
 session_set_cookie_params([
     'lifetime' => 0,
-    'path' => '/dashboard/',
+    'path' => '/studio-dashboard/',
     'secure' => $isHttps,
     'httponly' => true,
     'samesite' => 'Strict',

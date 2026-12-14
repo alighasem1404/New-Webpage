@@ -1,0 +1,25 @@
+{
+  "hosting": {
+    "site": "verseluft-517010",
+    "public": "firebase-account-public",
+    "predeploy": ["node scripts/build-accounts.cjs"],
+    "ignore": ["**/.*", "**/node_modules/**"],
+    "redirects": [
+      { "source": "/", "destination": "/login/", "type": 302 },
+      { "source": "/library", "destination": "https://www.drivethrurpg.com/en/publisher/30061/verseluft", "type": 302 },
+      { "source": "/library/", "destination": "https://www.drivethrurpg.com/en/publisher/30061/verseluft", "type": 302 },
+      { "source": "/library/book{,/**,.html}", "destination": "https://verseluft.com/library/", "type": 302 }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "Cache-Control", "value": "no-cache" },
+          { "key": "X-Robots-Tag", "value": "noindex" }
+        ]
+      }
+    ]
+  }
+}

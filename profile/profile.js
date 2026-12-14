@@ -1,4 +1,4 @@
-import { loadAuth } from '/login/firebase-auth.js';
+import { loadAuth, needsPasswordSetup } from '/login/firebase-auth.js?v=20261214';
 import { bindAvatarPicker, displayAvatar } from './avatar.js';
 import { addBookCover } from './book-covers.js';
 import { getBookPath, getPreferences, getSavedBooks, savePreferences, setBookSaved } from './reader-storage.js';
@@ -126,15 +126,21 @@ async function perform(button, status, action) {
 
 loadAuth().then(({ auth, sdk }) => {
   sdk.onAuthStateChanged(auth, user => {
-    currentUser = user;
-    if (!user) {
-      byId('reader-account').hidden = true;
-      location.replace(bookPath ? '/login/?book=' + encodeURIComponent(bookPath) : '/login/');
-      return;
+    currentUser = null;
+    byId('reader-account').hidden = true;
+    try {
+      if (!user || needsPasswordSetup(user)) {
+        location.replace(bookPath ? '/login/?book=' + encodeURIComponent(bookPath) : '/login/');
+        return;
+      }
+      if (auth.currentUser?.uid !== user.uid) return;
+      currentUser = user;
+      renderProfile(user);
+      byId('profile-loading').hidden = true;
+      byId('reader-account').hidden = false;
+    } catch {
+      showLoadError();
     }
-    renderProfile(user);
-    byId('profile-loading').hidden = true;
-    byId('reader-account').hidden = false;
   });
 
   form.addEventListener('submit', event => {
@@ -195,12 +201,15 @@ loadAuth().then(({ auth, sdk }) => {
       // The displayed status remains valid until a refresh succeeds.
     }
   });
-}).catch(() => {
+}).catch(showLoadError);
+
+function showLoadError() {
   const loading = byId('profile-loading');
+  loading.hidden = false;
   loading.textContent = 'Your profile could not load. ';
   const link = document.createElement('a');
   link.className = 'reader-link';
   link.href = '/login/';
   link.textContent = 'Return to login';
   loading.append(link);
-});
+}
