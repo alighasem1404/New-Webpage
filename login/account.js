@@ -1,5 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
-import { loadAuth, markPasswordSetup, needsPasswordSetup } from './firebase-auth.js?v=20261214';
+import { loadAuth, markPasswordSetup, needsPasswordSetup } from './firebase-auth.js?v=20261220';
 import { getBookPath } from '/profile/reader-storage.js';
 
 const byId = id => document.getElementById(id);

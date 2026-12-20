@@ -1,4 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
+import { createUserDataSync } from './firebase-data.js?v=20261220';
 
 let session;
 
@@ -34,6 +35,8 @@ export function loadAuth() {
       import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')
     ]).then(([app, sdk]) => {
       const auth = sdk.getAuth(app.initializeApp(firebaseConfig));
+      const userData = createUserDataSync(auth, sdk);
+      userData.watchAndSyncUserProfile();
       // The popup must never publish a session to the dashboard or other tabs.
       let temporary;
       function verificationAuth() {
@@ -43,7 +46,7 @@ export function loadAuth() {
         });
         return temporary;
       }
-      return { auth, sdk, verificationAuth };
+      return { auth, sdk, verificationAuth, userData };
     });
   }
   return session;

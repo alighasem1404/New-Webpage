@@ -199,7 +199,7 @@ function createBookCard(book) {
   copy.append(detailsButton);
 
   card.append(coverWrap, copy);
-  import('/profile/bookmarks.js').then(({ mountBookmark }) => {
+  import('/profile/bookmarks.js?v=20261220').then(({ mountBookmark }) => {
     mountBookmark(copy, book, card.querySelectorAll('a[href]'));
   }).catch(() => {
     // Keep the book card usable if the bookmark feature cannot load.

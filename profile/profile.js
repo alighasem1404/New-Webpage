@@ -1,4 +1,4 @@
-import { loadAuth, needsPasswordSetup } from '/login/firebase-auth.js?v=20261214';
+import { loadAuth, needsPasswordSetup } from '/login/firebase-auth.js?v=20261220';
 import { bindAvatarPicker, displayAvatar } from './avatar.js';
 import { addBookCover } from './book-covers.js';
 import { getBookPath, getPreferences, getSavedBooks, savePreferences, setBookSaved } from './reader-storage.js';
@@ -17,6 +17,18 @@ const passwordButton = byId('reader-password');
 const signOutButton = byId('reader-sign-out');
 const bookPath = getBookPath(new URLSearchParams(location.search).get('book') ?? '');
 let currentUser;
+let userData;
+
+async function syncShelfChange(uid, book, saved) {
+  try {
+    if (saved) await userData.saveBookForUser(uid, book.id, book);
+    else await userData.removeBookForUser(uid, book.id);
+    if (currentUser?.uid === uid) shelfStatus.textContent = saved ? 'Book saved.' : 'Book removed.';
+  } catch (error) {
+    console.warn('Saved book sync failed:', error.code || error.message);
+    if (currentUser?.uid === uid) shelfStatus.textContent = 'Changed on this device only. Could not sync to your account.';
+  }
+}
 
 const avatarKey = () => currentUser ? 'verseluft.reader.' + currentUser.uid + '.avatar' : '';
 
@@ -57,9 +69,11 @@ function renderSavedBooks() {
       removeButton.setAttribute('aria-label', 'Remove ' + book.title + ' from saved books');
       removeButton.addEventListener('click', () => {
         try {
-          setBookSaved(currentUser.uid, book, false);
+          const uid = currentUser.uid;
+          setBookSaved(uid, book, false);
           renderSavedBooks();
-          shelfStatus.textContent = 'Book removed.';
+          shelfStatus.textContent = 'Removed on this device. Syncing…';
+          void syncShelfChange(uid, book, false);
           byId('reader-continue').focus();
         } catch {
           shelfStatus.textContent = 'This browser could not remove the book.';
@@ -101,7 +115,8 @@ function renderProfile(user) {
       if (pending?.path === bookPath && typeof pending.id === 'string' && typeof pending.title === 'string') {
         setBookSaved(user.uid, pending, true);
         sessionStorage.removeItem('verseluft.pendingBookmark');
-        shelfStatus.textContent = 'Book saved.';
+        shelfStatus.textContent = 'Saved on this device. Syncing…';
+        void syncShelfChange(user.uid, pending, true);
       }
     } catch {
       shelfStatus.textContent = 'This browser could not save the book. You can try again from the Library.';
@@ -124,7 +139,8 @@ async function perform(button, status, action) {
   }
 }
 
-loadAuth().then(({ auth, sdk }) => {
+loadAuth().then(({ auth, sdk, userData: data }) => {
+  userData = data;
   sdk.onAuthStateChanged(auth, user => {
     currentUser = null;
     byId('reader-account').hidden = true;
@@ -166,6 +182,12 @@ loadAuth().then(({ auth, sdk }) => {
       } catch {
         formStatus.textContent = 'Name saved. This browser could not save tabletop preferences.';
       }
+      try {
+        await userData.syncUserProfile(user, { recordSignIn: false });
+      } catch (error) {
+        console.warn('Reader profile sync failed:', error.code || error.message);
+        if (auth.currentUser?.uid === user.uid) formStatus.textContent += ' Could not sync to your account database.';
+      }
     });
   });
 
@@ -196,7 +218,13 @@ loadAuth().then(({ auth, sdk }) => {
     if (!user?.email || user.emailVerified) return;
     try {
       await sdk.reload(user);
-      if (auth.currentUser?.uid === user.uid) renderEmail(user);
+      if (auth.currentUser?.uid === user.uid) {
+        renderEmail(user);
+        if (user.emailVerified) {
+          await user.getIdToken(true);
+          await userData.syncUserProfile(user, { recordSignIn: false });
+        }
+      }
     } catch {
       // The displayed status remains valid until a refresh succeeds.
     }
