@@ -38,16 +38,15 @@
           <a href="/">Home</a>
           <a href="/#projects">Projects</a>
           <a href="/blog/">Blog</a>
-          <a class="active" href="/library/" aria-current="page">Library</a>
           <a href="/#values">About us</a>
           <a href="https://discord.gg/ByZrKpwUwh">Contact</a>
+          <a class="active" href="/library/" aria-current="page">Library</a>
         </nav>
         <div class="header-actions"><a class="small-button" href="/library/#catalog">Browse books <span aria-hidden="true">↓</span></a></div>
       </header>
 
       <main id="book-page-content" aria-live="polite">
         <section class="book-detail-hero" data-motion="float" aria-labelledby="book-title">
-          <div class="book-detail-orbit" aria-hidden="true"></div>
           <div class="book-fireflies" id="book-fireflies" aria-hidden="true"></div>
           <div class="book-detail-shell">
             <nav class="book-breadcrumb" aria-label="Breadcrumb">
@@ -76,6 +75,7 @@
                 </div>
                 <div class="book-detail-actions">
                   <a class="book-back-link" id="book-store-link" hidden>Buy this book <span aria-hidden="true">↗</span></a>
+                  <div id="book-favorite" class="book-favorite"></div>
                   <a class="book-library-link" href="/library/#catalog">More titles <span aria-hidden="true">↗</span></a>
                   <a class="book-contact-link" href="/contact/">Questions about this book? <span aria-hidden="true">↗</span></a>
                 </div>

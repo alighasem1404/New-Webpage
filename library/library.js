@@ -196,11 +196,23 @@ function createBookCard(book) {
   const arrow = createTextElement('span', '', '↗');
   arrow.setAttribute('aria-hidden', 'true');
   detailsButton.append(arrow);
-  copy.append(detailsButton);
+  const actions = document.createElement('div');
+  actions.className = 'book-card-actions';
+  actions.append(detailsButton);
+  const favoriteControl = document.createElement('div');
+  favoriteControl.className = 'book-card-favorite';
+  actions.append(favoriteControl);
+  copy.append(actions);
 
   card.append(coverWrap, copy);
   import('/profile/bookmarks.js?v=20261220').then(({ mountBookmark }) => {
-    mountBookmark(copy, book, card.querySelectorAll('a[href]'));
+    mountBookmark(favoriteControl, book, card.querySelectorAll('a[href]'), {
+      collectionLabel: 'favorites',
+      saveLabel: 'Add to favorites',
+      savedLabel: 'Added',
+      addedMessage: 'Added to favorites.',
+      removedMessage: 'Removed from favorites.'
+    });
   }).catch(() => {
     // Keep the book card usable if the bookmark feature cannot load.
   });

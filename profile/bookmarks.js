@@ -7,12 +7,19 @@ let available = true;
 let userData;
 let saved = new Set();
 const pending = new Set();
+let resolveAuthReady;
+const authReady = new Promise(resolve => { resolveAuthReady = resolve; });
 
 function updateButton(button) {
   const marked = saved.has(button.dataset.readerBookmark);
-  button.textContent = marked ? 'Saved' : 'Save book';
+  button.textContent = marked
+    ? (button.dataset.readerBookmarkSavedLabel || 'Saved')
+    : (button.dataset.readerBookmarkSaveLabel || 'Save book');
   button.setAttribute('aria-pressed', String(marked));
-  button.disabled = !ready || !available || pending.has(button.dataset.readerBookmark);
+  const title = button.dataset.readerBookmarkTitle || 'book';
+  const collection = button.dataset.readerBookmarkCollection || 'saved books';
+  button.setAttribute('aria-label', marked ? `Remove ${title} from ${collection}` : `Add ${title} to ${collection}`);
+  button.disabled = (ready && Boolean(user) && !available) || pending.has(button.dataset.readerBookmark);
 }
 
 function refresh() {
@@ -30,18 +37,20 @@ loadAuth().then(({ auth, sdk, userData: data }) => {
   sdk.onAuthStateChanged(auth, account => {
     user = needsPasswordSetup(account) ? null : account;
     ready = true;
+    resolveAuthReady();
     refresh();
   });
 }).catch(() => {
   ready = true;
   available = false;
+  resolveAuthReady();
   refresh();
 });
 
 window.addEventListener('storage', refresh);
 window.addEventListener('pageshow', refresh);
 
-export function mountBookmark(container, book, links) {
+export function mountBookmark(container, book, links, options = {}) {
   const path = Array.from(links, link => getBookPath(link.href)).find(Boolean);
   if (!path) return;
   const entry = { id: String(book.id ?? book.slug ?? path), title: book.title, author: book.author || '', path };
@@ -49,18 +58,29 @@ export function mountBookmark(container, book, links) {
   button.type = 'button';
   button.className = 'reader-bookmark';
   button.dataset.readerBookmark = entry.id;
-  button.setAttribute('aria-label', 'Save ' + entry.title);
+  button.dataset.readerBookmarkTitle = entry.title;
+  button.dataset.readerBookmarkCollection = options.collectionLabel || 'saved books';
+  button.dataset.readerBookmarkSaveLabel = options.saveLabel || 'Save book';
+  button.dataset.readerBookmarkSavedLabel = options.savedLabel || 'Saved';
   const status = document.createElement('span');
   status.className = 'reader-bookmark-status';
   status.setAttribute('role', 'status');
   button.addEventListener('click', async () => {
+    if (!ready) {
+      status.textContent = 'Checking your account…';
+      await authReady;
+      status.textContent = '';
+    }
     if (!user) {
       try {
         sessionStorage.setItem('verseluft.pendingBookmark', JSON.stringify(entry));
       } catch {
         // A signed-in reader can still try saving from the Library.
       }
-      location.assign('/login/?book=' + encodeURIComponent(path));
+      const loginUrl = new URL('/login/', location.origin);
+      if (options.signupForGuests) loginUrl.searchParams.set('mode', 'signup');
+      loginUrl.searchParams.set('book', path);
+      location.assign(loginUrl.href);
       return;
     }
     const uid = user.uid;
@@ -71,7 +91,9 @@ export function mountBookmark(container, book, links) {
       next = !getSavedBooks(uid).some(item => item.id === entry.id);
       setBookSaved(uid, entry, next);
       refresh();
-      status.textContent = next ? 'Saved on this device. Syncing…' : 'Removed on this device. Syncing…';
+      status.textContent = next
+        ? (options.addedMessage || 'Saved on this device. Syncing…')
+        : (options.removedMessage || 'Removed from saved books. Syncing…');
     } catch {
       status.textContent = 'This browser could not save the change.';
       pending.delete(entry.id);
@@ -81,10 +103,14 @@ export function mountBookmark(container, book, links) {
     try {
       if (next) await userData.saveBookForUser(uid, entry.id, entry);
       else await userData.removeBookForUser(uid, entry.id);
-      if (user?.uid === uid) status.textContent = next ? 'Added to saved books.' : 'Removed from saved books.';
+      if (user?.uid === uid) status.textContent = next
+        ? (options.addedMessage || 'Added to saved books.')
+        : (options.removedMessage || 'Removed from saved books.');
     } catch (error) {
       console.warn('Saved book sync failed:', error.code || error.message);
-      if (user?.uid === uid) status.textContent = 'Changed on this device only. Could not sync to your account.';
+      if (user?.uid === uid) status.textContent = next
+        ? 'Added on this device. Could not sync to your account.'
+        : 'Removed on this device. Could not sync to your account.';
     } finally {
       pending.delete(entry.id);
       refresh();

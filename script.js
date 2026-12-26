@@ -1,10 +1,19 @@
-document.querySelectorAll('.main-nav a').forEach((link) => {
-  link.addEventListener('click', () => {
-    if (link.target === '_blank') return;
-    document.querySelectorAll('.main-nav a').forEach((item) => item.classList.remove('active'));
-    link.classList.add('active');
+import { loadAuth, needsPasswordSetup } from '/login/firebase-auth.js?v=20261220';
+
+const profileLink = document.querySelector('#home-profile-link');
+const signupLink = document.querySelector('#home-signup-link');
+
+if (profileLink && signupLink) {
+  loadAuth().then(({ auth, sdk }) => {
+    sdk.onAuthStateChanged(auth, user => {
+      const signedIn = Boolean(user && !needsPasswordSetup(user));
+      profileLink.hidden = !signedIn;
+      signupLink.hidden = signedIn;
+    });
+  }).catch(() => {
+    // Keep the sign-up link available when account status cannot be checked.
   });
-});
+}
 
 const pdfPath = 'assets/Order of Mercenary - The Homebrewery 247-262.pdf';
 const bookElement = document.querySelector('#pdf-book');

@@ -2,7 +2,6 @@
 .book-detail-hero { position: relative; min-height: 680px; overflow: hidden; padding: 42px 8% 92px; border-top: 1px solid rgba(252,230,207,.12); border-bottom: 1px solid rgba(252,230,207,.16); background: radial-gradient(ellipse at 78% 48%, rgba(210,168,70,.13), transparent 34%), linear-gradient(115deg, #100d0a 15%, #17120c 78%, #21180d); }
 .book-detail-hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,13,10,.15), transparent 68%); content: ''; pointer-events: none; }
 .book-detail-hero::after { position: absolute; z-index: 0; inset: 0; content: ''; opacity: 0; pointer-events: none; }
-.book-detail-orbit { position: absolute; top: 50%; right: 12%; width: min(40vw, 470px); aspect-ratio: 1; border: 1px solid rgba(210,168,70,.19); border-radius: 50%; box-shadow: 0 0 0 32px rgba(210,168,70,.025), 0 0 0 72px rgba(252,230,207,.018); transform: translateY(-44%); }
 .book-fireflies { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
 .book-fireflies .firefly { position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: rgba(252,230,207,.78); box-shadow: 0 0 12px 3px rgba(210,168,70,.5); animation: fireflyFlash 7s ease-in-out infinite; }
 .book-fireflies .firefly::before, .book-fireflies .firefly::after { position: absolute; inset: 0; border-radius: 50%; content: ''; transform-origin: -90px; }
@@ -20,7 +19,6 @@
 .book-detail-art figcaption { position: absolute; z-index: 2; right: 21px; bottom: 22px; left: 21px; display: flex; justify-content: space-between; gap: 12px; color: #fce6cf; font: 600 8px 'Unbounded', sans-serif; letter-spacing: .09em; text-shadow: 0 1px 6px #000; }
 .book-detail-art figcaption span:first-child { color: var(--orange); }
 .book-detail-art-rule { position: absolute; z-index: 2; top: 31px; right: 27px; width: 23px; height: 23px; border-top: 1px solid rgba(252,230,207,.65); border-right: 1px solid rgba(252,230,207,.65); }
-.book-detail-hero[data-motion="aura"] .book-detail-orbit { animation: bookOrbitBreathe 6s ease-in-out infinite alternate; }
 .book-detail-hero[data-motion="float"] .book-detail-art { animation: bookCoverFloat 5.8s ease-in-out infinite alternate; }
 .book-detail-hero[data-motion="sweep"]::after { inset: 0 auto 0 -30%; width: 32%; opacity: .8; background: linear-gradient(90deg, transparent, rgba(210,168,70,.17), rgba(252,230,207,.08), transparent); filter: blur(12px); transform: skewX(-14deg); animation: bookLightSweep 9s ease-in-out infinite; }
 .book-detail-hero[data-motion="stars"]::after { background-image: radial-gradient(circle, rgba(252,230,207,.76) 0 1px, transparent 1.8px), radial-gradient(circle, rgba(210,168,70,.75) 0 1.1px, transparent 2px), radial-gradient(circle, rgba(252,230,207,.48) 0 .8px, transparent 1.7px); background-position: 0 0, 45px 70px, 115px 24px; background-size: 170px 190px, 260px 230px, 330px 280px; opacity: .29; animation: bookStarDrift 24s linear infinite; }
@@ -42,6 +40,12 @@
 .book-price span { color: #817768; font: 600 8px 'Unbounded', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 .book-price strong { color: var(--orange); font: 600 18px/1.2 'IBM Plex Serif', Georgia, serif; }
 .book-detail-actions { display: flex; flex-wrap: wrap; gap: 23px; align-items: center; }
+.book-favorite { display: grid; justify-items: start; gap: 7px; }
+.book-detail-actions .reader-bookmark { min-height: 45px; padding: 12px 16px; border: 1px solid rgba(210,168,70,.58); color: #fce6cf; background: rgba(210,168,70,.08); cursor: pointer; font: 700 11px/1.4 'DM Sans', sans-serif; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+.book-detail-actions .reader-bookmark:hover:not(:disabled), .book-detail-actions .reader-bookmark[aria-pressed="true"] { border-color: var(--orange); color: #100d0a; background: var(--orange); }
+.book-detail-actions .reader-bookmark:disabled { opacity: .58; cursor: wait; }
+.book-favorite .reader-bookmark-status { color: #e7d9c3; font: 12px/1.5 'IBM Plex Serif', Georgia, serif; }
+.book-detail-actions .reader-bookmark:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .book-back-link { display: inline-flex; align-items: center; gap: 17px; padding: 14px 17px; border: 1px solid var(--orange); color: #100d0a; background: var(--orange); box-shadow: 7px 7px 0 rgba(210,168,70,.12); font-size: 11px; font-weight: 700; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
 .book-back-link span { font-size: 15px; }
 .book-back-link:hover { color: #100d0a; background: #e0bb61; transform: translate(2px,2px); box-shadow: 5px 5px 0 rgba(210,168,70,.1); }
@@ -153,7 +157,6 @@ body:has(.book-pdf-preview.is-fullscreen) .motion-test-tool, body:has(.book-pdf-
 .book-not-found .book-detail-art::after { color: var(--orange); font: 600 14px 'Unbounded', sans-serif; letter-spacing: .14em; content: 'TITLE NOT FOUND'; }
 .book-not-found .book-detail-art img { display: none; }
 .book-not-found .book-detail-copy { padding: 40px 0; }
-@keyframes bookOrbitBreathe { from { opacity: .45; transform: translateY(-44%) scale(.94); } to { opacity: 1; transform: translateY(-44%) scale(1.05); } }
 @keyframes bookCoverFloat { from { transform: perspective(1200px) translateY(-5px) rotateY(-5deg) rotateZ(-1deg); } to { transform: perspective(1200px) translateY(7px) rotateY(-3deg) rotateZ(.2deg); } }
 @keyframes bookLightSweep { 0%, 12% { left: -35%; opacity: 0; } 25% { opacity: .9; } 62% { opacity: .45; } 88%, 100% { left: 110%; opacity: 0; } }
 @keyframes bookStarDrift { from { background-position: 0 0, 45px 70px, 115px 24px; } to { background-position: 90px -110px, -75px -130px, 210px -180px; } }
@@ -197,7 +200,7 @@ body:has(.book-pdf-preview.is-fullscreen) .motion-test-tool, body:has(.book-pdf-
   .related-book-copy h3 { font-size: 16px; }
   .motion-test-tool { right: 10px; bottom: 10px; width: min(270px, calc(100vw - 20px)); }
 }
-@media (prefers-reduced-motion: reduce) { .book-detail-hero::after, .book-detail-orbit, .book-detail-art, .book-fireflies .firefly, .book-fireflies .firefly::before, .book-fireflies .firefly::after { animation: none !important; } .book-back-link, .book-description-image img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .book-detail-hero::after, .book-detail-art, .book-fireflies .firefly, .book-fireflies .firefly::before, .book-fireflies .firefly::after { animation: none !important; } .book-back-link, .book-description-image img, .book-detail-actions .reader-bookmark { transition: none; } }
 
 .book-pdf-preview[hidden] { display: none !important; }
 .book-back-link[hidden], #book-cover[hidden], .related-book-cover img[hidden] { display: none; }

@@ -155,6 +155,22 @@ function renderBook(book, books) {
     return chip;
   }));
   renderRelatedBooks(book, books);
+  const favoriteSlot = document.querySelector('#book-favorite');
+  if (favoriteSlot) {
+    import('/profile/bookmarks.js?v=20261220').then(({ mountBookmark }) => {
+      mountBookmark(favoriteSlot, book, [{ href: window.location.href }], {
+        signupForGuests: true,
+        collectionLabel: 'favorites',
+        saveLabel: 'Add to favorites',
+        savedLabel: 'Remove from favorites',
+        addedMessage: 'Added to favorites.',
+        removedMessage: 'Removed from favorites.'
+      });
+    }).catch((error) => {
+      console.error('Could not initialize book favorites:', error);
+      favoriteSlot.textContent = 'Favorites are unavailable right now.';
+    });
+  }
   renderDescription(document.querySelector('#book-story-description'), book.description || book.shortDescription);
   // Show only a sample explicitly associated with this title.
   if (book.samplePdf) {
