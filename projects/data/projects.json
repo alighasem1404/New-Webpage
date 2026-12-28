@@ -3,7 +3,7 @@
   "projects": [
     {
       "id": "the-wilds-beyond",
-      "section": "live",
+      "section": "ended",
       "title": "NPC Vault 3, The Undead: 42 DnD 2024 Undead NPCs",
       "description": "14 Undead Types, 42 NPCs; Three faces of every death for every Undead Type in D&D 5E and 5.5E",
       "image": "/assets/images/npc-vault-3-the-undead-banner.jpg",
@@ -13,11 +13,12 @@
       "daysRemaining": 18,
       "backers": 1800,
       "progressWidth": 82,
-      "link": "https://www.kickstarter.com/projects/bradleyhorton/npc-vault-3-the-undead-42-dnd-2024-undead-npcs?ref=nav_search&category_id=34"
+      "link": "https://www.kickstarter.com/projects/bradleyhorton/npc-vault-3-the-undead-42-dnd-2024-undead-npcs?ref=nav_search&category_id=34",
+      "endedAt": "2026-12-28T14:53:03.000Z"
     },
     {
       "id": "city-of-embers",
-      "section": "live",
+      "section": "ended",
       "title": "Everything Haunted: 150+ Haunted & Cursed Assets for DnD",
       "description": "150+ Cursed and Haunted Items, Creatures & Locations for D&D 5E & 5.5E",
       "image": "/assets/images/everything-haunted-banner.jpg",
@@ -27,11 +28,12 @@
       "daysRemaining": 9,
       "backers": 940,
       "progressWidth": 58,
-      "link": "https://www.kickstarter.com/projects/blackcubegames/everything-haunted-a-haunted-and-cursed-toolkit-for-dnd-2024?ref=nav_search&category_id=34"
+      "link": "https://www.kickstarter.com/projects/blackcubegames/everything-haunted-a-haunted-and-cursed-toolkit-for-dnd-2024?ref=nav_search&category_id=34",
+      "endedAt": "2026-12-28T14:53:03.000Z"
     },
     {
       "id": "the-lantern-moth",
-      "section": "live",
+      "section": "ended",
       "title": "Roll for Outfit 2: DnD Witchy Clothes",
       "description": "The ultimate D&D 5E medieval magical clothing for witches, warlocks, wizards, sorcerers—and every adventurer who dresses to cast",
       "image": "/assets/images/roll-for-outfit-2-banner.jpg",
@@ -41,7 +43,8 @@
       "daysRemaining": 24,
       "backers": 620,
       "progressWidth": 46,
-      "link": "https://www.kickstarter.com/projects/vaultofmanythings/roll-for-outfit-2-dnd-witchy-clothes?ref=nav_search&category_id=399"
+      "link": "https://www.kickstarter.com/projects/vaultofmanythings/roll-for-outfit-2-dnd-witchy-clothes?ref=nav_search&category_id=399",
+      "endedAt": "2026-12-28T14:53:03.000Z"
     },
     {
       "id": "the-glass-isles",
@@ -98,6 +101,22 @@
       "backers": 0,
       "progressWidth": 0,
       "link": ""
+    },
+    {
+      "id": "one-night-stay",
+      "section": "live",
+      "title": "One Night Stay: 100 Inns, Taverns & Lodgings for DnD 5E",
+      "description": "Complete Location 1: 100 ready-to-run places to spend the night, each with a host, 6 NPCs and a local request, & a 2nd-level adventure",
+      "image": "https://i.kickstarter.com/assets/056/146/912/67b66adf51bd964a3bad2f6014755d44_original.webp?anim=false&fit=cover&gravity=auto&height=576&origin=ugc&q=92&v=1796833637&width=1024&sig=sj25MTzHvNtSXo4PnvzJzvGTActLAz7oCHGIypOL%2FIw%3D",
+      "imageAlt": "One Night Stay: 100 Inns, Taverns & Lodgings for DnD 5E campaign banner",
+      "status": "Live on Kickstarter",
+      "fundingPercent": 442,
+      "daysRemaining": 12,
+      "backers": 162,
+      "progressWidth": 100,
+      "link": "https://www.kickstarter.com/projects/jameskay/one-night-stay-100-inns-taverns-and-lodgings-for-dnd-5e",
+      "updatedAt": "2026-12-28T15:07:56.555Z"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-28T15:07:56.559Z"
 }

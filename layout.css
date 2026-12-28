@@ -18,10 +18,33 @@
   --section-space: clamp(1.5rem, 3vw, 3rem);
 }
 
-.home-page .site-shell > main > .hero,
 .home-page .hero-carousel-hero,
 .home-page .site-shell > main > .lead-alt-three {
   min-height: 0;
+}
+
+/* Give the motion background enough vertical room to read as a full hero. */
+.home-page .site-shell > main > .hero {
+  min-height: clamp(760px, 82vh, 900px);
+}
+
+.home-page .hero-carousel-hero {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding: 35px 0 45px;
+}
+
+/* Center the live-project label between matching divider rules. */
+.home-page .projects-section .group-label::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.home-page .projects-section .group-label > i {
+  flex: 1;
 }
 
 .home-page .hero-carousel-hero { padding-block: 35px 45px; }
@@ -69,7 +92,12 @@
 }
 
 @media (max-width: 560px) {
-  .home-page .hero-carousel-hero { padding-block: 20px 37.5px; }
+  .home-page .site-shell > main > .hero { min-height: 0; }
+  .home-page .hero-carousel-hero {
+    position: relative;
+    inset: auto;
+    padding: 40px 0 75px;
+  }
   .home-page .alt-three-copy { padding-block: 31px; }
 }
 
@@ -170,13 +198,15 @@ body > .site-shell {
   padding: 12px 18px;
   border-color: var(--orange);
   color: #171007;
-  background: linear-gradient(135deg, #f2d17a, #d2a846);
-  box-shadow: 0 4px 0 rgba(210, 168, 70, .2);
+  background-color: var(--orange);
+  background-image: none;
+  box-shadow: none;
   font-size: var(--text-body, 1rem);
 }
 .site-profile-button:not([hidden]):hover {
   color: #171007;
-  background: #f4d780;
+  background-color: #f4d780;
+  background-image: none;
   transform: translateY(-1px);
 }
 [data-auth-account][hidden], [data-auth-guest][hidden] { display: none !important; }

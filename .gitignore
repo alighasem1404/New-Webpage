@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 dashboard/tasks/*.lock
+dashboard/tasks/project-sync.log
 /.firebase/
 /firebase-account-public/
 /firebase-debug*.log

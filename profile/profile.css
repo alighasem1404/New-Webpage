@@ -1,10 +1,18 @@
 .reader-profile {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   margin: 0;
   color: #f3e5d4;
   background: radial-gradient(ellipse at 83% 5%, #281d0d, transparent 42%), #100d0a;
   font: 16px/1.5 'DM Sans', system-ui, sans-serif;
 }
+.reader-profile .profile-fireflies { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.reader-profile .profile-fireflies .firefly { position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: rgba(252,230,207,.78); box-shadow: 0 0 12px 3px rgba(210,168,70,.5); animation: fireflyFlash 7s ease-in-out infinite; }
+.reader-profile .profile-fireflies .firefly::before, .reader-profile .profile-fireflies .firefly::after { position: absolute; inset: 0; border-radius: 50%; content: ''; transform-origin: -90px; }
+.reader-profile .profile-fireflies .firefly::before { background: #050403; opacity: .34; animation: fireflyDrift 17s linear infinite; }
+.reader-profile .profile-fireflies .firefly::after { background: #fff8dc; opacity: 0; box-shadow: 0 0 0 0 rgba(239,202,90,0); animation: fireflyFlash 7s ease-in-out infinite; }
+.reader-profile .site-shell, .reader-profile > .reader-main { position: relative; z-index: 1; }
 .reader-profile [hidden] { display: none !important; }
 .reader-profile .reader-header {
   display: flex;
@@ -159,8 +167,11 @@
 #reader-saved-books button { flex-shrink: 0; }
 .reader-bookmark { width: fit-content; margin-top: .7rem; }
 .reader-bookmark-status:not(:empty) { display: block; margin-top: .4rem; color: #f2d79b; font-size: .85rem; }
+@keyframes fireflyDrift { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fireflyFlash { 0%, 30%, 100% { opacity: 0; box-shadow: 0 0 0 0 rgba(239,202,90,0); } 5% { opacity: 1; box-shadow: 0 0 16px 4px rgba(239,202,90,.85); } }
 @media (max-width: 720px) { .reader-grid { grid-template-columns: 1fr; } }
 @media (max-width: 390px) { .reader-fields { grid-template-columns: 1fr; gap: 0; } }
+@media (prefers-reduced-motion: reduce) { .reader-profile .profile-fireflies .firefly, .reader-profile .profile-fireflies .firefly::before, .reader-profile .profile-fireflies .firefly::after { animation: none !important; } }
 @media (max-width: 520px) {
   .reader-profile .reader-header { gap: .5rem; padding-inline: 1rem; }
   .reader-header .brand { gap: .35rem; }

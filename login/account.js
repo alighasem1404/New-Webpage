@@ -186,9 +186,9 @@ async function start() {
   }
 
   const messages = {
-    'auth/invalid-credential': 'Check your email and password and try again.',
-    'auth/user-not-found': 'Check your email and password and try again.',
-    'auth/wrong-password': 'Check your email and password and try again.',
+    'auth/invalid-credential': 'The email address or password is incorrect. Check both and try again. If you have not set a password yet, choose Sign up to continue by email.',
+    'auth/user-not-found': 'The email address or password is incorrect. Check both and try again. If you have not set a password yet, choose Sign up to continue by email.',
+    'auth/wrong-password': 'The email address or password is incorrect. Check both and try again. If you have not set a password yet, choose Sign up to continue by email.',
     'auth/invalid-email': 'Enter the email address you used to request the link.',
     'auth/expired-action-code': 'This verification link has expired. Request a new link.',
     'auth/invalid-action-code': 'This link is invalid, already used, or does not match your email. Try again or request a new link.',
@@ -360,7 +360,7 @@ async function start() {
           handleCodeInApp: true
         });
         savePending(request, email, name, book);
-        status.textContent = 'Check your inbox and spam folder. If this email already has an account, the link will sign you in; otherwise, it will finish your sign-up.';
+        status.textContent = 'Check your inbox and spam folder. If you already have a Verseluft account, open the link to sign in. If you’re new, the link will verify your email and continue setting up your account.';
       } else {
         const { user } = await sdk.signInWithEmailAndPassword(auth, email, byId('password').value);
         byId('password').value = '';

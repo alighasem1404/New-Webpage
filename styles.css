@@ -177,7 +177,7 @@ h1, h2 { margin: 0; font: 600 clamp(40px, 5.4vw, 78px)/1.06 'Unbounded', sans-se
 /* The selected hero uses a moving archive behind a glass copy panel. */
 .hero-carousel-hero { position: absolute; z-index: 4; inset: 0; overflow: hidden; color: var(--hero-text); background: var(--cream); isolation: isolate; }
 .hero-carousel-hero:before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; }
-.hero-carousel-stage { position: absolute; z-index: 0; inset: -18% -11%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, 1fr); gap: 16px; overflow: hidden; transform: rotate(-4deg) scale(1.08); transform-origin: center; perspective: 1500px; background: #100d0a; }
+.hero-carousel-stage { position: absolute; z-index: 0; inset: -20% -11%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, 1fr); gap: 16px; overflow: hidden; transform: rotate(-4deg) scale(1.12); transform-origin: center; perspective: 1500px; background: #100d0a; }
 .hero-carousel-stage:after { content: ''; position: absolute; z-index: 2; inset: 0; background: radial-gradient(circle at 66% 44%, transparent 0 17%, rgba(16,13,10,.08) 48%, rgba(16,13,10,.64) 100%); pointer-events: none; }
 .hero-carousel-row { display: flex; width: max-content; align-items: center; transform-style: preserve-3d; will-change: transform; }
 /* Each identical set includes the final gap, so 50% is exactly one full loop. */
@@ -185,10 +185,10 @@ h1, h2 { margin: 0; font: 600 clamp(40px, 5.4vw, 78px)/1.06 'Unbounded', sans-se
 .hero-carousel-row-one.is-ready { animation: heroShelfLeft 46s linear -8s infinite; }
 .hero-carousel-row-two.is-ready { animation: heroShelfRight 56s linear -20s infinite; }
 .hero-carousel-row-three.is-ready { animation: heroShelfLeft 64s linear -32s infinite; }
-.hero-carousel-row img { display: block; flex: 0 0 clamp(135px, 15vw, 235px); width: clamp(135px, 15vw, 235px); aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid rgba(252,230,207,.23); border-radius: 3px; opacity: .78; filter: saturate(.72) contrast(.94) brightness(.72); box-shadow: 9px 13px 0 rgba(0,0,0,.2), 0 18px 30px rgba(0,0,0,.25); user-select: none; }
+.hero-carousel-row img { display: block; flex: 0 0 clamp(148px, 18.75vw, 294px); width: clamp(148px, 18.75vw, 294px); aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid rgba(252,230,207,.23); border-radius: 3px; opacity: .78; filter: saturate(.72) contrast(.94) brightness(.72); box-shadow: 9px 13px 0 rgba(0,0,0,.2), 0 18px 30px rgba(0,0,0,.25); user-select: none; }
 .hero-carousel-row-one img { transform: rotateY(-17deg) rotateZ(-1deg); }
-.hero-carousel-row-two img { flex-basis: clamp(122px, 13.5vw, 210px); width: clamp(122px, 13.5vw, 210px); opacity: .66; filter: saturate(.62) contrast(.92) brightness(.64); transform: rotateY(14deg) rotateZ(1deg); }
-.hero-carousel-row-three img { flex-basis: clamp(110px, 12vw, 185px); width: clamp(110px, 12vw, 185px); opacity: .56; filter: saturate(.56) contrast(.9) brightness(.56); transform: rotateY(-12deg) rotateZ(-2deg); }
+.hero-carousel-row-two img { flex-basis: clamp(134px, 16.875vw, 263px); width: clamp(134px, 16.875vw, 263px); opacity: .66; filter: saturate(.62) contrast(.92) brightness(.64); transform: rotateY(14deg) rotateZ(1deg); }
+.hero-carousel-row-three img { flex-basis: clamp(110px, 15vw, 235px); width: clamp(110px, 15vw, 235px); opacity: .56; filter: saturate(.56) contrast(.9) brightness(.56); transform: rotateY(-12deg) rotateZ(-2deg); }
 @keyframes heroShelfLeft { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 @keyframes heroShelfRight { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 .hero-glass { position: absolute; z-index: 3; top: 50%; left: 12%; width: min(49%, 700px); padding: 68px 70px 72px; border: 1px solid rgba(252,230,207,.36); background: linear-gradient(135deg, rgba(16,13,10,.72), rgba(28,23,18,.42)); box-shadow: 18px 18px 0 rgba(0,0,0,.2), inset 0 0 0 1px rgba(210,168,70,.11); backdrop-filter: blur(9px) saturate(.86); -webkit-backdrop-filter: blur(9px) saturate(.86); transform: translateY(-50%); }
@@ -196,6 +196,8 @@ h1, h2 { margin: 0; font: 600 clamp(40px, 5.4vw, 78px)/1.06 'Unbounded', sans-se
 .hero-glass .eyebrow, .hero-glass h1, .hero-glass .hero-intro, .hero-glass .primary-button { position: relative; z-index: 1; }
 .hero-glass h1 { color: var(--hero-text); }
 .hero-glass .hero-intro { margin-bottom: 36px; }
+.project-empty-state { grid-column: 1 / -1; margin: 0; padding: 1.5rem; border: 1px solid var(--line); color: #6c6a63; line-height: 1.6; }
+.project-empty-state a { color: var(--orange); font-weight: 700; text-underline-offset: .2em; }
 @media (prefers-reduced-motion: reduce) { .hero-carousel-row.is-ready { animation-play-state: paused; } }
 
 :root { --hero-text: #f8f5ee; }
@@ -1552,6 +1554,11 @@ h6 i,
   align-items: stretch;
 }
 
+.projects-section .live-projects:has(> .project-card:only-child) {
+  grid-template-columns: minmax(0, min(410px, 100%));
+  justify-content: center;
+}
+
 .projects-section .live-projects > .project-card {
   display: flex;
   flex-direction: column;
@@ -1574,6 +1581,7 @@ h6 i,
 
 @media (max-width: 900px) {
   .projects-section .live-projects { grid-template-columns: minmax(0, 1fr); }
+  .projects-section .live-projects:has(> .project-card:only-child) { grid-template-columns: minmax(0, min(410px, 100%)); }
 }
 
 /* Improve readability in the live project cards. */

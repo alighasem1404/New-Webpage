@@ -40,6 +40,13 @@ from this local workspace.
 
 ## Local preview
 
+This Windows workspace has an hourly Task Scheduler job named
+**Verseluft Project Data Refresh**. It runs
+`node dashboard/tasks/sync_projects.cjs` and updates the local project list and
+campaign snapshot from each project's public Kickstarter widget. It moves a
+campaign out of the Live section after the widget reports that it ended or its
+deadline passes. The task runs under the current Windows user while logged in.
+
 Run once from the project folder:
 
 ```sh
