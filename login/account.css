@@ -75,6 +75,12 @@ button:hover { filter: brightness(1.1); }
 .account-step-copy { margin: 0 0 1.25rem; color: #d3c4b1; overflow-wrap: anywhere; text-align: center; }
 .account-step-submit { width: 100%; justify-content: center; }
 .account-password-help { margin: -.35rem 0 1rem; color: #d3c4b1; font-size: .83rem; line-height: 1.45; }
+.account-password-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .8rem; margin: -.3rem 0 1rem; padding: 0; list-style: none; color: #d3c4b1; font-size: .8rem; line-height: 1.4; }
+.account-password-checks li { display: flex; align-items: baseline; gap: .4rem; }
+.account-password-checks li::before { content: '○'; color: #b7a58d; font-weight: 700; }
+.account-password-checks li.is-met { color: #f2d17a; }
+.account-password-checks li.is-met::before { content: '✓'; color: #f2d17a; }
+@media (max-width: 420px) { .account-password-checks { grid-template-columns: 1fr; } }
 #cancel-setup { margin-top: .75rem; }
 .account-panel { min-width: 0; overflow-wrap: anywhere; }
 .account-panel input { min-width: 0; }

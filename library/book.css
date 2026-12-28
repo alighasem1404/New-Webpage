@@ -41,8 +41,8 @@
 .book-price strong { color: var(--orange); font: 600 18px/1.2 'IBM Plex Serif', Georgia, serif; }
 .book-detail-actions { display: flex; flex-wrap: wrap; gap: 23px; align-items: center; }
 .book-favorite { display: grid; justify-items: start; gap: 7px; }
-.book-detail-actions .reader-bookmark { min-height: 45px; padding: 12px 16px; border: 1px solid rgba(210,168,70,.58); color: #fce6cf; background: rgba(210,168,70,.08); cursor: pointer; font: 700 11px/1.4 'DM Sans', sans-serif; transition: border-color .18s ease, color .18s ease, background .18s ease; }
-.book-detail-actions .reader-bookmark:hover:not(:disabled), .book-detail-actions .reader-bookmark[aria-pressed="true"] { border-color: var(--orange); color: #100d0a; background: var(--orange); }
+.book-detail-actions .reader-bookmark { min-height: 54px; padding: 15px 22px; border: 1px solid var(--orange); color: #100d0a; background: var(--orange); box-shadow: 0 5px 0 rgba(210,168,70,.18); cursor: pointer; font: 700 14px/1.4 'DM Sans', sans-serif; transition: filter .18s ease, transform .18s ease; }
+.book-detail-actions .reader-bookmark:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
 .book-detail-actions .reader-bookmark:disabled { opacity: .58; cursor: wait; }
 .book-favorite .reader-bookmark-status { color: #e7d9c3; font: 12px/1.5 'IBM Plex Serif', Georgia, serif; }
 .book-detail-actions .reader-bookmark:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }

@@ -1,8 +1,15 @@
 /* Full-width backgrounds with a shared, centered content area. */
 :root {
+  --space-1: .5rem;
+  --space-2: .75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
   --content-width: 73.125rem;
-  --page-gutter: clamp(1.25rem, 6vw, 6rem);
-  --section-space: clamp(3rem, 6vw, 6rem);
+  --page-gutter: clamp(var(--space-4), 6vw, var(--space-7));
+  --section-space: clamp(var(--space-6), 6vw, var(--space-7));
   --section-inset: max(var(--page-gutter), calc((100% - var(--content-width)) / 2));
 }
 
@@ -149,9 +156,48 @@ body > .site-shell {
   gap: clamp(10px, 1.4vw, 20px);
   white-space: nowrap;
 }
+.site-shell > .site-header:not(:has(#home-profile-link)):has([data-auth-account]) > .header-actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.site-profile-button:not([hidden]) {
+  min-height: 48px;
+  padding: 12px 18px;
+  border-color: var(--orange);
+  color: #171007;
+  background: linear-gradient(135deg, #f2d17a, #d2a846);
+  box-shadow: 0 4px 0 rgba(210, 168, 70, .2);
+  font-size: var(--text-body, 1rem);
+}
+.site-profile-button:not([hidden]):hover {
+  color: #171007;
+  background: #f4d780;
+  transform: translateY(-1px);
+}
+[data-auth-account][hidden], [data-auth-guest][hidden] { display: none !important; }
+
+/* Newsletter art fills its half of the section without decorative side rails. */
+.home-page .site-shell > main > .lead-alt-three {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.home-page .lead-alt-three > .alt-three-index { display: none; }
+.home-page .lead-alt-three .alt-three-copy { padding: var(--space-7) clamp(var(--space-5), 8vw, 7rem); }
+.home-page .lead-alt-three .alt-three-mark { min-height: 36rem; margin: 0; overflow: hidden; border: 0; }
+.home-page .lead-alt-three .newsletter-art-image { width: 100%; height: 100%; object-fit: cover; }
+.home-page .about-values > div > span { font-size: var(--text-body, 1rem); line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .home-page .site-shell > main > .lead-alt-three { grid-template-columns: minmax(0, 1fr); }
+  .home-page .lead-alt-three .alt-three-mark { min-height: 24rem; }
+}
 .home-account-link {
   color: #6c6a63;
-  font-size: 13px;
+  font-size: var(--text-small, .875rem);
   font-weight: 600;
 }
 .home-account-link:hover { color: var(--ink); }
@@ -179,13 +225,25 @@ body > .site-shell {
 }
 
 @media (max-width: 560px) {
+  .home-page .lead-alt-three .alt-three-copy { padding: var(--space-6) var(--page-gutter); }
+  .home-page .lead-alt-three .alt-three-mark { min-height: 19rem; }
+  .site-shell > .site-header:not(:has(#home-profile-link)) > .header-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+    flex-wrap: wrap;
+  }
+  .site-shell > .site-header:not(:has(#home-profile-link)) > .main-nav { grid-row: 3; }
+  .site-shell > .site-header .site-profile-button:not([hidden]) { min-height: 42px; padding: 10px 14px; }
+}
+
+@media (max-width: 560px) {
   .home-page .site-shell > .site-header > .header-actions {
     gap: 9px;
   }
-  .home-page .home-account-link { font-size: 11px; }
   .home-page .home-signup-link {
     min-height: 38px;
     padding: 8px 10px;
-    font-size: 11px;
+    font-size: var(--text-small, .875rem);
   }
 }

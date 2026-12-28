@@ -1,6 +1,6 @@
 import { firebaseConfig } from './firebase-config.js';
 import { loadAuth, markPasswordSetup, needsPasswordSetup } from './firebase-auth.js?v=20261220';
-import { getBookPath } from '/profile/reader-storage.js';
+import { getBookPath, setBookSaved } from '/profile/reader-storage.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('account');
@@ -102,7 +102,7 @@ async function start() {
     return;
   }
 
-  const { auth, sdk, verificationAuth } = await loadAuth();
+  const { auth, sdk, verificationAuth, userData } = await loadAuth();
   let book = getBookPath(params.get('book') ?? '');
   let emailLink = sdk.isSignInWithEmailLink(auth, location.href) ? location.href : '';
   const googleLink = Boolean(emailLink && params.get('flow') === 'google');
@@ -113,8 +113,20 @@ async function start() {
 
   function openDashboard(user) {
     markPasswordSetup(user, false);
+    try {
+      const pending = JSON.parse(sessionStorage.getItem('verseluft.pendingBookmark') || 'null');
+      const pendingPath = pending?.path && getBookPath(pending.path);
+      if (pending?.id && pending?.title && pendingPath && (!book || pendingPath === book)) {
+        const entry = { id: String(pending.id), title: String(pending.title), author: String(pending.author || ''), path: pendingPath };
+        setBookSaved(user.uid, entry, true);
+        void userData.saveBookForUser(user.uid, entry.id, entry).catch(error => console.warn('Favorite sync failed:', error.code || error.message));
+      }
+      sessionStorage.removeItem('verseluft.pendingBookmark');
+    } catch (error) {
+      console.warn('Could not save the pending favorite:', error.code || error.message);
+    }
     showStep('redirecting');
-    location.replace(book ? '/dashboard/?book=' + encodeURIComponent(book) : '/dashboard/');
+    location.replace('/');
   }
 
   function showEmailConfirmation(email = '') {
@@ -132,6 +144,21 @@ async function start() {
     byId('confirm-password').required = true;
     byId('new-password').value = '';
     byId('confirm-password').value = '';
+    updatePasswordChecks('');
+  }
+
+  function updatePasswordChecks(value) {
+    const checks = {
+      length: value.length >= 8,
+      upper: /[A-Z]/.test(value),
+      lower: /[a-z]/.test(value),
+      number: /[0-9]/.test(value)
+    };
+    document.querySelectorAll('[data-password-check]').forEach(item => {
+      const met = checks[item.dataset.passwordCheck];
+      item.classList.toggle('is-met', met);
+      item.setAttribute('aria-label', `${item.textContent.trim()}${met ? ', met' : ', not met'}`);
+    });
   }
 
   function syncPasswordSetup() {
@@ -333,7 +360,7 @@ async function start() {
           handleCodeInApp: true
         });
         savePending(request, email, name, book);
-        status.textContent = 'Check your inbox and spam folder. Click the Verseluft verification link to finish signing up.';
+        status.textContent = 'Check your inbox and spam folder. If this email already has an account, the link will sign you in; otherwise, it will finish your sign-up.';
       } else {
         const { user } = await sdk.signInWithEmailAndPassword(auth, email, byId('password').value);
         byId('password').value = '';
@@ -391,6 +418,8 @@ async function start() {
       openDashboard(user);
     }, 'Saving your password…');
   };
+
+  byId('new-password').addEventListener('input', event => updatePasswordChecks(event.currentTarget.value));
 
   byId('retry-lookup').onclick = () => run(finishVerification, 'Checking your account.');
   byId('cancel-setup').onclick = () => run(async () => {

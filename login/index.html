@@ -61,7 +61,12 @@
           <p class="account-step-copy">Email verified. Create your Verseluft password to finish signing up.</p>
           <div id="new-password-fields">
             <label>New password<input id="new-password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-requirements"></label>
-            <p id="password-requirements" class="account-password-help">Use at least 8 characters, including uppercase and lowercase letters and a number.</p>
+            <ul id="password-requirements" class="account-password-checks" aria-label="Password requirements" aria-live="polite">
+              <li data-password-check="length">At least 8 characters</li>
+              <li data-password-check="upper">One uppercase letter</li>
+              <li data-password-check="lower">One lowercase letter</li>
+              <li data-password-check="number">One number</li>
+            </ul>
             <label>Confirm password<input id="confirm-password" type="password" autocomplete="new-password" minlength="8"></label>
           </div>
           <button class="primary-button account-step-submit" type="submit">Complete sign-up</button>

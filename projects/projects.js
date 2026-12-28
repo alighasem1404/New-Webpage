@@ -31,15 +31,18 @@
       if (!project) return;
       const stats = window.VerseluftCampaignStats.metrics(project, campaignSnapshots);
       if (!stats) return;
+      if (stats.ended) {
+        card.remove();
+        activeLiveProjects = activeLiveProjects.filter(item => item.id !== project.id);
+        return;
+      }
       const meta = card.querySelector('.project-meta');
       const fields = meta?.querySelectorAll(':scope > span');
       if (!fields || fields.length !== 3) return;
       fields[0].innerHTML = `<strong>${number(stats.fundingPercent)}%</strong> funded`;
       const remaining = stats.daysRemaining || stats.hoursRemaining || stats.minutesRemaining;
       const unit = stats.daysRemaining ? 'day' : stats.hoursRemaining ? 'hour' : 'minute';
-      fields[1].innerHTML = stats.ended
-        ? '<strong>Ended</strong> campaign'
-        : `<strong>${number(remaining)} ${unit}${remaining === 1 ? '' : 's'}</strong> to go`;
+      fields[1].innerHTML = `<strong>${number(remaining)} ${unit}${remaining === 1 ? '' : 's'}</strong> to go`;
       fields[2].innerHTML = `<strong>${backers(stats.backers)}</strong> backers`;
       meta.title = `Campaign figures checked ${new Date(stats.updatedAt).toLocaleString()}`;
     });

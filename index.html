@@ -110,8 +110,8 @@
         </nav>
 
         <div class="header-actions">
-          <a class="home-account-link" id="home-profile-link" href="/dashboard/" hidden>Profile</a>
-          <a class="small-button home-signup-link" id="home-signup-link" href="/login/?mode=signup">Sign up</a>
+          <a class="small-button site-profile-button" id="home-profile-link" data-auth-account href="/dashboard/" hidden><span aria-hidden="true">♙</span> Profile</a>
+          <a class="small-button home-signup-link" id="home-signup-link" data-auth-guest href="/login/?mode=signup">Sign up</a>
         </div>
       </header>
 
@@ -256,6 +256,7 @@ We need a part 2 with stat blocks for the members of gangs, this is great conten
     <script src="/projects/projects.js?v=20261109-hourly-campaigns" defer></script>
     <script src="/hero-carousel.js?v=20261205-shared"></script>
     <script type="module" src="script.js?v=20261109-contact-new-tab"></script>
+    <script type="module" src="/site-account-nav.js?v=20261226" defer></script>
     <script src="/scroll-to-top.js?v=20261019" defer></script>
 </body>
 </html>

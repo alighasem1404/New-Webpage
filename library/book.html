@@ -26,6 +26,7 @@
       <link rel="stylesheet" href="/typography.css?v=20261104" />
       <link rel="stylesheet" href="/buttons.css?v=20261104" />
       <link rel="stylesheet" href="/layout.css?v=20261104" />
+      <script type="module" src="/site-account-nav.js?v=20261226" defer></script>
   </head>
   <body class="library-page library-book-detail-page">
     <div class="site-shell">
@@ -38,11 +39,11 @@
           <a href="/">Home</a>
           <a href="/#projects">Projects</a>
           <a href="/blog/">Blog</a>
-          <a href="/#values">About us</a>
+          <a href="/#about">About us</a>
           <a href="https://discord.gg/ByZrKpwUwh">Contact</a>
           <a class="active" href="/library/" aria-current="page">Library</a>
         </nav>
-        <div class="header-actions"><a class="small-button" href="/library/#catalog">Browse books <span aria-hidden="true">↓</span></a></div>
+        <div class="header-actions"><a class="small-button" href="/library/#catalog">Browse books <span aria-hidden="true">↓</span></a><a class="small-button site-profile-button" data-auth-account href="/dashboard/" hidden><span aria-hidden="true">♙</span> Profile</a></div>
       </header>
 
       <main id="book-page-content" aria-live="polite">
@@ -123,7 +124,7 @@
         </div>
         <div class="footer-links">
           <div><span class="footer-label">Explore</span><a href="/#projects">Projects</a></div>
-          <div><span class="footer-label">Company</span><a href="/#values">About us</a><a href="/#values">Our values</a><a href="https://discord.gg/ByZrKpwUwh">Contact</a></div>
+          <div><span class="footer-label">Company</span><a href="/#about">About us</a><a href="/#values">Our values</a><a href="https://discord.gg/ByZrKpwUwh">Contact</a></div>
           <div><span class="footer-label">Find us</span><a href="#" hidden>Kickstarter ↗</a><a href="#" hidden>Instagram ↗</a><a href="https://discord.gg/ByZrKpwUwh">Get in touch ↗</a></div>
         </div>
         <div class="footer-bottom"><span>© 2026 Verseluft</span><span>Made for the joy of playing</span><span hidden>Privacy · Terms</span></div>
