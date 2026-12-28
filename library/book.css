@@ -41,11 +41,16 @@
 .book-price strong { color: var(--orange); font: 600 18px/1.2 'IBM Plex Serif', Georgia, serif; }
 .book-detail-actions { display: flex; flex-wrap: wrap; gap: 23px; align-items: center; }
 .book-favorite { display: grid; justify-items: start; gap: 7px; }
-.book-detail-actions .reader-bookmark { min-height: 54px; padding: 15px 22px; border: 1px solid var(--orange); color: #100d0a; background: var(--orange); box-shadow: 0 5px 0 rgba(210,168,70,.18); cursor: pointer; font: 700 14px/1.4 'DM Sans', sans-serif; transition: filter .18s ease, transform .18s ease; }
-.book-detail-actions .reader-bookmark:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.book-detail-actions .reader-bookmark.book-detail-favorite-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 9px; padding: 15px 22px; border: 1px solid var(--orange); border-radius: 2px; color: var(--orange); background: transparent; box-shadow: none; cursor: pointer; font: 700 14px/1.4 'DM Sans', sans-serif; transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease; }
+.book-detail-actions .reader-bookmark.book-detail-favorite-button:hover:not(:disabled) { color: #f5d57f; border-color: #f5d57f; background: rgba(210,168,70,.08); transform: translateY(-1px); }
+.book-detail-actions .reader-bookmark-icon { color: var(--orange); font-size: 16px; line-height: 1; }
 .book-detail-actions .reader-bookmark:disabled { opacity: .58; cursor: wait; }
-.book-favorite .reader-bookmark-status { color: #e7d9c3; font: 12px/1.5 'IBM Plex Serif', Georgia, serif; }
+.book-favorite .reader-bookmark-status.book-favorite-toast { position: fixed; z-index: 1000; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(calc(100% - 40px), 24rem); padding: 12px 15px; border: 1px solid rgba(210,168,70,.55); border-radius: 3px; color: #e7d9c3; background: #1c1712; box-shadow: 0 12px 32px rgba(0,0,0,.4); font: 12px/1.5 'IBM Plex Serif', Georgia, serif; animation: bookFavoriteToastIn .18s ease-out; }
+.book-favorite-undo { width: auto; min-height: 0; padding: 2px 0; border: 0; color: var(--orange); background: transparent; cursor: pointer; font: 700 12px/1.5 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.book-favorite-undo:hover { color: #f5d57f; }
+.book-favorite-undo:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .book-detail-actions .reader-bookmark:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@keyframes bookFavoriteToastIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .book-back-link { display: inline-flex; align-items: center; gap: 17px; padding: 14px 17px; border: 1px solid var(--orange); color: #100d0a; background: var(--orange); box-shadow: 7px 7px 0 rgba(210,168,70,.12); font-size: 11px; font-weight: 700; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
 .book-back-link span { font-size: 15px; }
 .book-back-link:hover { color: #100d0a; background: #e0bb61; transform: translate(2px,2px); box-shadow: 5px 5px 0 rgba(210,168,70,.1); }
@@ -200,7 +205,7 @@ body:has(.book-pdf-preview.is-fullscreen) .motion-test-tool, body:has(.book-pdf-
   .related-book-copy h3 { font-size: 16px; }
   .motion-test-tool { right: 10px; bottom: 10px; width: min(270px, calc(100vw - 20px)); }
 }
-@media (prefers-reduced-motion: reduce) { .book-detail-hero::after, .book-detail-art, .book-fireflies .firefly, .book-fireflies .firefly::before, .book-fireflies .firefly::after { animation: none !important; } .book-back-link, .book-description-image img, .book-detail-actions .reader-bookmark { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .book-detail-hero::after, .book-detail-art, .book-fireflies .firefly, .book-fireflies .firefly::before, .book-fireflies .firefly::after, .book-favorite .reader-bookmark-status.book-favorite-toast { animation: none !important; } .book-back-link, .book-description-image img, .book-detail-actions .reader-bookmark { transition: none; } }
 
 .book-pdf-preview[hidden] { display: none !important; }
 .book-back-link[hidden], #book-cover[hidden], .related-book-cover img[hidden] { display: none; }

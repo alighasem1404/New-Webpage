@@ -157,12 +157,15 @@ function renderBook(book, books) {
   renderRelatedBooks(book, books);
   const favoriteSlot = document.querySelector('#book-favorite');
   if (favoriteSlot) {
-    import('/profile/bookmarks.js?v=20261220').then(({ mountBookmark }) => {
+    import('/profile/bookmarks.js?v=20261227-favorite-undo').then(({ mountBookmark }) => {
       mountBookmark(favoriteSlot, book, [{ href: window.location.href }], {
         signupForGuests: true,
         collectionLabel: 'favorites',
         saveLabel: 'Add to favorites',
         savedLabel: 'Remove from favorites',
+        savedIcon: '♥',
+        buttonClass: 'book-detail-favorite-button',
+        undoToast: true,
         addedMessage: 'Added to favorites.',
         removedMessage: 'Removed from favorites.'
       });
