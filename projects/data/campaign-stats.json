@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T15:07:56.555Z",
+  "updatedAt": "2026-12-29T13:55:02.772Z",
   "campaigns": [
     {
       "sourceUrl": "https://www.kickstarter.com/projects/jameskay/one-night-stay-100-inns-taverns-and-lodgings-for-dnd-5e",
       "sourceProjectId": 80163198,
-      "fundingPercent": 442,
-      "backers": 162,
+      "fundingPercent": 453,
+      "backers": 166,
       "deadline": "2027-01-09T19:38:37.000Z",
       "state": "live",
-      "updatedAt": "2026-12-28T15:07:56.555Z"
+      "updatedAt": "2026-12-29T13:55:02.772Z"
     }
   ]
 }
