@@ -191,6 +191,7 @@ test('verification reload and token refresh precede the password and profile upd
   const p = await page({ url: start.sent[0].url, pending: start.signup.currentUser, cloudVerified: true, local });
   assert.deepEqual(p.actions, ['reload', 'refresh-token']);
   assert.equal(p.fields['password-setup'].hidden, false);
+  assert.equal(p.fields['password-setup-recovery'].hidden, true);
   assert.equal(p.auth.currentUser, null);
   await p.setPassword();
   assert.deepEqual(p.actions, ['reload', 'refresh-token', 'set-password', ['name', 'Reader'], 'refresh-token', 'publish']);

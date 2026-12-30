@@ -72,7 +72,7 @@ const messages = {
 };
 
 const signupInbox = 'Check your inbox and spam folder for a verification email. If you already started or cannot continue, use Forgot password.';
-const signupRecovery = 'Use Forgot password with the email you signed up with to choose a password or reset it.';
+const signupRecovery = 'This browser does not have your pending sign-up session. Use Forgot password with the email you signed up with to set your password.';
 const signupResent = 'Check your inbox and spam folder for a new verification email.';
 const expiredSignup = new Set(['auth/requires-recent-login', 'auth/user-token-expired', 'auth/invalid-user-token']);
 
@@ -151,6 +151,7 @@ async function start() {
 
   function showPasswordSetup() {
     showStep('password-setup');
+    byId('password-setup-recovery').hidden = true;
     byId('heading').textContent = 'Create your password';
     byId('password-requirements').hidden = true;
     byId('password-hint').hidden = false;
@@ -223,7 +224,8 @@ async function start() {
 
   async function run(action, pendingMessage = '') {
     if (busy) return;
-    busy = byId('controls').disabled = true;
+    busy = true;
+    byId('controls').setAttribute('aria-busy', 'true');
     status.textContent = pendingMessage;
     try {
       await action();
@@ -231,7 +233,7 @@ async function start() {
       status.textContent = messages[error.code] || 'Unable to complete this request. Please try again.';
     } finally {
       busy = false;
-      if (step !== 'redirecting') byId('controls').disabled = false;
+      byId('controls').setAttribute('aria-busy', 'false');
     }
   }
 
