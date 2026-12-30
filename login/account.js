@@ -1,5 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
-import { loadAuth, needsPasswordSetup } from './firebase-auth.js?v=20261220';
+import { loadAuth, needsPasswordSetup } from './firebase-auth.js?v=20261230-email-verification';
 import { getBookPath, setBookSaved } from '/profile/reader-storage.js';
 
 const byId = id => document.getElementById(id);
@@ -11,11 +11,8 @@ let step = 'guest';
 function showStep(next) {
   step = next;
   byId('guest').hidden = next !== 'guest';
-  byId('verify-wait').hidden = !['verification', 'signup-wait'].includes(next);
-  byId('signup-confirm').hidden = next !== 'signup-confirm';
+  byId('verify-wait').hidden = next !== 'verification';
   byId('password-setup').hidden = next !== 'password-setup';
-  byId('check-verification').hidden = next === 'signup-wait';
-  byId('resend-verification').hidden = false;
 }
 
 function passwordChecks(value) {
@@ -46,7 +43,7 @@ function setMode(create) {
   byId('confirm-password').value = '';
   byId('new-password').value = '';
   byId('heading').textContent = create ? 'Sign up' : 'Log in';
-  byId('submit').textContent = create ? 'Send confirmation link' : 'Log in';
+  byId('submit').textContent = create ? 'Send verification email' : 'Log in';
   byId('signup').setAttribute('aria-pressed', String(create));
   byId('login').setAttribute('aria-pressed', String(!create));
   updatePasswordChecks('');
@@ -54,7 +51,6 @@ function setMode(create) {
 }
 
 const messages = {
-  'auth/email-already-in-use': 'This email is already registered.',
   'auth/invalid-credential': 'Incorrect email or password.',
   'auth/user-not-found': 'Incorrect email or password.',
   'auth/wrong-password': 'Incorrect email or password.',
@@ -62,9 +58,10 @@ const messages = {
   'auth/weak-password': 'Choose a stronger password.',
   'auth/password-does-not-meet-requirements': 'Use a password that meets the requirements shown.',
   'auth/network-request-failed': 'Could not reach the sign-in service. Check your connection and try again.',
+  'auth/quota-exceeded': 'The sign-in service has reached its sending limit. Try again later.',
   'auth/too-many-requests': 'Too many attempts. Wait a few minutes and try again.',
   'auth/unauthorized-domain': 'Google sign-in is unavailable on this site address.',
-  'auth/unauthorized-continue-uri': 'This site address is not authorized for email verification.',
+  'auth/unauthorized-continue-uri': 'This site address is not authorized to use account emails.',
   'auth/operation-not-allowed': 'This sign-in method is currently unavailable.',
   'auth/account-exists-with-different-credential': 'Log in using the method you originally used for this email.',
   'auth/popup-blocked': 'Allow pop-ups to continue with Google.',
@@ -73,6 +70,15 @@ const messages = {
   'auth/expired-action-code': 'This link has expired. Use Forgot password to recover your account.',
   'auth/user-disabled': 'This account is unavailable. Contact support.'
 };
+
+const signupInbox = 'Check your inbox and spam folder for a verification email. If you already started or cannot continue, use Forgot password.';
+const signupRecovery = 'Use Forgot password with the email you signed up with to choose a password or reset it.';
+const signupResent = 'Check your inbox and spam folder for a new verification email.';
+const expiredSignup = new Set(['auth/requires-recent-login', 'auth/user-token-expired', 'auth/invalid-user-token']);
+
+function randomTemporaryPassword() {
+  return 'Aa1!' + Array.from(crypto.getRandomValues(new Uint8Array(24)), byte => byte.toString(16).padStart(2, '0')).join('');
+}
 
 async function start() {
   if (location.hostname === '127.0.0.1') {
@@ -98,79 +104,52 @@ async function start() {
     return;
   }
 
-  const { auth, sdk, verificationAuth, userData } = await loadAuth();
+  const { auth, sdk, verificationAuth, signupAuth, userData } = await loadAuth();
   const temp = verificationAuth();
+  const signup = signupAuth();
   let busy = false;
-  let reservedSignup = null;
-  let confirmedSignup = null;
-  const signupMarker = 'confirm-signup-v2';
-  const link = location.href;
-  const cachePrefix = 'verseluft.signup.flow.';
-  const flowPattern = /^[a-f0-9]{32}$/;
-  function signupContinuation() {
-    if (params.get('flow') === signupMarker) return params;
+  let verification = null;
+  let savedPassword = false;
+  let recovering = false;
+  const signupNameKey = uid => 'verseluft.signup.name.' + uid;
+  let submittedName = null;
+
+  function rememberName(uid, name) {
+    submittedName = { uid, name };
     try {
-      const continuation = new URL(params.get('continueUrl') || '');
-      if (continuation.origin === location.origin && continuation.pathname === '/login/'
-          && continuation.searchParams.get('flow') === signupMarker) return continuation.searchParams;
-    } catch {}
-    return null;
-  }
-  const continuation = signupContinuation();
-  const incomingFlow = continuation?.get('signupId') || '';
-  function rememberSignup(id, email) {
-    try {
-      localStorage.setItem(cachePrefix + id, JSON.stringify({ email, expires: Date.now() + 86400000 }));
+      localStorage.setItem(signupNameKey(uid), name);
     } catch {}
   }
-  function rememberedSignup() {
-    if (!flowPattern.test(incomingFlow)) return '';
+
+  async function saveSignupName(user) {
+    let name = submittedName?.uid === user.uid ? submittedName.name : '';
     try {
-      const key = cachePrefix + incomingFlow;
-      const entry = JSON.parse(localStorage.getItem(key) || 'null');
-      if (entry && typeof entry.email === 'string' && entry.expires > Date.now()) return entry.email;
-      localStorage.removeItem(key);
+      name ||= localStorage.getItem(signupNameKey(user.uid));
     } catch {}
-    return '';
+    if (name && !user.displayName) await sdk.updateProfile(user, { displayName: name });
+    try { localStorage.removeItem(signupNameKey(user.uid)); } catch {}
+    if (submittedName?.uid === user.uid) submittedName = null;
   }
-  function cleanLink() {
+
+  function loginUrl() {
     const url = new URL('/login/', location.origin);
     if (book) url.searchParams.set('book', book);
+    return url;
+  }
+
+  function cleanLink() {
+    const url = loginUrl();
     history.replaceState(null, '', url.pathname + url.search);
   }
-  function randomTemporaryPassword() {
-    return 'Aa1!' + Array.from(crypto.getRandomValues(new Uint8Array(24)), byte => byte.toString(16).padStart(2, '0')).join('');
+
+  function showRecovery(email = '', message = signupRecovery) {
+    recovering = true;
+    setMode(false);
+    byId('email').value = email;
+    status.textContent = message;
   }
-  async function sendSignupConfirmation() {
-    if (!reservedSignup) throw new Error('No new signup.');
-    const url = new URL('/login/', location.origin);
-    url.searchParams.set('flow', signupMarker);
-    url.searchParams.set('signupId', reservedSignup.flowId);
-    if (book) url.searchParams.set('book', book);
-    if (temp.currentUser?.uid !== reservedSignup.uid) throw new Error('Signup reservation expired.');
-    await sdk.reload(temp.currentUser);
-    if (temp.currentUser.emailVerified) throw new Error('Signup already confirmed.');
-    await sdk.sendSignInLinkToEmail(temp, reservedSignup.email, { url: url.href, handleCodeInApp: true });
-    rememberSignup(reservedSignup.flowId, reservedSignup.email);
-    byId('verification-copy').textContent = 'If this address is valid, look for the confirmation link in your inbox or spam (junk) folder. Open it to create your password.';
-    status.textContent = '';
-    byId('resend-verification').hidden = true;
-    reservedSignup = null;
-    await sdk.signOut(temp);
-  }
-  async function confirmSignup(email) {
-    // The one-time Firebase link, not a local flag or a polled verified status,
-    // is the proof of ownership. Never use an email address from the URL.
-    const { user } = await sdk.signInWithEmailLink(temp, email, link);
-    if (!user.emailVerified) {
-      await sdk.signOut(temp);
-      throw new Error('Email must be verified.');
-    }
-    confirmedSignup = user;
-    if (flowPattern.test(incomingFlow)) {
-      try { localStorage.removeItem(cachePrefix + incomingFlow); } catch {}
-    }
-    cleanLink();
+
+  function showPasswordSetup() {
     showStep('password-setup');
     byId('heading').textContent = 'Create your password';
     byId('password-requirements').hidden = true;
@@ -179,32 +158,46 @@ async function start() {
     byId('confirm-password').value = '';
     status.textContent = '';
   }
-  byId('signup-confirm-form').onsubmit = event => {
-    event.preventDefault();
-    return run(() => confirmSignup(byId('confirmation-email').value.trim()), 'Confirming your email…');
-  };
+
+  async function recoverSignup(message) {
+    const email = verification?.email;
+    if (verification?.uid && signup.currentUser?.uid === verification.uid) await sdk.signOut(signup);
+    verification = null;
+    cleanLink();
+    showRecovery(email, message);
+  }
+
   byId('password-setup-form').onsubmit = event => {
     event.preventDefault();
     return run(async () => {
-      const password = newPassword.value;
-      if (!confirmedSignup?.emailVerified || temp.currentUser?.uid !== confirmedSignup.uid) throw new Error('Confirmation required.');
-      if (!Object.values(passwordChecks(password)).every(Boolean)) {
-        byId('password-requirements').hidden = false;
-        status.textContent = 'Use a password that meets the requirements shown.';
+      const user = signup.currentUser;
+      if (!user?.emailVerified || user.uid !== verification?.uid) {
+        await recoverSignup();
         return;
       }
-      if (password !== byId('confirm-password').value) {
-        status.textContent = 'The passwords do not match.';
-        return;
+      try {
+        if (!savedPassword) {
+          const password = newPassword.value;
+          if (!Object.values(passwordChecks(password)).every(Boolean) || !(await sdk.validatePassword(signup, password)).isValid) {
+            byId('password-requirements').hidden = false;
+            status.textContent = 'Use a password that meets the requirements shown.';
+            return;
+          }
+          if (password !== byId('confirm-password').value) {
+            status.textContent = 'The passwords do not match.';
+            return;
+          }
+          await sdk.updatePassword(user, password);
+          savedPassword = true;
+        }
+        await saveSignupName(user);
+        await publishVerified(user, signup);
+        newPassword.value = '';
+        byId('confirm-password').value = '';
+      } catch (error) {
+        if (!expiredSignup.has(error.code)) throw error;
+        await recoverSignup('Your sign-up session has expired. Use Forgot password to choose a password and log in.');
       }
-      if (!(await sdk.validatePassword(temp, password)).isValid) {
-        status.textContent = 'Use a password that meets the requirements shown.';
-        return;
-      }
-      await sdk.updatePassword(confirmedSignup, password);
-      newPassword.value = '';
-      byId('confirm-password').value = '';
-      await publishVerified(confirmedSignup);
     }, 'Creating your password…');
   };
 
@@ -243,59 +236,84 @@ async function start() {
   }
 
   // Never publish an unverified password account into the shared reader session.
-  async function publishVerified(user) {
+  async function publishVerified(user, session = temp) {
     if (!user?.emailVerified) throw new Error('Email must be verified.');
     await user.getIdToken(true);
+    if (session.currentUser?.uid !== user.uid) throw new Error('Sign-in session changed.');
     await sdk.updateCurrentUser(auth, user);
-    await sdk.signOut(temp);
+    await sdk.signOut(session);
     await openDashboard(auth.currentUser);
   }
 
-  function showVerification(user, message) {
+  function showVerification(session, user, email, message = '') {
+    const isSignup = session === signup;
+    verification = { session, uid: user?.uid, email };
+    savedPassword = false;
     showStep('verification');
-    byId('heading').textContent = 'Verify your email';
-    byId('verification-copy').textContent = 'Verify your email address before accessing your account.';
-    byId('verify-email').textContent = user.email || '';
+    byId('heading').textContent = isSignup ? 'Check your email' : 'Verify your email';
+    byId('verification-copy').textContent = isSignup ? signupInbox : 'Verify your email address before accessing your account.';
+    byId('verify-email').textContent = email;
+    byId('back-to-login').textContent = isSignup ? 'Use Forgot password' : 'Back to log in';
     byId('password').value = '';
     byId('confirm-password').value = '';
     status.textContent = message;
   }
 
-  function verificationSettings() {
-    const url = new URL('/login/', location.origin);
-    url.searchParams.set('verified', '1');
-    if (book) url.searchParams.set('book', book);
-    return { url: url.href };
+  async function sendVerification(user, isSignup) {
+    const url = loginUrl();
+    url.searchParams.set(isSignup ? 'signup' : 'verified', isSignup ? user.uid : '1');
+    await sdk.sendEmailVerification(user, { url: url.href });
+    status.textContent = isSignup ? '' : 'Verification email sent. Check your inbox and spam folder.';
   }
 
-  async function sendVerification(user) {
-    await sdk.sendEmailVerification(user, verificationSettings());
-    status.textContent = 'Verification email sent. Check your inbox and spam folder.';
-  }
-
-  byId('resend-verification').onclick = () => run(async () => {
-    if (step === 'signup-wait' && reservedSignup) return sendSignupConfirmation();
-    const user = temp.currentUser;
-    if (!user) { setMode(false); status.textContent = 'Log in to request another verification email.'; return; }
-    await sdk.reload(user);
-    if (user.emailVerified) { await publishVerified(user); return; }
-    await sendVerification(user);
-  }, 'Sending verification email…');
-
-  byId('check-verification').onclick = () => run(async () => {
-    const user = temp.currentUser;
-    if (!user) { setMode(false); return; }
-    await sdk.reload(user);
-    if (!user.emailVerified) {
-      status.textContent = 'Your email is not verified yet. Open the link in your inbox first.';
+  async function checkVerification({ resend = false } = {}) {
+    const { session, uid, email } = verification;
+    const isSignup = session === signup;
+    const user = session.currentUser;
+    if (!uid) {
+      status.textContent = resend ? signupResent : 'Open the verification link, or use Forgot password if you cannot continue.';
       return;
     }
-    await publishVerified(user);
-  }, 'Checking verification…');
+    if (user?.uid !== uid) {
+      if (isSignup) await recoverSignup();
+      else showRecovery(email, 'Log in again to continue verifying your email.');
+      return;
+    }
+    try {
+      await sdk.reload(user);
+      if (!user.emailVerified) {
+        if (resend) {
+          await sendVerification(user, isSignup);
+          if (isSignup) status.textContent = signupResent;
+        } else {
+          status.textContent = 'Open the verification link in your inbox or spam folder, then try again.';
+        }
+        return;
+      }
+      if (isSignup) {
+        await user.getIdToken(true);
+        showPasswordSetup();
+      } else {
+        await saveSignupName(user);
+        await publishVerified(user);
+      }
+    } catch (error) {
+      if (!isSignup || !expiredSignup.has(error.code)) throw error;
+      await recoverSignup();
+    }
+  }
+
+  byId('resend-verification').onclick = () => run(() => checkVerification({ resend: true }), 'Sending verification email…');
+  byId('check-verification').onclick = () => run(checkVerification, 'Checking verification…');
+  byId('password-setup-recovery').onclick = () => run(() => recoverSignup());
 
   byId('back-to-login').onclick = () => run(async () => {
+    if (verification.session === signup) {
+      await recoverSignup();
+      return;
+    }
     await sdk.signOut(temp);
-    reservedSignup = null;
+    verification = null;
     setMode(false);
   });
 
@@ -316,9 +334,9 @@ async function start() {
     const email = byId('email');
     email.value = email.value.trim();
     if (!email.reportValidity()) return;
-    run(async () => {
+    return run(async () => {
       try {
-        await sdk.sendPasswordResetEmail(auth, email.value);
+        await sdk.sendPasswordResetEmail(auth, email.value, { url: loginUrl().href });
       } catch (error) {
         // Do not reveal whether someone else's account exists.
         if (error.code !== 'auth/user-not-found') throw error;
@@ -339,55 +357,55 @@ async function start() {
     }
     return run(async () => {
       if (registering) {
-        // Reserve the email atomically with Auth. This is intentionally NOT
-        // a public Firestore lookup; an existing address gets no signup email.
-        // The random credential is never stored, displayed, or published.
-        const { user } = await sdk.createUserWithEmailAndPassword(temp, email, randomTemporaryPassword());
-        const flowId = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
-        reservedSignup = { email: user.email || email, uid: user.uid, flowId };
-        showStep('signup-wait');
-        byId('heading').textContent = 'Check your email';
-        byId('verification-copy').textContent = 'Requesting your confirmation link.';
-        byId('verify-email').textContent = user.email || email;
-        try { await sdk.updateProfile(user, { displayName: name }); }
-        catch { /* The reader can complete the name in Profile if needed. */ }
-        // Keep only an in-memory session if transmission fails, so a failed
-        // send can be retried from this screen. Never re-send after success.
-        await sendSignupConfirmation();
+        let user;
+        try {
+          ({ user } = await sdk.createUserWithEmailAndPassword(signup, email, randomTemporaryPassword()));
+        } catch (error) {
+          if (error.code !== 'auth/email-already-in-use') throw error;
+        }
+        showVerification(signup, user, email);
+        if (user) {
+          rememberName(user.uid, name);
+          await sendVerification(user, true);
+        }
       } else {
         const { user } = await sdk.signInWithEmailAndPassword(temp, email, password);
         byId('password').value = '';
         if (!user.emailVerified) {
-          showVerification(user, 'Your email is not verified yet. Open your existing verification link or request a new one.');
+          showVerification(temp, user, email, 'Your email is not verified yet. Open your existing verification link or request a new one.');
           return;
         }
+        await saveSignupName(user);
         await publishVerified(user);
       }
     }, registering ? 'Creating your account…' : 'Logging in…');
   };
 
-  if (sdk.isSignInWithEmailLink(auth, link)) {
-    if (continuation) {
-      showStep('signup-confirm');
-      byId('heading').textContent = 'Confirm your email';
-      status.textContent = '';
-      const remembered = rememberedSignup();
-      if (remembered) {
-        byId('confirmation-email').value = remembered;
-        await run(() => confirmSignup(remembered), 'Confirming your email…');
-      }
+  await Promise.all([auth.authStateReady(), signup.authStateReady()]);
+  const returningUid = params.get('signup');
+  const pending = signup.currentUser;
+  if (params.get('mode') === 'signIn' || params.get('flow') === 'confirm-signup-v2') {
+    cleanLink();
+    showRecovery('', 'This sign-in link has been replaced. Log in or use Forgot password to access your account.');
+  } else if (params.has('signup')) {
+    if (pending && pending.uid === returningUid) {
+      showVerification(signup, pending, pending.email);
+      await run(checkVerification, 'Checking verification…');
+    } else if (auth.currentUser?.emailVerified && auth.currentUser.uid === returningUid) {
+      await openDashboard(auth.currentUser);
     } else {
-      status.textContent = 'This is an older sign-in link. Log in or reset your password to keep your existing account.';
       cleanLink();
+      showRecovery();
     }
-  } else {
-    sdk.onAuthStateChanged(auth, user => {
-      if (!busy && step === 'guest' && user && !needsPasswordSetup(user)) openDashboard(user);
-    });
-    if (params.get('verified') === '1' && step === 'guest') {
-      status.textContent = 'Log in with your email and password after verifying your email.';
-    }
+  } else if (params.get('verified') === '1') {
+    status.textContent = 'Log in with your email and password after verifying your email.';
+  } else if (pending && !auth.currentUser) {
+    showVerification(signup, pending, pending.email);
+    await run(checkVerification, 'Checking verification…');
   }
+  sdk.onAuthStateChanged(auth, user => {
+    if (!busy && !recovering && step === 'guest' && user && !needsPasswordSetup(user)) openDashboard(user);
+  });
   if (step !== 'redirecting') byId('controls').disabled = false;
 }
 

@@ -33,7 +33,16 @@ export function loadAuth() {
         });
         return temporary;
       }
-      return { auth, sdk, verificationAuth, userData };
+      let pendingSignup;
+      function signupAuth() {
+        // The email link can return in a new tab. Persist this session separately
+        // so reader pages and the profile observer cannot see it.
+        pendingSignup ??= sdk.initializeAuth(app.initializeApp(firebaseConfig, 'signup'), {
+          persistence: sdk.browserLocalPersistence
+        });
+        return pendingSignup;
+      }
+      return { auth, sdk, verificationAuth, signupAuth, userData };
     });
   }
   return session;
