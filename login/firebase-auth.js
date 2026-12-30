@@ -1,31 +1,18 @@
 import { firebaseConfig } from './firebase-config.js';
-import { createUserDataSync } from './firebase-data.js?v=20261220';
+import { createUserDataSync } from './firebase-data.js?v=20261230-profile';
 
 let session;
 
-const passwordSetupKey = uid => 'verseluft_pending_password_' + uid;
-const pendingInMemory = new Map();
-
+// Kept under its existing export name so navigation and reader pages
+// continue to gate access. Verification is now server-backed, not a local flag.
 export function needsPasswordSetup(user) {
-  if (!user) return false;
-  if (pendingInMemory.has(user.uid)) return pendingInMemory.get(user.uid);
-  try {
-    return localStorage.getItem(passwordSetupKey(user.uid)) === '1';
-  } catch {
-    return false;
-  }
+  return Boolean(user && !user.emailVerified);
 }
 
+// Legacy callers may clear their old flag; it is no longer an access check.
 export function markPasswordSetup(user, pending) {
   if (!user) return;
-  try {
-    if (pending) localStorage.setItem(passwordSetupKey(user.uid), '1');
-    else localStorage.removeItem(passwordSetupKey(user.uid));
-    pendingInMemory.delete(user.uid);
-  } catch {
-    // Preserve the current page's password step when local storage is blocked.
-    pendingInMemory.set(user.uid, pending);
-  }
+  try { localStorage.removeItem('verseluft_pending_password_' + user.uid); } catch {}
 }
 
 export function loadAuth() {

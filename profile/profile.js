@@ -1,5 +1,6 @@
 import { loadAuth, needsPasswordSetup } from '/login/firebase-auth.js?v=20261220';
 import { bindAvatarPicker, displayAvatar } from './avatar.js';
+import { loadFavorites } from './favorite-sync.js';
 import { addBookCover } from './book-covers.js';
 import { getBookPath, getPreferences, getSavedBooks, savePreferences, setBookSaved } from './reader-storage.js';
 
@@ -18,12 +19,38 @@ const signOutButton = byId('reader-sign-out');
 const bookPath = getBookPath(new URLSearchParams(location.search).get('book') ?? '');
 let currentUser;
 let userData;
+let profileName = '';
+let profileRequest = 0;
+let cloudBooks = null;
+let shelfRequest = 0;
+async function refreshShelf(uid) {
+  const request = ++shelfRequest;
+  shelfStatus.textContent = 'Loading favorites…';
+  try {
+    const books = await loadFavorites(uid, userData);
+    if (currentUser?.uid !== uid || request !== shelfRequest) return;
+    cloudBooks = books;
+    shelfStatus.textContent = '';
+    renderSavedBooks();
+  } catch (error) {
+    if (currentUser?.uid !== uid || request !== shelfRequest) return;
+    cloudBooks = null;
+    renderSavedBooks();
+    shelfStatus.textContent = 'Could not load account favorites. Showing this device only.';
+    console.warn('Favorite read failed:', error.code || error.message);
+  }
+}
+const shelfHint = byId('saved-heading')?.closest('section')?.querySelector('.reader-muted');
+if (shelfHint) shelfHint.textContent = 'Favorites and tabletop preferences sync with your account.';
 
 async function syncShelfChange(uid, book, saved) {
   try {
     if (saved) await userData.saveBookForUser(uid, book.id, book);
-    else await userData.removeBookForUser(uid, book.id);
-    if (currentUser?.uid === uid) shelfStatus.textContent = saved ? 'Book saved.' : 'Book removed.';
+    else await userData.removeBookForUser(uid, book.id, book);
+    if (currentUser?.uid === uid) {
+      await refreshShelf(uid);
+      if (cloudBooks !== null) shelfStatus.textContent = saved ? 'Book saved.' : 'Book removed.';
+    }
   } catch (error) {
     console.warn('Saved book sync failed:', error.code || error.message);
     if (currentUser?.uid === uid) shelfStatus.textContent = 'Changed on this device only. Could not sync to your account.';
@@ -33,10 +60,10 @@ async function syncShelfChange(uid, book, saved) {
 const avatarKey = () => currentUser ? 'verseluft.reader.' + currentUser.uid + '.avatar' : '';
 
 function renderAvatar(user) {
-  const name = user.displayName || user.email || 'Verseluft';
+  const name = profileName || user.displayName || user.email || 'Verseluft';
   const words = name.trim().split(/\s+/);
   byId('reader-initials').textContent = words.slice(0, 2).map(word => Array.from(word)[0] ?? '').join('').toUpperCase();
-  byId('reader-identity').textContent = user.displayName || '';
+  byId('reader-identity').textContent = profileName || user.displayName || '';
   const google = user.providerData.find(provider => provider.providerId === 'google.com');
   displayAvatar(photo, avatarKey(), google?.photoURL);
 }
@@ -54,29 +81,37 @@ function renderSavedBooks() {
   list.replaceChildren();
   byId('reader-empty').hidden = true;
   try {
-    const books = getSavedBooks(currentUser.uid);
+    const books = cloudBooks ?? getSavedBooks(currentUser.uid);
     byId('reader-empty').hidden = books.length > 0;
     for (const book of books) {
       const row = document.createElement('li');
-      const link = document.createElement('a');
+      const link = document.createElement(book.path ? 'a' : 'span');
       link.className = 'reader-link reader-saved-book';
-      link.href = book.path;
+      if (book.path) link.href = book.path;
       link.textContent = book.title;
       const removeButton = document.createElement('button');
       removeButton.type = 'button';
       removeButton.className = 'reader-button';
       removeButton.textContent = 'Remove';
       removeButton.setAttribute('aria-label', 'Remove ' + book.title + ' from saved books');
-      removeButton.addEventListener('click', () => {
+      removeButton.disabled = cloudBooks === null;
+      removeButton.addEventListener('click', async () => {
+        if (!currentUser || cloudBooks === null) return;
+        const uid = currentUser.uid;
+        removeButton.disabled = true;
+        shelfStatus.textContent = 'Removing favorite…';
         try {
-          const uid = currentUser.uid;
-          setBookSaved(uid, book, false);
-          renderSavedBooks();
-          shelfStatus.textContent = 'Removed on this device. Syncing…';
-          void syncShelfChange(uid, book, false);
+          await userData.removeBookForUser(uid, book.id, book);
+          if (currentUser?.uid !== uid) return;
+          try { setBookSaved(uid, book, false); } catch {}
+          await refreshShelf(uid);
+          if (cloudBooks !== null) shelfStatus.textContent = 'Book removed.';
           byId('reader-continue').focus();
-        } catch {
-          shelfStatus.textContent = 'This browser could not remove the book.';
+        } catch (error) {
+          if (currentUser?.uid === uid) {
+            shelfStatus.textContent = 'Could not remove this favorite. Please try again.';
+            removeButton.disabled = false;
+          }
         }
       });
       row.append(link, removeButton);
@@ -85,6 +120,27 @@ function renderSavedBooks() {
     }
   } catch {
     shelfStatus.textContent = 'This browser does not allow access to your saved books.';
+  }
+}
+
+async function refreshProfileDetails(user) {
+  const request = ++profileRequest;
+  const before = [firstName.value, lastName.value, role.value];
+  try {
+    const details = await userData.readProfileDetails(user.uid);
+    if (currentUser?.uid !== user.uid || request !== profileRequest || !details) return;
+    if (before.some((value, i) => value !== [firstName.value, lastName.value, role.value][i])) return;
+    firstName.value = details.firstName;
+    lastName.value = details.lastName;
+    if (details.tabletopRole !== undefined) role.value = details.tabletopRole;
+    profileName = details.displayName;
+    renderAvatar(user);
+    try { savePreferences(user.uid, { displayName: details.displayName, firstName: details.firstName, lastName: details.lastName, role: role.value }); } catch {}
+  } catch (error) {
+    if (currentUser?.uid === user.uid && request === profileRequest) {
+      formStatus.textContent = 'Could not load account profile. Showing available information.';
+      console.warn('Reader profile read failed:', error.code || error.message);
+    }
   }
 }
 
@@ -143,6 +199,10 @@ loadAuth().then(({ auth, sdk, userData: data }) => {
   userData = data;
   sdk.onAuthStateChanged(auth, user => {
     currentUser = null;
+    profileName = '';
+    ++profileRequest;
+    cloudBooks = null;
+    ++shelfRequest;
     byId('reader-account').hidden = true;
     try {
       if (!user || needsPasswordSetup(user)) {
@@ -154,6 +214,8 @@ loadAuth().then(({ auth, sdk, userData: data }) => {
       renderProfile(user);
       byId('profile-loading').hidden = true;
       byId('reader-account').hidden = false;
+      void refreshShelf(user.uid);
+      void refreshProfileDetails(user);
     } catch {
       showLoadError();
     }
@@ -172,21 +234,26 @@ loadAuth().then(({ auth, sdk, userData: data }) => {
     }
     const displayName = [first, last].filter(Boolean).join(' ');
     const preference = role.value;
+    if (displayName.length > 120) {
+      formStatus.textContent = 'Your full name must be 120 characters or fewer.';
+      return;
+    }
+    ++profileRequest;
     perform(form.querySelector('button[type="submit"]'), formStatus, async () => {
-      await sdk.updateProfile(user, { displayName });
+      // Firestore is the source of truth for profile details. No false
+      // success when a local cache saves but the shared account write fails.
+      await userData.syncUserProfile(user, { recordSignIn: false,
+        details: { firstName: first, lastName: last, tabletopRole: preference } });
       if (auth.currentUser?.uid !== user.uid) return;
+      profileName = displayName;
       renderAvatar(user);
+      try { savePreferences(user.uid, { displayName, firstName: first, lastName: last, role: preference }); } catch {}
       try {
-        savePreferences(user.uid, { displayName, firstName: first, lastName: last, role: preference });
-        formStatus.textContent = 'Profile saved.';
-      } catch {
-        formStatus.textContent = 'Name saved. This browser could not save tabletop preferences.';
-      }
-      try {
-        await userData.syncUserProfile(user, { recordSignIn: false });
+        await sdk.updateProfile(user, { displayName });
+        if (auth.currentUser?.uid === user.uid) formStatus.textContent = 'Profile saved.';
       } catch (error) {
-        console.warn('Reader profile sync failed:', error.code || error.message);
-        if (auth.currentUser?.uid === user.uid) formStatus.textContent += ' Could not sync to your account database.';
+        console.warn('Auth name update failed:', error.code || error.message);
+        if (auth.currentUser?.uid === user.uid) formStatus.textContent = 'Profile saved to your account. Sign-in name could not be updated.';
       }
     });
   });
@@ -212,10 +279,12 @@ loadAuth().then(({ auth, sdk, userData: data }) => {
   signOutButton.addEventListener('click', () => perform(signOutButton, accountStatus, () => sdk.signOut(auth)));
   photo.addEventListener('error', () => { photo.hidden = true; });
   bindAvatarPicker(avatarKey, () => { if (currentUser) renderAvatar(currentUser); });
-  window.addEventListener('storage', () => { if (currentUser) renderSavedBooks(); });
+  window.addEventListener('storage', () => { if (currentUser) void refreshShelf(currentUser.uid); });
+  window.addEventListener('pageshow', () => { if (currentUser) void refreshShelf(currentUser.uid); });
   window.addEventListener('focus', async () => {
     const user = auth.currentUser;
-    if (!user?.email || user.emailVerified) return;
+    if (user?.emailVerified) { void refreshShelf(user.uid); return; }
+    if (!user?.email) return;
     try {
       await sdk.reload(user);
       if (auth.currentUser?.uid === user.uid) {
