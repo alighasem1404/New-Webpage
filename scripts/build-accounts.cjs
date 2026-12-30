@@ -8,7 +8,8 @@ const files = new Set([
   'login/index.html', 'login/account.css', 'login/account.js',
   'login/firebase-auth.js', 'login/firebase-config.js', 'login/firebase-data.js', 'signup/index.html',
   'dashboard/index.html', 'profile/index.html', 'profile/profile.css',
-  'profile/profile.js', 'profile/reader-storage.js', 'profile/avatar.js', 'profile/book-covers.js',
+  'profile/profile.js', 'profile/favorite-sync.js', 'profile/reader-storage.js',
+  'profile/avatar.js', 'profile/book-covers.js',
   'styles.css', 'responsive.css', 'typography.css', 'buttons.css', 'layout.css',
   'library/book.css', 'library/fireflies.js', 'hero-carousel.js',
   'assets/images/Verseluft logo.webp', 'favicon.png', 'index.html'
@@ -40,9 +41,12 @@ for (const name of files) {
       '<meta http-equiv="refresh" content="0;url=/login/"><title>Verseluft account</title>' +
       '</head><body><a href="/login/">Open your Verseluft account</a></body></html>');
   } else if (name.endsWith('/index.html')) {
-    const html = read(name)
+    let html = read(name)
       .replace('href="/" aria-label="Verseluft home"', 'href="https://verseluft.com/" aria-label="Verseluft home"')
       .replace(/href="\/library\/(?:#catalog)?"/g, 'href="https://www.drivethrurpg.com/en/publisher/30061/verseluft"');
+    if (name === 'login/index.html') {
+      html = html.replace('<head>', '<head>\n  <meta name="verseluft-account-hosting">');
+    }
     fs.writeFileSync(target, html);
   } else {
     fs.copyFileSync(path.join(root, name), target);

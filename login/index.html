@@ -35,49 +35,48 @@
           <button type="button" id="google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a24 24 0 0 0 0 21.56z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.5 42.62 14.62 48 24 48z"/></svg>Continue with Google</button>
           <div class="divider">or</div>
           <form id="account" method="post">
-            <label id="name-row" hidden>Name<input id="name" autocomplete="name" maxlength="100"></label>
+            <label id="name-row" hidden>First name<input id="name" autocomplete="given-name" maxlength="100"></label>
             <label>Email<input id="email" type="email" autocomplete="username" required></label>
             <label id="login-password-row">Password<input id="password" type="password" autocomplete="current-password" required></label>
             <button type="button" class="account-reset-link" id="forgot-password" hidden>Forgot password?</button>
             <button class="primary-button" id="submit">Log in</button>
           </form>
         </div>
-        <div id="google-wait" hidden>
-          <p class="account-step-copy">Open the one-time link sent to <strong id="google-email"></strong> to finish signing in. Check your spam folder if it’s missing.</p>
-          <button id="resend-google" type="button" class="primary-button account-step-submit">Resend link</button>
-          <button id="cancel-google" type="button" class="account-reset-link">Use another account</button>
+        <div id="verify-wait" hidden>
+          <p class="account-step-copy"><span id="verification-copy">Verify your email address before accessing your account.</span> <strong id="verify-email"></strong></p>
+          <button id="check-verification" type="button" class="primary-button account-step-submit">I have verified my email</button>
+          <button id="resend-verification" type="button" class="account-reset-link">Resend verification email</button>
+          <button id="back-to-login" type="button" class="account-reset-link">Back to log in</button>
         </div>
-        <form id="email-link-form" hidden>
-          <p class="account-step-copy">Confirm the email address you used to request this sign-in link.</p>
-          <label>Email<input id="link-email" type="email" autocomplete="username" required></label>
-          <button class="primary-button account-step-submit" type="submit">Verify email</button>
-          <button type="button" id="new-link" class="account-reset-link">Request a new link</button>
-        </form>
-        <div id="lookup-retry" hidden>
-          <p class="account-step-copy">Your email is verified. We couldn’t finish loading your account. Check your connection and try again.</p>
-          <button id="retry-lookup" type="button" class="primary-button account-step-submit">Try again</button>
+        <div id="signup-confirm" hidden>
+          <p class="account-step-copy">For your security, enter the email address you used to sign up when opening this link in another browser or device.</p>
+          <form id="signup-confirm-form">
+            <label>Email<input id="confirmation-email" type="email" autocomplete="username" required></label>
+            <button class="primary-button account-step-submit">Confirm email</button>
+          </form>
         </div>
-        <form id="password-setup-form" hidden>
-          <p class="account-step-copy">Email verified. Create your Verseluft password to finish signing up.</p>
-          <div id="new-password-fields">
-            <label>New password<input id="new-password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-requirements"></label>
-            <ul id="password-requirements" class="account-password-checks" aria-label="Password requirements" aria-live="polite">
-              <li data-password-check="length">At least 8 characters</li>
-              <li data-password-check="upper">One uppercase letter</li>
-              <li data-password-check="lower">One lowercase letter</li>
-              <li data-password-check="number">One number</li>
-            </ul>
-            <label>Confirm password<input id="confirm-password" type="password" autocomplete="new-password" minlength="8"></label>
-          </div>
-          <button class="primary-button account-step-submit" type="submit">Complete sign-up</button>
-        </form>
-        <button type="button" id="cancel-setup" class="account-reset-link" hidden>Sign out</button>
+        <div id="password-setup" hidden>
+          <form id="password-setup-form">
+            <label>Password<input id="new-password" type="password" autocomplete="new-password" required aria-describedby="password-hint password-requirements"></label>
+            <p class="account-password-help" id="password-hint">8+ characters, including uppercase, lowercase and a number.</p>
+            <div class="signup-password-fields">
+              <ul id="password-requirements" hidden class="account-password-checks" aria-label="Password requirements" aria-live="polite">
+                <li data-password-check="length">At least 8 characters</li>
+                <li data-password-check="upper">One uppercase letter</li>
+                <li data-password-check="lower">One lowercase letter</li>
+                <li data-password-check="number">One number</li>
+              </ul>
+              <label>Confirm password<input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required></label>
+            </div>
+            <button class="primary-button account-step-submit">Create password</button>
+          </form>
+        </div>
       </fieldset>
       <p role="status" id="status">Loading sign-in…</p>
       <noscript>Enable JavaScript to sign in.</noscript>
     </section>
   </main>
   <script src="/hero-carousel.js?v=20261205-shared" defer></script>
-  <script type="module" src="account.js?v=20261228-clear-auth-messages"></script>
+  <script type="module" src="account.js?v=20261230-account-hosting"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import { loadAuth, needsPasswordSetup } from '/login/firebase-auth.js?v=20261220';
+import { loadFavorites } from './favorite-sync.js';
 import { getBookPath, getSavedBooks, setBookSaved } from './reader-storage.js';
 
 let user = null;
@@ -6,6 +7,25 @@ let ready = false;
 let available = true;
 let userData;
 let saved = new Set();
+let cloudBooks = null;
+let requestId = 0;
+async function refreshCloud() {
+  const uid = user?.uid;
+  if (!uid) { cloudBooks = null; refresh(); return; }
+  const request = ++requestId;
+  try {
+    const books = await loadFavorites(uid, userData);
+    if (user?.uid !== uid || request !== requestId) return;
+    cloudBooks = books;
+    available = true;
+  } catch (error) {
+    if (user?.uid !== uid || request !== requestId) return;
+    cloudBooks = null;
+    available = false;
+    console.warn('Favorite read failed:', error.code || error.message);
+  }
+  refresh();
+}
 const pending = new Set();
 const syncQueues = new Map();
 let resolveAuthReady;
@@ -44,7 +64,7 @@ function syncBook(uid, entry, isSaved) {
   const previous = syncQueues.get(entry.id) || Promise.resolve();
   const current = previous.catch(() => {}).then(() => isSaved
     ? userData.saveBookForUser(uid, entry.id, entry)
-    : userData.removeBookForUser(uid, entry.id));
+    : userData.removeBookForUser(uid, entry.id, entry));
   syncQueues.set(entry.id, current);
   return current.finally(() => {
     if (syncQueues.get(entry.id) === current) syncQueues.delete(entry.id);
@@ -53,7 +73,7 @@ function syncBook(uid, entry, isSaved) {
 
 function refresh() {
   try {
-    saved = new Set(user ? getSavedBooks(user.uid).map(book => book.id) : []);
+    saved = new Set(user ? (cloudBooks ?? getSavedBooks(user.uid)).map(book => book.id) : []);
   } catch {
     saved = new Set();
     available = false;
@@ -63,8 +83,13 @@ function refresh() {
 
 loadAuth().then(({ auth, sdk, userData: data }) => {
   userData = data;
-  sdk.onAuthStateChanged(auth, account => {
+  sdk.onAuthStateChanged(auth, async account => {
     user = needsPasswordSetup(account) ? null : account;
+    cloudBooks = null;
+    ++requestId;
+    available = !user;
+    refresh();
+    await refreshCloud();
     ready = true;
     resolveAuthReady();
     refresh();
@@ -76,8 +101,9 @@ loadAuth().then(({ auth, sdk, userData: data }) => {
   refresh();
 });
 
-window.addEventListener('storage', refresh);
-window.addEventListener('pageshow', refresh);
+window.addEventListener('storage', () => void refreshCloud());
+window.addEventListener('pageshow', () => void refreshCloud());
+window.addEventListener('focus', () => void refreshCloud());
 
 export function mountBookmark(container, book, links, options = {}) {
   const path = Array.from(links, link => getBookPath(link.href)).find(Boolean);
@@ -121,13 +147,17 @@ export function mountBookmark(container, book, links, options = {}) {
           toastTimer = window.setTimeout(clearToast, 3000);
           return;
         }
-        status.replaceChildren(document.createTextNode('Added to favorites'));
+        status.replaceChildren(document.createTextNode('Restoring favorite…'));
         try {
-          setBookSaved(uid, entry, true);
-          refresh();
           await syncBook(uid, entry, true);
+          if (user?.uid === uid) {
+            try { setBookSaved(uid, entry, true); } catch {}
+            await refreshCloud();
+            status.textContent = 'Added to favorites';
+          }
         } catch (error) {
           console.warn('Favorite restore sync failed:', error.code || error.message);
+          status.textContent = 'Could not restore this favorite.';
         } finally {
           toastTimer = window.setTimeout(clearToast, 3000);
         }
@@ -158,33 +188,28 @@ export function mountBookmark(container, book, links, options = {}) {
     const uid = user.uid;
     if (pending.has(entry.id)) return;
     pending.add(entry.id);
-    let next;
-    try {
-      next = !getSavedBooks(uid).some(item => item.id === entry.id);
-      setBookSaved(uid, entry, next);
-      refresh();
-      status.textContent = next
-        ? (options.addedMessage || 'Saved on this device. Syncing…')
-        : (options.removedMessage || 'Removed from saved books. Syncing…');
-      if (!next && options.undoToast) showToast('Removed from favorites', true, uid);
-    } catch {
-      status.textContent = 'This browser could not save the change.';
+    if (!available || cloudBooks === null) {
       pending.delete(entry.id);
+      status.textContent = 'Could not load favorites. Refresh and try again.';
       refresh();
       return;
     }
+    const existing = cloudBooks.find(book => book.id === entry.id);
+    const next = !existing;
+    refresh();
+    status.textContent = next ? 'Adding to favorites…' : 'Removing favorite…';
     try {
-      if (options.undoToast) await syncBook(uid, entry, next);
-      else if (next) await userData.saveBookForUser(uid, entry.id, entry);
-      else await userData.removeBookForUser(uid, entry.id);
-      if (user?.uid === uid && (next || !options.undoToast)) status.textContent = next
-        ? (options.addedMessage || 'Added to saved books.')
-        : (options.removedMessage || 'Removed from saved books.');
+      await syncBook(uid, existing || entry, next);
+      if (user?.uid !== uid) return;
+      try { setBookSaved(uid, entry, next); } catch {}
+      await refreshCloud();
+      if (!next && options.undoToast) showToast('Removed from favorites', true, uid);
+      else status.textContent = next
+        ? (options.addedMessage || 'Added to favorites.')
+        : (options.removedMessage || 'Removed from favorites.');
     } catch (error) {
       console.warn('Saved book sync failed:', error.code || error.message);
-      if (user?.uid === uid && (next || !options.undoToast)) status.textContent = next
-        ? 'Added on this device. Could not sync to your account.'
-        : 'Removed on this device. Could not sync to your account.';
+      if (user?.uid === uid) status.textContent = 'Could not sync this favorite. Please try again.';
     } finally {
       pending.delete(entry.id);
       refresh();
