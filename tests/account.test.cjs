@@ -20,7 +20,7 @@ test('access gating uses verified status, not a local password flag', () => {
   assert.equal(ctx.needsPasswordSetup(null), false);
 });
 
-async function page({ signup = false, verified = true, duplicate = false, failedSend = false, invalidPolicy = false, failedReset = false, failedGoogle = false, failedLogin = false, invalidLink = false, url, initialUser = null, cache = new Map(), expectedEmail = email } = {}) {
+async function page({ accountHosting = false, signup = false, verified = true, duplicate = false, failedSend = false, invalidPolicy = false, failedReset = false, failedGoogle = false, failedLogin = false, invalidLink = false, url, initialUser = null, cache = new Map(), expectedEmail = email } = {}) {
   const fields = Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) =>
     [id, { value: '', textContent: '', setAttribute() {}, reset() {}, focus() {}, addEventListener() {}, reportValidity: () => true }]));
   const actions = [], sent = [], redirects = [];
@@ -81,7 +81,11 @@ async function page({ signup = false, verified = true, duplicate = false, failed
   const ctx = {
     location, URL, URLSearchParams, console, crypto: webcrypto,
     localStorage: { getItem: key => cache.get(key), setItem: (key, value) => cache.set(key, value), removeItem: key => cache.delete(key) },
-    document: { getElementById: id => fields[id], querySelectorAll: () => [] },
+    document: {
+      getElementById: id => fields[id],
+      querySelectorAll: () => [],
+      querySelector: selector => accountHosting && selector === 'meta[name="verseluft-account-hosting"]' ? {} : null
+    },
     history: { replaceState: () => actions.push('clean-url') },
     sessionStorage: { getItem: () => null, removeItem() {} },
     firebaseConfig: { apiKey: 'mock', authDomain: 'mock', projectId: 'mock' },
@@ -301,4 +305,10 @@ test('another browser cannot auto-confirm from URL alone; email is required', as
   assert.deepEqual(p.actions, []);
   await submit(p.fields['signup-confirm-form']);
   assert.equal(p.fields['password-setup'].hidden, false);
+});
+
+test('the account-only Hosting site sends a signed-in reader to the dashboard', async () => {
+  const p = await page({ accountHosting: true });
+  await submit(p.fields.account);
+  assert.deepEqual(p.redirects, ['/dashboard/']);
 });

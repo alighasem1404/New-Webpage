@@ -224,7 +224,8 @@ async function start() {
       console.warn('Could not save the pending favorite:', error.code || error.message);
     }
     showStep('redirecting');
-    location.replace('/');
+    const accountHosting = document.querySelector('meta[name="verseluft-account-hosting"]');
+    location.replace(accountHosting ? '/dashboard/' : '/');
   }
 
   async function run(action, pendingMessage = '') {
