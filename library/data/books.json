@@ -24,8 +24,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 1,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513227",
+      "price": {
+        "amount": 13.0,
+        "currency": "GBP",
+        "display": "£13.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "complete-town-2-buccaneers-back-alley",
@@ -51,8 +56,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 2,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513234",
+      "price": {
+        "amount": 13.0,
+        "currency": "GBP",
+        "display": "£13.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "complete-town-3-azure-shores",
@@ -77,8 +87,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 3,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513235",
+      "price": {
+        "amount": 21.0,
+        "currency": "GBP",
+        "display": "£21.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "complete-town-4-ashbourne",
@@ -103,8 +118,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 4,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513308",
+      "price": {
+        "amount": 19.0,
+        "currency": "GBP",
+        "display": "£19.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "complete-town-5-tal-doluth",
@@ -129,8 +149,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 5,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/524907",
+      "price": {
+        "amount": 17.0,
+        "currency": "GBP",
+        "display": "£17.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "complete-town-6-venturia",
@@ -155,8 +180,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 6,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/529806",
+      "price": {
+        "amount": 17.0,
+        "currency": "GBP",
+        "display": "£17.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "complete-town-7-wavespire",
@@ -181,8 +211,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 7,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/554769",
+      "price": {
+        "amount": 25.0,
+        "currency": "GBP",
+        "display": "£25.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "complete-town-8-beyond-the-gates",
@@ -207,8 +242,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 8,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/572671",
+      "price": {
+        "amount": 40.0,
+        "currency": "GBP",
+        "display": "£40.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "complete-town-9-village-chronicles",
@@ -233,8 +273,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 9,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/582088",
+      "price": {
+        "amount": 29.0,
+        "currency": "USD",
+        "display": "$29.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "roll-for-outfit-1",
@@ -258,8 +303,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 10,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/573135",
+      "price": {
+        "amount": 13.0,
+        "currency": "USD",
+        "display": "$13.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "order-of-euphoria",
@@ -281,8 +331,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 11,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/579507",
+      "price": {
+        "amount": 27.0,
+        "currency": "EUR",
+        "display": "€27.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "cat-court",
@@ -304,8 +359,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 12,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/570822",
+      "price": {
+        "amount": 19.0,
+        "currency": "EUR",
+        "display": "€19.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "order-of-merchants",
@@ -327,8 +387,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 13,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/555290",
+      "price": {
+        "amount": 19.0,
+        "currency": "EUR",
+        "display": "€19.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "order-of-cults",
@@ -350,8 +415,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 14,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/527996",
+      "price": {
+        "amount": 15.0,
+        "currency": "EUR",
+        "display": "€15.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "taverns-tales-adventure",
@@ -373,8 +443,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 15,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/525493",
+      "price": {
+        "amount": 18.0,
+        "currency": "EUR",
+        "display": "€18.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "order-of-tavern",
@@ -396,8 +471,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 16,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513547",
+      "price": {
+        "amount": 15.0,
+        "currency": "EUR",
+        "display": "€15.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "drugs-and-dragons-adventure",
@@ -419,8 +499,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 17,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513776",
+      "price": {
+        "amount": 18.0,
+        "currency": "EUR",
+        "display": "€18.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "brothels-tales-adventure",
@@ -442,8 +527,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 18,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513549",
+      "price": {
+        "amount": 25.0,
+        "currency": "EUR",
+        "display": "€25.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "queen-of-atlantis",
@@ -465,8 +555,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 19,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/525505",
+      "price": {
+        "amount": 22.0,
+        "currency": "EUR",
+        "display": "€22.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "iron-omerta",
@@ -490,8 +585,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 20,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/546437",
+      "price": {
+        "amount": 13.0,
+        "currency": "EUR",
+        "display": "€13.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "npc-nation-undead",
@@ -513,8 +613,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 21,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513774",
+      "price": {
+        "amount": 12.0,
+        "currency": "EUR",
+        "display": "€12.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "golden-tokens",
@@ -536,8 +641,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 22,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/548820",
+      "price": {
+        "amount": 13.0,
+        "currency": "EUR",
+        "display": "€13.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "golden-dungeons",
@@ -559,8 +669,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 23,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/545697",
+      "price": {
+        "amount": 9.0,
+        "currency": "EUR",
+        "display": "€9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "mystic-grounds",
@@ -582,8 +697,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 24,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/574701",
+      "price": {
+        "amount": 15.0,
+        "currency": "GBP",
+        "display": "£15.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "witchs-soulstice",
@@ -605,8 +725,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 25,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/566470",
+      "price": {
+        "amount": 26.0,
+        "currency": "EUR",
+        "display": "€26.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "arcane-bookshelf",
@@ -630,8 +755,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 26,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/551303",
+      "price": {
+        "amount": 6.62,
+        "currency": "GBP",
+        "display": "£6.62",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "arcane-bookshelf-forgotten-studies",
@@ -655,8 +785,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 27,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/551310",
+      "price": {
+        "amount": 19.0,
+        "currency": "USD",
+        "display": "$19.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "arcane-bookshelf-twisted-devotion",
@@ -680,8 +815,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 28,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/551304",
+      "price": {
+        "amount": 19.0,
+        "currency": "USD",
+        "display": "$19.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "arcane-bookshelf-broken-ballads",
@@ -705,8 +845,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 29,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/551309",
+      "price": {
+        "amount": 19.0,
+        "currency": "USD",
+        "display": "$19.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "arcane-bookshelf-shattered-histories",
@@ -730,8 +875,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 30,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/551308",
+      "price": {
+        "amount": 19.0,
+        "currency": "USD",
+        "display": "$19.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "xtreme-loot-table",
@@ -753,8 +903,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 31,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/530341",
+      "price": {
+        "amount": 17.0,
+        "currency": "GBP",
+        "display": "£17.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "gods-and-avatars-norse-gods",
@@ -778,8 +933,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 32,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513511",
+      "price": {
+        "amount": 19.0,
+        "currency": "GBP",
+        "display": "£19.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-betrayal-and-deceit",
@@ -803,8 +963,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 33,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523713",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-city-intrigue",
@@ -828,8 +993,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 34,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523714",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-corruption-and-power",
@@ -853,8 +1023,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 35,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523719",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-courtly-conspiracies",
@@ -878,8 +1053,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 36,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523720",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-mushrooms-land",
@@ -903,8 +1083,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 37,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523729",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-nocturnal-tale",
@@ -928,8 +1113,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 38,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523731",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-power-of-friendship",
@@ -953,8 +1143,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 39,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523732",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-rebellion-and-revolution",
@@ -978,8 +1173,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 40,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523733",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-romance-and-love-story",
@@ -1003,8 +1203,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 41,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523028",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "eldritch-whispers",
@@ -1025,8 +1230,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 42,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/525491",
+      "price": {
+        "amount": 16.0,
+        "currency": "USD",
+        "display": "$16.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "15-ways-to-die-underground",
@@ -1047,8 +1257,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 43,
-      "storeUrl": null,
-      "price": null,
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513315",
+      "price": {
+        "amount": 5.0,
+        "currency": "GBP",
+        "display": "£5.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      },
       "heroPosition": "left"
     },
     {
@@ -1078,7 +1293,12 @@
       "featured": true,
       "sortOrder": 45,
       "storeUrl": "https://www.drivethrurpg.com/en/product/585992",
-      "price": null
+      "price": {
+        "amount": 25.0,
+        "currency": "USD",
+        "display": "$25.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "npc-vault-1-the-wicked",
@@ -1106,8 +1326,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 44,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/580457",
+      "price": {
+        "amount": 27.0,
+        "currency": "EUR",
+        "display": "€27.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "gods-and-avatars-egyptian-gods",
@@ -1132,8 +1357,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 46,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513512",
+      "price": {
+        "amount": 17.0,
+        "currency": "GBP",
+        "display": "£17.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "nightlife-manual",
@@ -1160,8 +1390,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 47,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/513515",
+      "price": {
+        "amount": 13.0,
+        "currency": "GBP",
+        "display": "£13.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-discovery-and-exploration",
@@ -1189,8 +1424,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 48,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523722",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-good-vs-evil",
@@ -1218,8 +1458,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 49,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523712",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-gothic-horror",
@@ -1247,8 +1492,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 50,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523711",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-heros-journey",
@@ -1276,8 +1526,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 51,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523726",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-magic",
@@ -1305,8 +1560,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 52,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523727",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-redemption",
@@ -1334,8 +1594,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 53,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523034",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-religions-and-temples",
@@ -1363,8 +1628,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 54,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523035",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-sacrifice",
@@ -1392,8 +1662,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 55,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523027",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-survival",
@@ -1421,8 +1696,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 56,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523030",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-seafaring",
@@ -1450,8 +1730,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 57,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523031",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "1001-nights-underdogs-struggle",
@@ -1479,8 +1764,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 58,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/523029",
+      "price": {
+        "amount": 9.0,
+        "currency": "GBP",
+        "display": "£9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "rumrunner-cartel",
@@ -1507,8 +1797,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 59,
-      "storeUrl": null,
-      "price": null,
+      "storeUrl": "https://www.drivethrurpg.com/en/product/546438",
+      "price": {
+        "amount": 11.0,
+        "currency": "EUR",
+        "display": "€11.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      },
       "heroPosition": "right"
     },
     {
@@ -1536,8 +1831,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 60,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/546436",
+      "price": {
+        "amount": 9.0,
+        "currency": "EUR",
+        "display": "€9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "dagger-brigade",
@@ -1564,8 +1864,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 61,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/546435",
+      "price": {
+        "amount": 9.0,
+        "currency": "EUR",
+        "display": "€9.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "criminal-syndicates",
@@ -1592,8 +1897,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 62,
-      "storeUrl": null,
-      "price": null
+      "storeUrl": "https://www.drivethrurpg.com/en/product/525500",
+      "price": {
+        "amount": 10.0,
+        "currency": "EUR",
+        "display": "€10.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      }
     },
     {
       "id": "order-of-mercenaries",
@@ -1618,8 +1928,13 @@
       "status": "published",
       "featured": true,
       "sortOrder": 63,
-      "storeUrl": null,
-      "price": null,
+      "storeUrl": "https://www.drivethrurpg.com/en/product/586566",
+      "price": {
+        "amount": 27.0,
+        "currency": "USD",
+        "display": "$27.00",
+        "checkedAt": "2026-12-30T18:43:43+03:30"
+      },
       "heroPosition": "front"
     }
   ]

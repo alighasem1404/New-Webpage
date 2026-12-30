@@ -26,7 +26,7 @@
 .library-hero-art { position: relative; z-index: 1; display: grid; min-height: 390px; place-items: center; }
 .library-art-orbit { position: absolute; width: 320px; height: 320px; border: 1px solid rgba(210,168,70,.25); border-radius: 50%; box-shadow: 0 0 0 35px rgba(210,168,70,.035), 0 0 0 75px rgba(210,168,70,.025); animation: libraryOrbitBreathe 5s ease-in-out infinite alternate; }
 .library-art-orbit-two { width: 390px; height: 390px; border-color: rgba(252,230,207,.08); animation-delay: -2.5s; }
-.library-cover { position: absolute; width: clamp(132px, 13vw, 184px); height: auto; aspect-ratio: 8.5 / 11; border: 1px solid rgba(252,230,207,.28); object-fit: contain; background: #17120d; box-shadow: 0 24px 45px rgba(0,0,0,.48); animation: libraryBookFloat 4.4s ease-in-out infinite alternate; }
+.library-cover { position: absolute; width: clamp(140px, 14vw, 194px); height: auto; aspect-ratio: 8.5 / 11; border: 1px solid rgba(252,230,207,.28); object-fit: contain; background: #17120d; box-shadow: 0 24px 45px rgba(0,0,0,.48); animation: libraryBookFloat 4.4s ease-in-out infinite alternate; }
 .library-cover-back { z-index: 1; transform: translate(-20px, -2px) rotate(-13deg) scale(.88); filter: brightness(.7); animation-delay: -1.6s; }
 .library-cover-left { z-index: 2; transform: translate(-105px, 17px) rotate(-8deg) scale(.92); animation-delay: -.9s; }
 .library-cover-right { z-index: 2; transform: translate(104px, 16px) rotate(9deg) scale(.92); animation-delay: -2.8s; }
@@ -102,7 +102,7 @@
   .library-page .site-header { padding-right: 6%; padding-left: 6%; }
   .library-hero { grid-template-columns: 1fr .85fr; min-height: 500px; padding: 54px 7% 65px; }
   .library-hero-art { min-height: 320px; }
-  .library-cover { width: clamp(118px, 17vw, 160px); }
+  .library-cover { width: clamp(124px, 18vw, 168px); }
   .library-art-orbit { width: 260px; height: 260px; }
   .library-art-orbit-two { width: 320px; height: 320px; }
   .library-catalog { padding: 75px 6% 85px; }
@@ -121,7 +121,7 @@
   .library-hero h1 { font-size: clamp(39px, 10vw, 54px); }
   .library-intro { margin: 12px 0 16px; }
   .library-page .library-hero-art { min-height: 160px; margin: 0; }
-  .library-cover { width: clamp(88px, 24vw, 108px); }
+  .library-cover { width: clamp(94px, 25vw, 115px); }
   .library-cover-left { transform: translate(-58px, 0) rotate(-8deg) scale(.92); }
   .library-cover-right { transform: translate(58px, 0) rotate(9deg) scale(.92); }
   .library-cover-back { transform: translate(-12px, -8px) rotate(-13deg) scale(.86); }
@@ -163,7 +163,7 @@
 }
 .library-page .catalog-grid .book-card-copy {
   display: grid;
-  grid-template-rows: 3.75em 3em 1.5em minmax(0, 1fr) auto;
+  grid-template-rows: 3.75em 3em minmax(0, 1fr) auto;
   align-items: start;
   padding: 22px 18px 24px;
   text-align: center;
@@ -185,16 +185,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.library-page .catalog-grid .book-card-type {
-  max-width: 100%;
-  height: 1.5em;
-  min-height: 0;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  text-wrap: balance;
-}
-.library-page .catalog-grid .book-card-copy > p:not(.book-card-type) {
+.library-page .catalog-grid .book-card-copy > p:not(.book-card-author) {
   width: 100%;
   max-width: 30ch;
   margin: 12px 0 18px;
@@ -276,7 +267,7 @@
     align-self: center;
   }
   .library-page .catalog-grid .book-card-copy {
-    grid-template-rows: 2.44em 1.35em 1.35em minmax(0, 1fr) auto;
+    grid-template-rows: 2.44em 1.35em minmax(0, 1fr) auto;
     min-width: 0;
     padding: 0;
     text-align: left;

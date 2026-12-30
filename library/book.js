@@ -136,8 +136,13 @@ function renderBook(book, books) {
   document.querySelector('#book-author-fact').hidden = !book.author;
   document.querySelector('#book-series').textContent = book.series ? book.series.name : 'Standalone title';
 
-  const price = document.querySelector('#book-price');
-  price.textContent = book.price?.display || 'Price coming soon';
+  const priceElement = document.querySelector('#book-price');
+  if (book.price && typeof book.price.display === 'string' && book.price.display.trim()) {
+    priceElement.textContent = book.price.display;
+  } else {
+    priceElement.textContent = 'Price unavailable';
+  }
+
   const storeLink = document.querySelector('#book-store-link');
   if (book.storeUrl) {
     storeLink.href = book.storeUrl;
