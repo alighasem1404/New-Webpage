@@ -48,9 +48,16 @@
           <button id="resend-verification" type="button" class="account-reset-link">Resend verification email</button>
           <button id="back-to-login" type="button" class="account-reset-link">Back to log in</button>
         </div>
+        <div id="signup-confirm" hidden>
+          <p class="account-step-copy">For your security, enter the email address you used to sign up when opening this link in another browser or device.</p>
+          <form id="signup-confirm-form">
+            <label>Email<input id="confirmation-email" type="email" autocomplete="username" required></label>
+            <button class="primary-button account-step-submit">Confirm email</button>
+          </form>
+        </div>
         <div id="password-setup" hidden>
           <form id="password-setup-form">
-            <label>Password<input id="new-password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint password-requirements"></label>
+            <label>Password<input id="new-password" type="password" autocomplete="new-password" required aria-describedby="password-hint password-requirements"></label>
             <p class="account-password-help" id="password-hint">8+ characters, including uppercase, lowercase and a number.</p>
             <div class="signup-password-fields">
               <ul id="password-requirements" hidden class="account-password-checks" aria-label="Password requirements" aria-live="polite">
@@ -63,7 +70,6 @@
             </div>
             <button class="primary-button account-step-submit">Create password</button>
           </form>
-          <button id="password-setup-recovery" type="button" class="account-reset-link">Use Forgot password</button>
         </div>
       </fieldset>
       <p role="status" id="status">Loading sign-in…</p>
@@ -71,6 +77,6 @@
     </section>
   </main>
   <script src="/hero-carousel.js?v=20261205-shared" defer></script>
-  <script type="module" src="account.js?v=20261230-email-verification"></script>
+  <script type="module" src="account.js?v=20261230-account-hosting"></script>
 </body>
 </html>
