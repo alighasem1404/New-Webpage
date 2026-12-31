@@ -107,7 +107,7 @@ function renderRelatedBooks(book, books) {
   document.querySelector('#related-books-grid').replaceChildren(...selected.map(createRelatedCard));
 }
 
-function renderBook(book, books) {
+function renderBook(book, books, priceSnapshot) {
   document.querySelector('#book-title').textContent = book.title;
   document.querySelector('#book-short-description').textContent = book.shortDescription;
   renderDescription(document.querySelector('#book-description'), book.description);
@@ -124,17 +124,10 @@ function renderBook(book, books) {
 
   const priceElement = document.querySelector('#book-price');
   const regularPriceElement = document.querySelector('#book-regular-price');
-  const regularPrice = book.price?.regularDisplay?.trim();
-  const isDiscounted = Boolean(regularPrice && book.price.display?.trim()
-    && Number.isFinite(book.price.regularAmount) && Number.isFinite(book.price.amount)
-    && book.price.regularAmount > book.price.amount);
-  regularPriceElement.hidden = !isDiscounted;
-  regularPriceElement.textContent = isDiscounted ? regularPrice : '';
-  if (book.price && typeof book.price.display === 'string' && book.price.display.trim()) {
-    priceElement.textContent = book.price.display;
-  } else {
-    priceElement.textContent = 'Price unavailable';
-  }
+  const price = window.VerseluftBookPrice.choosePrice(book, priceSnapshot);
+  regularPriceElement.hidden = !price?.regular;
+  regularPriceElement.textContent = price?.regular || '';
+  priceElement.textContent = price?.display || 'Price unavailable';
 
   const storeLink = document.querySelector('#book-store-link');
   if (book.storeUrl) {
@@ -189,6 +182,11 @@ async function loadBookPage() {
     return;
   }
 
+  // A missing price snapshot must not stop the book page from loading.
+  const priceRequest = fetch('/library/data/book-prices.json', { cache: 'no-store', headers: { Accept: 'application/json' } })
+    .then((response) => (response.ok ? response.json() : null))
+    .catch(() => null);
+
   try {
     const response = await fetch('/library/data/books.json', { cache: 'no-store', headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`Could not load the book data (${response.status}).`);
@@ -200,7 +198,7 @@ async function loadBookPage() {
       showBookNotFound();
       return;
     }
-    renderBook(book, data.books);
+    renderBook(book, data.books, await priceRequest);
   } catch (error) {
     console.error('Unable to load this book page:', error);
     showBookNotFound('The book details could not be loaded. Please return to the library and try again.');

@@ -93,6 +93,8 @@
                   "amount": { "type": ["number", "null"], "minimum": 0 },
                   "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
                   "display": { "type": "string", "minLength": 1 },
+                  "regularAmount": { "type": "number", "minimum": 0 },
+                  "regularDisplay": { "type": "string", "minLength": 1 },
                   "checkedAt": { "type": "string", "format": "date-time" }
                 }
               }
