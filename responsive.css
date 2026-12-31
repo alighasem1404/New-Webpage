@@ -335,16 +335,18 @@ main > section {
     white-space: nowrap;
   }
 
-  .about-action-creators:hover {
+  @media (hover: hover) and (pointer: fine) { .about-action-creators:hover {
     border-color: var(--orange);
     color: var(--ink);
     background: rgba(210, 168, 70, .12);
   }
+  }
 
-  .about-action-discord:hover {
+  @media (hover: hover) and (pointer: fine) { .about-action-discord:hover {
     border-color: #5865f2;
     color: #fff;
     background: #5865f2;
+  }
   }
 
   .contact-art img {
@@ -907,22 +909,25 @@ main > section {
   transform: none;
 }
 
-.about-page .about-action-button:hover {
+@media (hover: hover) and (pointer: fine) { .about-page .about-action-button:hover {
   border-color: rgba(252, 230, 207, .34);
   color: var(--ink);
   background: rgba(252, 230, 207, .035);
 }
+}
 
-.about-page .about-action-discord:hover {
+@media (hover: hover) and (pointer: fine) { .about-page .about-action-discord:hover {
   border-color: #5865f2;
   color: #fff;
   background: #5865f2;
 }
+}
 
-.about-page .about-action-creators:hover {
+@media (hover: hover) and (pointer: fine) { .about-page .about-action-creators:hover {
   border-color: var(--ink);
   color: var(--cream);
   background: var(--ink);
+}
 }
 
 .about-page .about-action-button:focus-visible,
@@ -1141,14 +1146,16 @@ main > section {
   -webkit-text-stroke: 0.55px currentColor;
 }
 
-.hero-values-button:hover {
+@media (hover: hover) and (pointer: fine) { .hero-values-button:hover {
   border-color: var(--orange);
   color: #100d0a;
   background: var(--orange);
 }
+}
 
-.hero-values-button:hover span {
+@media (hover: hover) and (pointer: fine) { .hero-values-button:hover span {
   color: currentColor;
+}
 }
 
 @media (max-width: 700px) {

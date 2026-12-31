@@ -55,8 +55,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261228-live-card-layout" />
-<link rel="stylesheet" href="responsive.css?v=20261019-compact-footer-type" />
+    <link rel="stylesheet" href="styles.css?v=20261231-touch" />
+<link rel="stylesheet" href="responsive.css?v=20261231-touch" />
     <style>
       .upcoming-group:not(.is-enhanced) .upcoming-deck-wrap {
         height: auto !important;
@@ -88,10 +88,10 @@
         display: none !important;
       }
     </style>
-    <link rel="stylesheet" href="/scroll-to-top.css?v=20261019" />
+    <link rel="stylesheet" href="/scroll-to-top.css?v=20261231-touch" />
       <link rel="stylesheet" href="/typography.css?v=20261104" />
       <link rel="stylesheet" href="/buttons.css?v=20261104" />
-      <link rel="stylesheet" href="/layout.css?v=20261228-fill-motion-compact-projects" />
+      <link rel="stylesheet" href="/layout.css?v=20261231-home-mobile-2" />
   </head>
   <body class="home-page">
     <div class="site-shell">
@@ -128,8 +128,8 @@
               <h1 id="hero-carousel-title">Everything a DM Could Ever Need<br /><i></i></h1>
               <p class="hero-intro">A vast library of Plug-and-Play D&amp;D content for Game Masters: adventures, NPCs, locations, settings, encounters, mechanics, and countless tools for building better games.</p>
               <div class="hero-actions">
-                <a class="hero-values-button" href="#updates">Get updates <span aria-hidden="true">↓</span></a>
-                <a class="hero-values-button" href="https://www.drivethrurpg.com/en/publisher/30061/verseluft" target="_blank" rel="noopener noreferrer">Go to library <span aria-hidden="true">↗</span></a>
+                <a class="hero-values-button" href="#updates">Get updates <svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></a>
+                <a class="hero-values-button" href="https://www.drivethrurpg.com/en/publisher/30061/verseluft" target="_blank" rel="noopener noreferrer">Go to library <svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8" /></svg></a>
               </div>
             </div>
             <div class="scroll-note"><span class="scroll-line"></span> Scroll to explore</div>
@@ -181,7 +181,11 @@ We need a part 2 with stat blocks for the members of gangs, this is great conten
             <div class="pdf-modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-pdf-title">
               <div class="pdf-modal-top"><div><span class="modal-kicker">D&amp;D SUPPLEMENT PREVIEW</span><h3 id="modal-pdf-title">Inside a Verseluft Book</h3></div><button class="modal-close" id="close-pdf" type="button" aria-label="Close book sample"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
               <div class="pdf-modal-book" id="modal-book"></div>
-              <p class="modal-hint">Drag the page or use the corners to turn through the document.</p>
+              <div class="modal-page-navigation" aria-label="Full-screen book navigation">
+                <button class="flip-button" id="modal-prev" type="button" aria-label="Previous page">‹</button>
+                <span id="modal-page-count" aria-live="polite"></span>
+                <button class="flip-button" id="modal-next" type="button" aria-label="Next page">›</button>
+              </div>
             </div>
           </div>
         </section>
@@ -248,14 +252,14 @@ We need a part 2 with stat blocks for the members of gangs, this is great conten
       </main>
       <footer class="site-footer">
         <div class="footer-top"><a class="brand footer-brand" href="#top" aria-label="Verseluft home"><img class="brand-logo" src="assets/images/Verseluft logo.webp" alt="Verseluft" width="2048" height="2048" /><span class="brand-copy"><span class="brand-name">Verseluft</span><small class="brand-descriptor">Tabletop RPG publishing</small></span></a></div>
-        <div class="footer-links"><div><span class="footer-label">Explore</span><a href="/#projects">Projects</a><a href="#updates">Get updates</a></div><div><span class="footer-label">Company</span><a href="/#about">About us</a><a href="#values">Our values</a></div><div><span class="footer-label">Find us</span><a href="#" hidden>Kickstarter ↗</a><a href="#" hidden>Instagram ↗</a><a href="https://discord.gg/ByZrKpwUwh" target="_blank" rel="noopener noreferrer">Contact ↗</a></div></div>
+        <div class="footer-links"><div><span class="footer-label">Explore</span><a href="/#projects">Projects</a><a href="#updates">Get updates</a></div><div><span class="footer-label">Company</span><a href="/#about">About us</a><a href="#values">Our values</a></div><div><span class="footer-label">Find us</span><a href="#" hidden>Kickstarter ↗</a><a href="#" hidden>Instagram ↗</a><a href="https://discord.gg/ByZrKpwUwh" target="_blank" rel="noopener noreferrer">Contact <svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8" /></svg></a></div></div>
         <div class="footer-bottom"><span>© 2026 Verseluft</span><span>Made for the joy of playing</span><span hidden>Privacy · Terms</span></div>
       </footer>
     </div>
     <script src="/projects/campaign-stats.js?v=20261026-live-campaigns" defer></script>
     <script src="/projects/projects.js?v=20261228-live-campaign-filter" defer></script>
     <script src="/hero-carousel.js?v=20261205-shared"></script>
-    <script type="module" src="script.js?v=20261109-contact-new-tab"></script>
+    <script type="module" src="script.js?v=20261231-mobile-preview"></script>
     <script type="module" src="/site-account-nav.js?v=20261226" defer></script>
     <script src="/scroll-to-top.js?v=20261019" defer></script>
 </body>

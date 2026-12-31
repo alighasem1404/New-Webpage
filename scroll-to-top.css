@@ -27,8 +27,9 @@
   transform: translateY(0);
 }
 
-.scroll-to-top:hover {
+@media (hover: hover) and (pointer: fine) { .scroll-to-top:hover {
   background: var(--plum, #4a2835);
+}
 }
 
 .scroll-to-top:focus-visible {

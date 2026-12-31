@@ -12,6 +12,10 @@ const openPdfButton = document.querySelector('#open-pdf');
 const closePdfButton = document.querySelector('#close-pdf');
 const pdfModal = document.querySelector('#pdf-modal');
 const modalBook = document.querySelector('#modal-book');
+const modalPreviousButton = document.querySelector('#modal-prev');
+const modalNextButton = document.querySelector('#modal-next');
+const modalPageCount = document.querySelector('#modal-page-count');
+const touchBook = matchMedia('(pointer: coarse)').matches;
 let pdfDocument;
 let pageFlip;
 let modalPageFlip;
@@ -34,7 +38,7 @@ function createDot(index) {
 function createPdfPageShell(pageNumber) {
   const pageElement = document.createElement('div');
   pageElement.className = 'pdf-book-page';
-  pageElement.dataset.density = pageNumber === 1 || pageNumber === pageCount ? 'hard' : 'soft';
+  pageElement.dataset.density = (!touchBook && (pageNumber === 1 || pageNumber === pageCount)) ? 'hard' : 'soft';
   pageElement.dataset.pageNumber = String(pageNumber);
   return pageElement;
 }
@@ -83,7 +87,8 @@ async function flipToPage(flipInstance, pageIndex) {
   if (!flipInstance) return;
   const targetPage = Math.max(0, Math.min(pageIndex, pageCount - 1));
   await ensureSpreadRendered(targetPage);
-  flipInstance.flip(targetPage);
+  if (touchBook) flipInstance.turnToPage(targetPage);
+  else flipInstance.flip(targetPage);
 }
 
 function showPdfError() {
@@ -99,9 +104,18 @@ function updateControls(pageIndex, flipInstance = pageFlip) {
   const step = getFlipStep(flipInstance);
   const leftPage = pageIndex + 1;
   const rightPage = Math.min(pageIndex + step, pageCount);
-  currentPage.textContent = step === 1
+  const label = step === 1
     ? String(leftPage).padStart(2, '0')
     : `${String(leftPage).padStart(2, '0')}–${String(rightPage).padStart(2, '0')}`;
+  if (flipInstance === modalPageFlip) {
+    modalPageCount.textContent = label;
+    modalPreviousButton.disabled = pageIndex === 0;
+    modalNextButton.disabled = pageIndex >= pageCount - step;
+    return;
+  }
+  currentPage.textContent = label;
+  previousButton.disabled = pageIndex === 0;
+  nextButton.disabled = pageIndex >= pageCount - step;
   document.querySelectorAll('.page-dot').forEach((dot, index) => {
     const isCurrent = index === pageIndex;
     dot.classList.toggle('active', isCurrent);
@@ -129,15 +143,16 @@ function openFullPreview() {
         width: 620,
         height: 827,
         size: 'stretch',
-        minWidth: 300,
+        minWidth: 240,
         maxWidth: 720,
-        minHeight: 400,
+        minHeight: 320,
         maxHeight: 960,
         showCover: false,
         autoSize: false,
         drawShadow: true,
         flippingTime: 900,
         maxShadowOpacity: 0.3,
+        useMouseEvents: !touchBook,
         mobileScrollSupport: true,
         usePortrait: true,
       });
@@ -149,9 +164,10 @@ function openFullPreview() {
       modalPageFlip.on('changeOrientation', () => {
         updateControls(modalPageFlip.getCurrentPageIndex(), modalPageFlip);
       });
-      modalBook.addEventListener('pointerdown', (event) => prefetchTurn(event, modalPageFlip));
+      bindBookInput(modalBook, modalPageFlip);
     }
     modalPageFlip.turnToPage(pageFlip.getCurrentPageIndex());
+    updateControls(modalPageFlip.getCurrentPageIndex(), modalPageFlip);
   });
 }
 
@@ -208,6 +224,7 @@ function initializePdfPreview() {
         drawShadow: true,
         flippingTime: 900,
         maxShadowOpacity: 0.28,
+        useMouseEvents: !touchBook,
         mobileScrollSupport: false,
         usePortrait: true,
       });
@@ -216,27 +233,50 @@ function initializePdfPreview() {
         updateControls(event.data, pageFlip);
         ensureSpreadRendered(event.data).catch(showPdfError);
       });
-      pageFlip.on('changeState', () => {
-        previousButton.disabled = pageFlip.getCurrentPageIndex() === 0;
-        nextButton.disabled = pageFlip.getCurrentPageIndex() >= pageCount - getFlipStep(pageFlip);
-      });
       pageFlip.on('changeOrientation', () => {
         updateControls(pageFlip.getCurrentPageIndex(), pageFlip);
-        previousButton.disabled = pageFlip.getCurrentPageIndex() === 0;
-        nextButton.disabled = pageFlip.getCurrentPageIndex() >= pageCount - getFlipStep(pageFlip);
       });
       updateControls(0);
-      previousButton.disabled = true;
-      nextButton.disabled = pageCount < 3;
       flipControls.hidden = false;
       loadingMessage.hidden = true;
-      bookElement.addEventListener('pointerdown', (event) => prefetchTurn(event, pageFlip));
+      bindBookInput(bookElement, pageFlip);
     })().catch((error) => {
       pdfPreviewPromise = undefined;
       throw error;
     });
   }
   return pdfPreviewPromise;
+}
+
+function moveBook(flipInstance, direction) {
+  if (!flipInstance) return;
+  const target = flipInstance.getCurrentPageIndex() + direction * getFlipStep(flipInstance);
+  if (target >= 0 && target < pageCount) flipToPage(flipInstance, target).catch(showPdfError);
+}
+
+function bindBookInput(element, flipInstance) {
+  if (!touchBook) {
+    element.addEventListener('pointerdown', (event) => prefetchTurn(event, flipInstance));
+    return;
+  }
+
+  let start;
+  element.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.pointerType !== 'touch') return;
+    const edgeInset = 24;
+    if (event.clientX < edgeInset || event.clientX > document.documentElement.clientWidth - edgeInset) return;
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  element.addEventListener('pointercancel', () => { start = undefined; });
+  element.addEventListener('pointerup', (event) => {
+    if (start?.id !== event.pointerId) return;
+    const horizontal = event.clientX - start.x;
+    const vertical = event.clientY - start.y;
+    start = undefined;
+    if (Math.abs(horizontal) >= 38 && Math.abs(horizontal) > Math.abs(vertical) * 1.5) {
+      moveBook(flipInstance, horizontal < 0 ? 1 : -1);
+    }
+  });
 }
 
 function prefetchTurn(event, flipInstance) {
@@ -250,12 +290,10 @@ function prefetchTurn(event, flipInstance) {
   }
 }
 
-previousButton.addEventListener('click', () => {
-  if (pageFlip) flipToPage(pageFlip, pageFlip.getCurrentPageIndex() - getFlipStep(pageFlip)).catch(showPdfError);
-});
-nextButton.addEventListener('click', () => {
-  if (pageFlip) flipToPage(pageFlip, pageFlip.getCurrentPageIndex() + getFlipStep(pageFlip)).catch(showPdfError);
-});
+previousButton.addEventListener('click', () => moveBook(pageFlip, -1));
+nextButton.addEventListener('click', () => moveBook(pageFlip, 1));
+modalPreviousButton.addEventListener('click', () => moveBook(modalPageFlip, -1));
+modalNextButton.addEventListener('click', () => moveBook(modalPageFlip, 1));
 openPdfButton.addEventListener('click', async () => {
   openPdfButton.disabled = true;
   try {
@@ -413,18 +451,22 @@ if (testimonialCarousel) {
   testimonialPrev.addEventListener('click', () => stepTestimonial(-1));
   testimonialNext.addEventListener('click', () => stepTestimonial(1));
   testimonialCarousel.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
     isHovered = !event.target.closest('.testimonial-navigation');
     updatePauseState();
   });
-  testimonialCarousel.addEventListener('pointerleave', () => {
+  testimonialCarousel.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
     isHovered = false;
     updatePauseState();
   });
-  testimonialNavigation.addEventListener('pointerenter', () => {
+  testimonialNavigation.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
     isHovered = false;
     updatePauseState();
   });
-  testimonialNavigation.addEventListener('pointerleave', () => {
+  testimonialNavigation.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
     isHovered = testimonialCarousel.matches(':hover');
     updatePauseState();
   });
