@@ -1,4 +1,8 @@
 {
+  "functions": {
+    "source": "functions",
+    "ignore": ["node_modules", ".git", "test", ".env.example", "firebase-debug.log", "firebase-debug.*.log"]
+  },
   "hosting": {
     "site": "verseluft-517010",
     "public": "firebase-account-public",

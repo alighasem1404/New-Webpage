@@ -58,10 +58,12 @@
       "sortOrder": 2,
       "storeUrl": "https://www.drivethrurpg.com/en/product/513234",
       "price": {
-        "amount": 13.0,
-        "currency": "GBP",
-        "display": "£13.00",
-        "checkedAt": "2026-12-30T18:43:43+03:30"
+        "amount": 8.25,
+        "currency": "USD",
+        "display": "$8.25",
+        "regularAmount": 16.5,
+        "regularDisplay": "$16.50",
+        "checkedAt": "2026-12-31T21:27:51+03:30"
       }
     },
     {

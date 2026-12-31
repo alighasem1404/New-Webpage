@@ -31,7 +31,6 @@ function setBookMeta(book) {
 
 function showBookNotFound(message = 'We could not find that title in the library.') {
   document.title = 'Book Not Found | Verseluft Library';
-  document.querySelector('#book-breadcrumb-title').textContent = 'Not found';
   document.querySelector('#book-title').textContent = 'This book is not in the library.';
   document.querySelector('#book-short-description').textContent = message;
   document.querySelector('#book-description').hidden = true;
@@ -70,20 +69,15 @@ function createRelatedCard(book) {
 
   const copy = document.createElement('div');
   copy.className = 'related-book-copy';
-  const category = document.createElement('p');
-  category.className = 'related-book-type';
-  category.textContent = book.categoryLabel;
   const title = document.createElement('h3');
   title.textContent = book.title;
   const link = document.createElement('a');
   link.className = 'related-book-link';
   link.href = coverLink.href;
-  link.append(document.createTextNode('View title '));
-  const arrow = document.createElement('span');
-  arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '↗';
-  link.append(arrow);
-  copy.append(category, title, link);
+  link.setAttribute('aria-label', `Book details for ${book.title}`);
+  link.append(document.createTextNode('Book details '));
+  link.insertAdjacentHTML('beforeend', '<svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8" /></svg>');
+  copy.append(title, link);
   card.append(coverLink, copy);
   return card;
 }
@@ -114,13 +108,6 @@ function renderRelatedBooks(book, books) {
 }
 
 function renderBook(book, books) {
-  const publishedBooks = books
-    .filter((item) => item.status === 'published')
-    .sort((first, second) => first.sortOrder - second.sortOrder);
-  const index = publishedBooks.findIndex((item) => item.slug === book.slug) + 1;
-
-  document.querySelector('#book-breadcrumb-title').textContent = book.title;
-  document.querySelector('#book-category').textContent = book.categoryLabel;
   document.querySelector('#book-title').textContent = book.title;
   document.querySelector('#book-short-description').textContent = book.shortDescription;
   renderDescription(document.querySelector('#book-description'), book.description);
@@ -130,13 +117,19 @@ function renderBook(book, books) {
   if (coverPath) cover.src = coverPath;
   cover.hidden = !coverPath;
   cover.alt = book.coverAlt;
-  document.querySelector('#book-number').textContent = `${String(index).padStart(2, '0')} / ${String(publishedBooks.length).padStart(2, '0')}`;
   document.querySelector('#book-type').textContent = book.categoryLabel;
   document.querySelector('#book-author').textContent = book.author || '';
   document.querySelector('#book-author-fact').hidden = !book.author;
   document.querySelector('#book-series').textContent = book.series ? book.series.name : 'Standalone title';
 
   const priceElement = document.querySelector('#book-price');
+  const regularPriceElement = document.querySelector('#book-regular-price');
+  const regularPrice = book.price?.regularDisplay?.trim();
+  const isDiscounted = Boolean(regularPrice && book.price.display?.trim()
+    && Number.isFinite(book.price.regularAmount) && Number.isFinite(book.price.amount)
+    && book.price.regularAmount > book.price.amount);
+  regularPriceElement.hidden = !isDiscounted;
+  regularPriceElement.textContent = isDiscounted ? regularPrice : '';
   if (book.price && typeof book.price.display === 'string' && book.price.display.trim()) {
     priceElement.textContent = book.price.display;
   } else {

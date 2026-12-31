@@ -8,7 +8,6 @@ const catalogPageCount = document.querySelector('#catalog-page-count');
 const catalogPrevious = document.querySelector('#catalog-previous');
 const catalogNext = document.querySelector('#catalog-next');
 const libraryHeroArt = document.querySelector('#library-hero-art');
-const allFeaturedCount = document.querySelector('#all-featured-count');
 
 let catalogBooks = [];
 let libraryCards = [];
@@ -185,15 +184,13 @@ function createBookCard(book) {
   title.append(titleLink);
   copy.append(title);
   copy.append(createTextElement('p', 'book-card-author', book.author ? `By ${book.author}` : '\u00a0'));
-  copy.append(createTextElement('p', '', book.shortDescription));
+  copy.append(createTextElement('p', 'book-card-description', book.shortDescription));
   const detailsButton = document.createElement('a');
   detailsButton.className = 'book-details-button';
   detailsButton.href = bookUrl;
   detailsButton.setAttribute('aria-label', `View book: ${book.title}`);
   detailsButton.append(document.createTextNode('View book '));
-  const arrow = createTextElement('span', '', '↗');
-  arrow.setAttribute('aria-hidden', 'true');
-  detailsButton.append(arrow);
+  detailsButton.insertAdjacentHTML('beforeend', '<svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8" /></svg>');
   const actions = document.createElement('div');
   actions.className = 'book-card-actions';
   actions.append(detailsButton);
@@ -208,6 +205,7 @@ function createBookCard(book) {
       collectionLabel: 'favorites',
       saveLabel: 'Add to favorites',
       savedLabel: 'Added',
+      savedIcon: '♥',
       addedMessage: 'Added to favorites.',
       removedMessage: 'Removed from favorites.'
     });
@@ -257,7 +255,6 @@ function updateLibrary() {
     : 'There are no featured books to show right now.';
   catalogGrid.classList.toggle('has-single-result', shown === 1);
   catalogGrid.dataset.resultCount = String(shown);
-  catalogResult.textContent = `Showing ${shown ? pageStart + 1 : 0}–${Math.min(pageStart + booksPerPage, shown)} of ${shown} ${shown === 1 ? 'featured title' : 'featured titles'}`;
   catalogPagination.hidden = shown <= booksPerPage;
   catalogPageCount.textContent = `Page ${currentCatalogPage} of ${pageCount}`;
   catalogPrevious.disabled = currentCatalogPage <= 1;
@@ -281,8 +278,8 @@ function renderLibrary(books) {
     .sort((first, second) => first.sortOrder - second.sortOrder);
   libraryCards = catalogBooks.map(createBookCard);
   catalogGrid.replaceChildren(...libraryCards);
+  catalogResult.hidden = true;
   catalogGrid.setAttribute('aria-busy', 'false');
-  allFeaturedCount.textContent = String(catalogBooks.length);
   updateLibrary();
 }
 

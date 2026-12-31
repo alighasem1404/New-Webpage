@@ -6,6 +6,7 @@ const out = path.join(root, 'firebase-account-public');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const files = new Set([
   'login/index.html', 'login/account.css', 'login/account.js',
+  'login/new-year-gift.js',
   'login/firebase-auth.js', 'login/firebase-config.js', 'login/firebase-data.js', 'signup/index.html',
   'dashboard/index.html', 'profile/index.html', 'profile/profile.css',
   'profile/profile.js', 'profile/favorite-sync.js', 'profile/reader-storage.js',

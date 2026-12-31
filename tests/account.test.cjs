@@ -20,7 +20,7 @@ test('access gating uses verified status, not a local password flag', () => {
   assert.equal(ctx.needsPasswordSetup(null), false);
 });
 
-async function page({ accountHosting = false, signup = false, verified = true, duplicate = false, failedSend = false, invalidPolicy = false, failedReset = false, failedGoogle = false, failedLogin = false, invalidLink = false, url, initialUser = null, cache = new Map(), expectedEmail = email } = {}) {
+async function page({ accountHosting = false, signup = false, verified = true, duplicate = false, failedSend = false, invalidPolicy = false, failedReset = false, failedGoogle = false, failedLogin = false, invalidLink = false, url, initialUser = null, cache = new Map(), expectedEmail = email, trackGift, newGoogleUser = false } = {}) {
   const fields = Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) =>
     [id, { value: '', textContent: '', setAttribute() {}, reset() {}, focus() {}, addEventListener() {}, reportValidity: () => true }]));
   const actions = [], sent = [], redirects = [];
@@ -29,6 +29,7 @@ async function page({ accountHosting = false, signup = false, verified = true, d
   const newUser = { uid: 'new-reader', email: expectedEmail, emailVerified: false, getIdToken: async () => 'mock' };
   const sdk = {
     GoogleAuthProvider: class {},
+    getAdditionalUserInfo: () => ({ isNewUser: newGoogleUser }),
     isSignInWithEmailLink: () => Boolean(url?.includes('oobCode=')),
     onAuthStateChanged: (a, notify) => { a.notify = notify; notify(a.currentUser); },
     signInWithPopup: async a => { assert.equal(a, temp); if (failedGoogle) throw { code: 'auth/popup-closed-by-user' }; a.currentUser = existingUser; actions.push('google'); return { user: existingUser }; },
@@ -90,6 +91,7 @@ async function page({ accountHosting = false, signup = false, verified = true, d
     sessionStorage: { getItem: () => null, removeItem() {} },
     firebaseConfig: { apiKey: 'mock', authDomain: 'mock', projectId: 'mock' },
     getBookPath: () => null, needsPasswordSetup: u => Boolean(u && !u.emailVerified),
+    trackNewYearGift: async (account, action, flowId, attemptId) => trackGift?.(account, action, flowId, attemptId, actions),
     loadAuth: async () => ({ auth, sdk, verificationAuth: () => temp, userData: {} })
   };
   vm.runInNewContext(controller, ctx);
@@ -116,6 +118,50 @@ test('signup collects only name and email; normal login requires password', asyn
 });
 
 const confirmationUrl = 'https://verseluft.com/login/?flow=confirm-signup-v2&oobCode=actual';
+test('gift tracking uses the signup account and completes only after Firebase saves the password', async () => {
+  const flow = 'a'.repeat(32);
+  const trackGift = (auth, action, flowId, attemptId, actions) => {
+    assert.equal(auth.currentUser.uid, 'new-reader');
+    assert.match(flowId, /^[a-f0-9]{32}$/);
+    if (action === 'complete') assert.equal(attemptId, 'prepared');
+    actions.push(action);
+    return action === 'prepare' ? { attemptId: 'prepared' } : null;
+  };
+  const signup = await page({ signup: true, trackGift });
+  await submit(signup.fields.account);
+  assert.ok(signup.actions.indexOf('reserve') < signup.actions.indexOf('signup-link'));
+  const confirmation = await page({ url: confirmationUrl + '&signupId=' + flow, trackGift });
+  await submit(confirmation.fields['signup-confirm-form']);
+  confirmation.fields['new-password'].value = confirmation.fields['confirm-password'].value = 'Example123';
+  await submit(confirmation.fields['password-setup-form']);
+  assert.deepEqual(confirmation.actions.filter(action => ['prepare', 'set-password', 'complete'].includes(action)),
+    ['prepare', 'set-password', 'complete']);
+  assert.equal(confirmation.auth.currentUser.uid, 'new-reader');
+  const login = await page({ trackGift });
+  await submit(login.fields.account);
+  assert.equal(login.actions.includes('complete'), false);
+});
+
+test('signup still finishes when the campaign service returns no attempt', async () => {
+  const confirmation = await page({ url: confirmationUrl + '&signupId=' + 'b'.repeat(32), trackGift: () => null });
+  await submit(confirmation.fields['signup-confirm-form']);
+  confirmation.fields['new-password'].value = confirmation.fields['confirm-password'].value = 'Example123';
+  await submit(confirmation.fields['password-setup-form']);
+  assert.equal(confirmation.actions.includes('set-password'), true);
+  assert.equal(confirmation.auth.currentUser.uid, 'new-reader');
+});
+
+test('only new Google signup starts campaign tracking', async () => {
+  const calls = [];
+  const trackGift = (_auth, action) => { calls.push(action); };
+  const existing = await page({ trackGift });
+  await existing.fields.google.onclick();
+  assert.deepEqual(calls, []);
+  const signup = await page({ trackGift, newGoogleUser: true });
+  await signup.fields.google.onclick();
+  assert.deepEqual(calls, ['google']);
+  assert.equal(signup.auth.currentUser.uid, 'reader');
+});
 test('rejects weak passwords and mismatched confirmation after email-link proof', async () => {
   const p = await page({ url: confirmationUrl });
   await submit(p.fields['signup-confirm-form']);

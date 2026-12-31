@@ -1,5 +1,6 @@
 import { firebaseConfig } from './firebase-config.js';
 import { loadAuth, needsPasswordSetup } from './firebase-auth.js?v=20261220';
+import { trackNewYearGift } from './new-year-gift.js';
 import { getBookPath, setBookSaved } from '/profile/reader-storage.js';
 
 const byId = id => document.getElementById(id);
@@ -201,9 +202,13 @@ async function start() {
         status.textContent = 'Use a password that meets the requirements shown.';
         return;
       }
+      const campaignSignup = await trackNewYearGift(temp, 'prepare', incomingFlow);
       await sdk.updatePassword(confirmedSignup, password);
       newPassword.value = '';
       byId('confirm-password').value = '';
+      if (campaignSignup?.attemptId) {
+        await trackNewYearGift(temp, 'complete', incomingFlow, campaignSignup.attemptId);
+      }
       await publishVerified(confirmedSignup);
     }, 'Creating your password…');
   };
@@ -301,11 +306,13 @@ async function start() {
 
   byId('google').onclick = () => run(async () => {
     try {
-      const { user } = await sdk.signInWithPopup(temp, new sdk.GoogleAuthProvider());
+      const result = await sdk.signInWithPopup(temp, new sdk.GoogleAuthProvider());
+      const { user } = result;
       if (!user.emailVerified) {
         status.textContent = 'Use a Google account with a verified email address.';
         return;
       }
+      if (sdk.getAdditionalUserInfo?.(result)?.isNewUser) await trackNewYearGift(temp, 'google');
       await publishVerified(user);
     } finally {
       if (temp.currentUser) await sdk.signOut(temp);
@@ -345,6 +352,7 @@ async function start() {
         const { user } = await sdk.createUserWithEmailAndPassword(temp, email, randomTemporaryPassword());
         const flowId = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
         reservedSignup = { email: user.email || email, uid: user.uid, flowId };
+        await trackNewYearGift(temp, 'reserve', flowId);
         showStep('signup-wait');
         byId('heading').textContent = 'Check your email';
         byId('verification-copy').textContent = 'Requesting your confirmation link.';

@@ -281,11 +281,11 @@ body > .site-shell {
   }
 }
 
-.home-page .home-link-arrow {
+.home-link-arrow {
   display: inline-block;
   flex: none;
-  width: 1em;
-  height: 1em;
+  width: 1.05em;
+  height: 1.05em;
   vertical-align: -.1em;
   fill: none;
   stroke: currentColor;
@@ -305,9 +305,9 @@ body > .site-shell {
 }
 }
 
-.home-page .site-footer .home-link-arrow {
-  width: .75em;
-  height: .75em;
+.site-footer .home-link-arrow {
+  width: 1em;
+  height: 1em;
 }
 
 @media (max-width: 640px) {
@@ -352,7 +352,7 @@ html:has(body.home-page) {
   overscroll-behavior-x: none;
 }
 
-.home-page .site-footer {
+.site-shell > .site-footer {
   padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -458,17 +458,6 @@ html:has(body.home-page) {
 .home-page :is(button, .small-button, .primary-button, .hero-values-button,
   .about-action-button, .project-arrow, .footer-links a) {
   border-radius: 0;
-}
-
-.home-page .home-link-arrow {
-  width: 1.05em;
-  height: 1.05em;
-}
-
-
-.home-page .site-footer .home-link-arrow {
-  width: 1em;
-  height: 1em;
 }
 
 .home-page .projects-section {

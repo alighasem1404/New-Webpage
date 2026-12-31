@@ -5,3 +5,6 @@ dashboard/tasks/project-sync.log
 /.firebase/
 /firebase-account-public/
 /firebase-debug*.log
+/functions/node_modules/
+/functions/.env*
+!/functions/.env.example

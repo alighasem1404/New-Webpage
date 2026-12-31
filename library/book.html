@@ -17,15 +17,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=20261025-footer-placeholders-hidden" />
-    <link rel="stylesheet" href="/library/library.css?v=20261230-catalog-cleanup" />
-    <link rel="stylesheet" href="/library/book.css?v=20261230-detail-price" />
-<link rel="stylesheet" href="/responsive.css?v=20261011-carousel-pdf" />
+    <link rel="stylesheet" href="/library/library.css?v=20261231-aligned-covers" />
+    <link rel="stylesheet" href="/library/book.css?v=20261231-sale-prices" />
+    <link rel="stylesheet" href="/responsive.css?v=20261028-library-type-scale" />
     <script src="/library/fireflies.js" defer></script>
-    <script src="/library/book.js?v=20261230-detail-price" defer></script>
+    <script src="/library/book.js?v=20261231-sale-prices" defer></script>
     <link rel="stylesheet" href="/scroll-to-top.css?v=20261019" />
       <link rel="stylesheet" href="/typography.css?v=20261104" />
       <link rel="stylesheet" href="/buttons.css?v=20261104" />
-      <link rel="stylesheet" href="/layout.css?v=20261104" />
+      <link rel="stylesheet" href="/layout.css?v=20261231-site-footer" />
       <script type="module" src="/site-account-nav.js?v=20261226" defer></script>
   </head>
   <body class="library-page library-book-detail-page">
@@ -38,29 +38,27 @@
         <nav class="main-nav" aria-label="Main navigation">
           <a href="/">Home</a>
           <a href="/#projects">Projects</a>
-          <a href="/blog/">Blog</a>
           <a href="/#about">About us</a>
           <a href="https://discord.gg/ByZrKpwUwh">Contact</a>
           <a class="active" href="/library/" aria-current="page">Library</a>
         </nav>
-        <div class="header-actions"><a class="small-button" href="/library/#catalog">Browse books <span aria-hidden="true">↓</span></a><a class="small-button site-profile-button" data-auth-account href="/dashboard/" hidden>Profile</a></div>
+        <div class="header-actions">
+            <a class="small-button" data-auth-guest href="/login/?mode=signup">Sign up</a>
+            <a class="small-button site-profile-button" data-auth-account href="/dashboard/" hidden>Profile</a>
+        </div>
       </header>
 
       <main id="book-page-content" aria-live="polite">
         <section class="book-detail-hero" data-motion="float" aria-labelledby="book-title">
           <div class="book-fireflies" id="book-fireflies" aria-hidden="true"></div>
           <div class="book-detail-shell">
-            <nav class="book-breadcrumb" aria-label="Breadcrumb">
-              <a href="/">Home</a><span aria-hidden="true">/</span><a href="/library/">Library</a><span aria-hidden="true">/</span><span id="book-breadcrumb-title" aria-current="page">Loading title</span>
-            </nav>
             <div class="book-detail-layout">
               <figure class="book-detail-art">
                 <span class="book-detail-art-rule" aria-hidden="true"></span>
                 <img id="book-cover" src="" alt="" width="850" height="1100" />
-                <figcaption><span>VERSELUFT LIBRARY</span><span id="book-number">01 / 13</span></figcaption>
+                <figcaption><span>VERSELUFT LIBRARY</span></figcaption>
               </figure>
               <div class="book-detail-copy">
-                <p class="library-kicker"><span aria-hidden="true"></span><em id="book-category">The Verseluft library</em></p>
                 <h1 id="book-title">Loading book details…</h1>
                 <p class="book-detail-subtitle" id="book-short-description"></p>
                 <p class="book-detail-description" id="book-description" hidden></p>
@@ -72,13 +70,13 @@
                 <div class="book-tags" id="book-tags" aria-label="Book topics"></div>
                 <div class="book-price" aria-label="Book price">
                   <span>Price</span>
+                  <s id="book-regular-price" hidden></s>
                   <strong id="book-price">Price unavailable</strong>
                 </div>
                 <div class="book-detail-actions">
-                  <a class="book-back-link" id="book-store-link" hidden>Buy this book <span aria-hidden="true">↗</span></a>
+                  <a class="book-back-link" id="book-store-link" hidden>Buy this book <svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8" /></svg></a>
                   <div id="book-favorite" class="book-favorite"></div>
-                  <a class="book-library-link" href="/library/#catalog">More titles <span aria-hidden="true">↗</span></a>
-                  <a class="book-contact-link" href="/contact/">Questions about this book? <span aria-hidden="true">↗</span></a>
+                  <a class="book-library-link" href="/library/#catalog">Browse the Library <svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
                 </div>
               </div>
             </div>
@@ -96,7 +94,7 @@
               <div class="book-pdf-heading"><div><p class="library-kicker"><span aria-hidden="true"></span> Sample pages</p><h3>Step inside the book.</h3></div><button class="book-pdf-exit" id="book-pdf-exit" type="button" aria-label="Close full-screen preview" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
               <div class="book-pdf-frame"><div class="book-pdf-book" id="book-pdf-book"></div><div class="book-pdf-loading" id="book-pdf-loading" role="status" aria-live="polite">Loading sample pages…</div></div>
               <div class="book-pdf-controls" role="group" aria-label="Sample page navigation"><button type="button" id="book-pdf-prev" aria-label="Previous sample pages" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg></button><span class="book-pdf-count" role="status" aria-live="polite"><strong id="book-pdf-current">01–02</strong> / <span id="book-pdf-total">--</span></span><button type="button" id="book-pdf-next" aria-label="Next sample pages" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></button></div>
-              <button class="book-pdf-fullscreen" type="button" id="book-pdf-fullscreen" disabled>Open full-screen preview <span aria-hidden="true">↗</span></button>
+              <button class="book-pdf-fullscreen" type="button" id="book-pdf-fullscreen" disabled>Open full-screen preview <svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8" /></svg></button>
             </div>
 
           </div>
@@ -109,7 +107,7 @@
 
         <section class="related-books-section" id="related-books-section" aria-labelledby="related-books-title">
           <div class="related-books-heading">
-            <div><p class="library-kicker"><span aria-hidden="true"></span> Continue exploring</p><h2 id="related-books-title">Related <i>titles.</i></h2></div>
+            <div><p class="library-kicker"><span aria-hidden="true"></span> Continue exploring</p><h2 id="related-books-title">Related <i>books.</i></h2></div>
             <p id="related-books-copy">More books from the Verseluft library.</p>
           </div>
           <div class="related-books-grid" id="related-books-grid"></div>
@@ -117,17 +115,9 @@
       </main>
 
       <footer class="site-footer">
-        <div class="footer-top">
-          <a class="brand footer-brand" href="/" aria-label="Verseluft home"><img class="brand-logo" src="/assets/images/Verseluft%20logo.webp" alt="" width="2048" height="2048" /><span class="brand-copy"><span class="brand-name">Verseluft</span><small class="brand-descriptor">Tabletop RPG publishing</small></span></a>
-          <p>D&amp;D supplements for<br /><i>your next adventure.</i></p>
-
-        </div>
-        <div class="footer-links">
-          <div><span class="footer-label">Explore</span><a href="/#projects">Projects</a></div>
-          <div><span class="footer-label">Company</span><a href="/#about">About us</a><a href="/#values">Our values</a><a href="https://discord.gg/ByZrKpwUwh">Contact</a></div>
-          <div><span class="footer-label">Find us</span><a href="#" hidden>Kickstarter ↗</a><a href="#" hidden>Instagram ↗</a><a href="https://discord.gg/ByZrKpwUwh">Get in touch ↗</a></div>
-        </div>
-        <div class="footer-bottom"><span>© 2026 Verseluft</span><span>Made for the joy of playing</span><span hidden>Privacy · Terms</span></div>
+        <div class="footer-top"><a class="brand footer-brand" href="/" aria-label="Verseluft home"><img class="brand-logo" src="/assets/images/Verseluft%20logo.webp" alt="Verseluft" width="2048" height="2048" /><span class="brand-copy"><span class="brand-name">Verseluft</span><small class="brand-descriptor">Tabletop RPG publishing</small></span></a></div>
+        <div class="footer-links"><div><span class="footer-label">Explore</span><a href="/#projects">Projects</a><a href="/#updates">Get updates</a></div><div><span class="footer-label">Company</span><a href="/#about">About us</a><a href="/#values">Our values</a></div><div><span class="footer-label">Find us</span><a href="https://discord.gg/ByZrKpwUwh" target="_blank" rel="noopener noreferrer">Contact <svg class="home-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8" /></svg></a></div></div>
+        <div class="footer-bottom"><span>© 2026 Verseluft</span><span>Made for the joy of playing</span></div>
       </footer>
     </div>
 
