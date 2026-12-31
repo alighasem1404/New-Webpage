@@ -13,7 +13,7 @@ Each record has these fields:
 - `coverImage` and `coverAlt`: lightweight catalog cover path and accessible description.
 - `detailImage`: optional full-resolution cover used on the book detail page; if omitted, the page uses `coverImage`.
 - `storeUrl`: confirmed DriveThruRPG product URL for the title. Use `null` when the product URL is unknown.
-- `price`: DriveThruRPG digital price snapshot with `amount`, ISO `currency`, `display`, and `checkedAt`. The current local data was exported from the publisher titles CSV. Prices appear on individual book pages; the source timestamp is retained in the data and not shown in the UI. Use “Price unavailable” when a price is missing.
+- `price`: fallback list price with `amount`, ISO `currency`, `display`, and `checkedAt`, exported from the publisher titles CSV. Book pages show the automatically refreshed price in `book-prices.json` when there is one; see [Book price sync](../PRICE-SYNC.md).
 - `heroPosition`: optional `back`, `left`, `right`, or `front` assignment for the cover collage.
 - `series`: `null` or an object with a `name` and optional `number`.
 - `status`, `featured`, and `sortOrder`: publication state, catalog visibility, and display order.

@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31T18:36:11Z",
+  "prices": {
+    "513227": {
+      "amount": 8.25,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 16.5
+    },
+    "513234": {
+      "amount": 8.25,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 16.5
+    },
+    "513235": {
+      "amount": 13.33,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 26.66
+    },
+    "513308": {
+      "amount": 12.06,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 24.12
+    },
+    "524907": {
+      "amount": 10.79,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 21.58
+    },
+    "529806": {
+      "amount": 10.79,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 21.58
+    },
+    "554769": {
+      "amount": 15.87,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 31.74
+    },
+    "572671": {
+      "amount": 25.39,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 50.78
+    },
+    "582088": {
+      "amount": 14.5,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 29.0
+    },
+    "573135": {
+      "amount": 6.5,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 13.0
+    },
+    "525493": {
+      "amount": 9.53,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 19.06
+    },
+    "513547": {
+      "amount": 7.94,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 15.89
+    },
+    "513776": {
+      "amount": 9.53,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 19.06
+    },
+    "525505": {
+      "amount": 11.65,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 23.3
+    },
+    "546437": {
+      "amount": 6.88,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:08Z",
+      "regularAmount": 13.77
+    },
+    "513774": {
+      "amount": 6.35,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 12.71
+    },
+    "548820": {
+      "amount": 6.88,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 13.77
+    },
+    "545697": {
+      "amount": 4.77,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 9.53
+    },
+    "574701": {
+      "amount": 9.52,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 19.04
+    },
+    "566470": {
+      "amount": 13.77,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 27.54
+    },
+    "551303": {
+      "amount": 4.2,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 8.4
+    },
+    "551310": {
+      "amount": 9.5,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 19.0
+    },
+    "551304": {
+      "amount": 9.5,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 19.0
+    },
+    "551309": {
+      "amount": 9.5,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 19.0
+    },
+    "551308": {
+      "amount": 9.5,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 19.0
+    },
+    "530341": {
+      "amount": 10.79,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 21.58
+    },
+    "513511": {
+      "amount": 12.06,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 24.12
+    },
+    "523713": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 11.43
+    },
+    "523714": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 11.43
+    },
+    "523719": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 11.43
+    },
+    "523720": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 11.43
+    },
+    "523729": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 11.43
+    },
+    "523731": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 11.43
+    },
+    "523732": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 11.43
+    },
+    "523733": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:09Z",
+      "regularAmount": 11.43
+    },
+    "523028": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "525491": {
+      "amount": 8.0,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 16.0
+    },
+    "513315": {
+      "amount": 3.17,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 6.35
+    },
+    "585992": {
+      "amount": 12.5,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 25.0
+    },
+    "580457": {
+      "amount": 14.3,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 28.6
+    },
+    "513512": {
+      "amount": 10.79,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 21.58
+    },
+    "513515": {
+      "amount": 8.25,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 16.5
+    },
+    "523722": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523712": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523711": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523726": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523727": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523034": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523035": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523027": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523030": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523031": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "523029": {
+      "amount": 5.71,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.43
+    },
+    "546438": {
+      "amount": 5.83,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 11.65
+    },
+    "546436": {
+      "amount": 4.77,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:10Z",
+      "regularAmount": 9.53
+    },
+    "546435": {
+      "amount": 4.77,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:11Z",
+      "regularAmount": 9.53
+    },
+    "525500": {
+      "amount": 5.3,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:11Z",
+      "regularAmount": 10.59
+    },
+    "586566": {
+      "amount": 13.5,
+      "currency": "USD",
+      "onSale": true,
+      "checkedAt": "2026-12-31T18:36:11Z",
+      "regularAmount": 27.0
+    }
+  }
+}

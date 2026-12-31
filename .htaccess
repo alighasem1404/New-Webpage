@@ -5,10 +5,16 @@ RewriteRule ^functions(?:/|$) - [F,NC,L]
 
 # TEMPORARILY HIDE THE LIBRARY. Remove this rule to restore /library/ and book pages.
 # Keep the two shared login assets available.
-RewriteRule ^library(?:/(?!(?:book\.css|fireflies\.js)$).*)?$ / [R=302,L]
 
 # TEMPORARILY HIDE THE JOURNAL. Remove this rule to restore /blog/ and its articles.
 RewriteRule ^blog(?:/.*)?$ / [R=302,L]
+
+# TEMPORARILY HIDE THE CONTACT PAGE. Remove this rule to restore /contact/.
+RewriteRule ^contact(?:/.*)?$ / [R=302,L]
+
+# HIDE THE PROJECTS PAGE. Only the page itself is hidden: the homepage still needs
+# the scripts and data in this folder. Remove this rule to restore /projects/.
+RewriteRule ^projects(?:/(?:index\.html)?)?$ / [R=302,L]
 
 # Send direct requests for /index.html to the canonical homepage.
 RewriteCond %{THE_REQUEST} \s/+index\.html(?:[\s?]|$) [NC]
