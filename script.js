@@ -15,6 +15,7 @@ const modalBook = document.querySelector('#modal-book');
 const modalPreviousButton = document.querySelector('#modal-prev');
 const modalNextButton = document.querySelector('#modal-next');
 const modalPageCount = document.querySelector('#modal-page-count');
+const pageHeightPerWidth = 22 / 17; // US Letter proportions for the preview PDF.
 const touchBook = matchMedia('(pointer: coarse)').matches;
 let pdfDocument;
 let pageFlip;
@@ -141,12 +142,12 @@ function openFullPreview() {
     if (!modalPageFlip) {
       modalPageFlip = new window.St.PageFlip(modalBook, {
         width: 620,
-        height: 827,
+        height: 620 * pageHeightPerWidth,
         size: 'stretch',
         minWidth: 240,
         maxWidth: 720,
-        minHeight: 320,
-        maxHeight: 960,
+        minHeight: 240 * pageHeightPerWidth,
+        maxHeight: 720 * pageHeightPerWidth,
         showCover: false,
         autoSize: false,
         drawShadow: true,
@@ -213,12 +214,12 @@ function initializePdfPreview() {
       await ensureSpreadRendered(0);
       pageFlip = new window.St.PageFlip(bookElement, {
         width: 420,
-        height: 560,
+        height: 420 * pageHeightPerWidth,
         size: 'stretch',
         minWidth: 260,
         maxWidth: 520,
-        minHeight: 347,
-        maxHeight: 693,
+        minHeight: 260 * pageHeightPerWidth,
+        maxHeight: 520 * pageHeightPerWidth,
         showCover: false,
         autoSize: false,
         drawShadow: true,

@@ -162,7 +162,7 @@ main > section {
   .flipbook {
     height: auto;
     min-height: 0;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 17 / 22;
     overflow: hidden;
   }
 
@@ -534,7 +534,7 @@ main > section {
   .flipbook {
     height: auto;
     min-height: 0;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 17 / 22;
     padding: 10px;
   }
 
