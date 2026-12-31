@@ -5,7 +5,6 @@ RewriteRule ^functions(?:/|$) - [F,NC,L]
 
 # TEMPORARILY HIDE THE LIBRARY. Remove this rule to restore /library/ and book pages.
 # Keep the two shared login assets available.
-RewriteRule ^library(?:/(?!(?:book\.css|fireflies\.js)$).*)?$ / [R=302,L]
 
 # TEMPORARILY HIDE THE JOURNAL. Remove this rule to restore /blog/ and its articles.
 RewriteRule ^blog(?:/.*)?$ / [R=302,L]
