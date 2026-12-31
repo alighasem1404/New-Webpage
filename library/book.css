@@ -35,9 +35,9 @@
 .book-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
 .book-tags span { padding: 8px 10px; border: 1px solid rgba(210,168,70,.34); color: #c7b99f; font: 600 8px 'DM Sans', sans-serif; letter-spacing: .07em; text-transform: uppercase; }
 .book-price { display: flex; align-items: baseline; gap: 15px; margin: auto 0 20px; padding-top: 22px; }
-.book-price span { color: #817768; font: 600 8px 'Unbounded', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.book-price s { color: #b0a38f; }
-.book-price strong { color: var(--orange); font: 600 18px/1.2 'IBM Plex Serif', Georgia, serif; }
+.book-price span { color: #a99a7c; font: 700 10px 'Unbounded', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.book-price s { color: #b0a38f; font-size: 16px; font-weight: 600; }
+.book-price strong { color: var(--orange); font: 700 24px/1.15 'IBM Plex Serif', Georgia, serif; }
 .book-detail-actions { display: flex; gap: 12px; align-items: stretch; }
 .book-favorite { display: grid; }
 .book-detail-actions .reader-bookmark.book-detail-favorite-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 9px; padding: 15px 22px; border: 1px solid var(--orange); border-radius: 2px; color: var(--orange); background: transparent; box-shadow: none; cursor: pointer; font: 700 14px/1.4 'DM Sans', sans-serif; transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease; }
