@@ -19,6 +19,19 @@ that product's price. To change which product a book uses, change its `storeUrl`
 3. Add the same command in **Cron Jobs**, for example every six hours
    (`17 */6 * * *`).
 
+## Adult-rated books
+
+DriveThruRPG hides adult-rated products from visitors and from accounts that have
+not turned on **Show adult content**. To read their prices:
+
+1. Sign in to DriveThruRPG, open the account settings, and turn on
+   **Show adult content**.
+2. In the account area, create an **Application Key**.
+3. On each computer or server that runs the job, save the key on one line in
+   `~/.config/verseluft/drivethrurpg.key`, readable only by you (`chmod 600`).
+   On cPanel this is `/home/ACCOUNT/.config/verseluft/`, outside `public_html`.
+   Never put the key in this repository.
+
 ## What the page shows
 
 - Prices are for the digital edition, in US dollars, as DriveThruRPG reports them.
@@ -27,8 +40,8 @@ that product's price. To change which product a book uses, change its `storeUrl`
   not used, because for some titles it is higher than the price they normally sell at.
 - A sale price that has not been confirmed for three days is replaced by the regular
   price, so an ended sale is not advertised if the job stops.
-- Books DriveThruRPG does not list publicly keep the list price in `books.json`.
-  The job names them in its output each time.
+- Adult-rated books need the key described below. Without it they keep the list
+  price in `books.json`, and the job names them in its output each time.
 - If a refresh fails, the last good prices are kept.
 
 DriveThruRPG does not document this price service, so it can change without notice.

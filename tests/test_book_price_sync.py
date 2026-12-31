@@ -23,10 +23,10 @@ class PriceSyncTests(unittest.TestCase):
         self.books = Path(self.folder.name, 'books.json')
         self.prices = Path(self.folder.name, 'book-prices.json')
 
-    def run_sync(self, fetcher, numbers=(1, 2)):
+    def run_sync(self, fetcher, numbers=(1, 2), key_fetcher=lambda ids: None):
         self.books.write_text(json.dumps({'schemaVersion': 1, 'books': [
             {'storeUrl': f'{STORE}{number}'} for number in numbers] + [{'storeUrl': None}]}))
-        return sync.sync(self.books, self.prices, fetcher)
+        return sync.sync(self.books, self.prices, fetcher, key_fetcher)
 
     def saved(self):
         return json.loads(self.prices.read_text())['prices']
@@ -62,6 +62,37 @@ class PriceSyncTests(unittest.TestCase):
         successes, errors = self.run_sync(lambda ids: {'data': [product(1, 9), product(2, -1)]})
         self.assertEqual((successes, [error[0] for error in errors]), (['1'], ['2']))
         self.assertEqual((self.saved()['1']['amount'], self.saved()['2']), (9.0, old))
+
+    def test_key_is_used_only_for_unlisted_products(self):
+        asked = []
+
+        def with_key(ids):
+            asked.extend(ids)
+            return {'data': [product(2, 14.3, True)]}
+        successes, errors = self.run_sync(lambda ids: {'data': [product(1)]}, (1, 2, 3), with_key)
+        self.assertEqual((asked, successes, [error[0] for error in errors]), (['2', '3'], ['1', '2'], ['3']))
+        self.assertEqual(self.saved()['2']['amount'], 14.3)
+
+        def bad_key(ids):
+            raise OSError('401')
+        successes, errors = self.run_sync(lambda ids: {'data': [product(1)]}, (1, 2), bad_key)
+        self.assertEqual((successes, len(errors), self.saved()['2']['amount']), (['1'], 1, 14.3))
+
+    def test_key_file_flow(self):
+        calls = []
+
+        def request(path, params, token=None, method='GET'):
+            calls.append((path, token, method))
+            if path == 'auth_key':
+                return {'token': 'T'}
+            return {'data': []} if path == 'products' else {'data': product(2)}
+        original = sync.KEY_PATH, sync.request_json
+        self.addCleanup(lambda: (setattr(sync, 'KEY_PATH', original[0]), setattr(sync, 'request_json', original[1])))
+        sync.KEY_PATH, sync.request_json = Path(self.folder.name, 'key'), request
+        self.assertIsNone(sync.fetch_with_key(['2']))
+        sync.KEY_PATH.write_text('secret\n')
+        self.assertEqual(sync.fetch_with_key(['2'])['data'], [product(2)])
+        self.assertEqual(calls, [('auth_key', None, 'POST'), ('products', 'T', 'GET'), ('products/2', 'T', 'GET')])
 
     def test_batches_large_catalogs(self):
         calls = []
