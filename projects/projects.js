@@ -46,7 +46,7 @@
       meta.title = `Campaign figures checked ${new Date(stats.updatedAt).toLocaleString()}`;
     });
     if (!liveGrid.querySelector('.project-card')) {
-      liveGrid.innerHTML = '<p class="project-empty-state">There are no live Kickstarter campaigns right now. <a href="/projects/#upcoming">See upcoming Verseluft books</a>.</p>';
+      liveGrid.innerHTML = '<p class="project-empty-state">There are no live Kickstarter campaigns right now. <a href="/#updates">Get updates on the next one</a>.</p>';
     }
   }
 
@@ -154,7 +154,7 @@
       if (liveGrid) {
         liveGrid.innerHTML = live.length
           ? live.map((project, index) => cardMarkup(project, 'live', index)).join('')
-          : '<p class="project-empty-state">There are no live Kickstarter campaigns right now. <a href="/projects/#upcoming">See upcoming Verseluft books</a>.</p>';
+          : '<p class="project-empty-state">There are no live Kickstarter campaigns right now. <a href="/#updates">Get updates on the next one</a>.</p>';
         liveGrid.setAttribute('aria-busy', 'false');
         refreshCampaignStats();
       }
