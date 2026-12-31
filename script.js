@@ -1,4 +1,4 @@
-const pdfPath = 'assets/Order of Mercenary - The Homebrewery 247-262.pdf';
+const pdfPath = 'assets/order-of-euphoria-preview.pdf';
 const bookElement = document.querySelector('#pdf-book');
 const loadingMessage = document.querySelector('#pdf-loading');
 const loadingStatus = document.querySelector('#pdf-loading-message');
